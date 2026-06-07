@@ -14,13 +14,9 @@ def mean(values: list[float]) -> float:
 def evaluate(artifact: Path) -> dict[str, object]:
     payload = json.loads(artifact.read_text())
     detection = payload["concept_detection"]
-    baseline_detection = payload.get("random_sparse_baseline_detection", [])
     intervention = payload["weekday_intervention"]
 
     snmf_positive = [1.0 if row["positive"] else 0.0 for row in detection]
-    snmf_scores = [float(row["concept_detection_score"]) for row in detection]
-    base_positive = [1.0 if row["positive"] else 0.0 for row in baseline_detection]
-    base_scores = [float(row["concept_detection_score"]) for row in baseline_detection]
 
     scores: dict[str, object] = {
         "experiments": {
@@ -28,13 +24,7 @@ def evaluate(artifact: Path) -> dict[str, object]:
                 "results": {
                     "snmf_k100": {
                         "positive_feature_rate": mean(snmf_positive),
-                        "mean_concept_detection_score": mean(snmf_scores),
                         "feature_count": len(detection),
-                    },
-                    "random_sparse": {
-                        "positive_feature_rate": mean(base_positive),
-                        "mean_concept_detection_score": mean(base_scores),
-                        "feature_count": len(baseline_detection),
                     },
                 }
             }

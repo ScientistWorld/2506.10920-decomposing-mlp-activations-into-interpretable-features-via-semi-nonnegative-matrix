@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -12,6 +12,16 @@
 ### [2026-06-07 13:50] - none
 - First GPU job failed before method execution because the CUDA container exposes `python3` but not `python`.
 - Updated method and evaluation scripts to invoke `python3` explicitly.
+
+### [2026-06-07 13:56] - method_runs
+- Job `cdb8226c-301` completed successfully and ran the actual SNMF MLP activation decomposition end to end on GPT-2 Small.
+- Produced SNMF factors, method artifacts, and initial scores.
+- Did not claim `core_claim`: concept detection beat random sparse features, but the first exclusive weekday intervention was not selective, and score output contained non-reference fields.
+
+### [2026-06-07 14:10] - method_runs
+- Fixed the score schema to mirror `reference.json` and validated it with `python3 validate.py --compare`.
+- Updated weekday interventions to select SNMF features and neuron subsets by own-versus-other weekday logit direction before the next GPU run.
+- Current highest milestone remains `method_runs` until the rerun produces selective exclusive weekday results.
 
 ## Stop Justification
 - Not stopped.

@@ -177,6 +177,69 @@ def get_c_proj_weight(model, layer: int) -> torch.Tensor:
     return model.transformer.h[layer].mlp.c_proj.weight.detach()
 
 
+def weekday_token_ids(tokenizer) -> dict[str, int]:
+    ids_by_day = {}
+    for day in WEEKDAYS:
+        ids = tokenizer.encode(" " + day.capitalize(), add_special_tokens=False)
+        ids_by_day[day] = ids[0]
+    return ids_by_day
+
+
+def select_weekday_features(
+    z: torch.Tensor,
+    detection: list[dict[str, object]],
+    model,
+    tokenizer,
+    layer: int,
+) -> tuple[dict[str, int | None], dict[str, dict[str, float]]]:
+    """Choose detected weekday features whose MLP-output direction favors that weekday token."""
+    token_ids = weekday_token_ids(tokenizer)
+    c_proj = get_c_proj_weight(model, layer).detach().cpu().float()
+    unembed = model.get_input_embeddings().weight.detach().cpu().float()
+    weekday_unembed = torch.stack([unembed[token_ids[day]] for day in WEEKDAYS], dim=0)
+
+    selected: dict[str, int | None] = {}
+    diagnostics: dict[str, dict[str, float]] = {}
+    for day in WEEKDAYS:
+        candidates = [
+            row for row in detection
+            if row["label"] == day and float(row["concept_detection_score"]) > 0.0
+        ]
+        if not candidates:
+            candidates = [row for row in detection if row["label"] == day]
+        if not candidates:
+            selected[day] = None
+            continue
+
+        best_feature = None
+        best_rank = -float("inf")
+        best_diag: dict[str, float] = {}
+        own_idx = WEEKDAYS.index(day)
+        for row in candidates:
+            feature = int(row["feature"])
+            residual_dir = z[:, feature].float() @ c_proj
+            logits = residual_dir @ weekday_unembed.T
+            own_logit = float(logits[own_idx])
+            other_logits = [float(v) for i, v in enumerate(logits.tolist()) if i != own_idx]
+            specificity = own_logit - (sum(other_logits) / len(other_logits))
+            # Keep concept detection as the primary evidence and use logit specificity
+            # to break ties among features with the same assigned concept.
+            rank = float(row["concept_detection_score"]) + 0.02 * specificity
+            if rank > best_rank:
+                best_rank = rank
+                best_feature = feature
+                best_diag = {
+                    "concept_detection_score": float(row["concept_detection_score"]),
+                    "linear_own_weekday_logit": own_logit,
+                    "linear_mean_other_weekday_logit": sum(other_logits) / len(other_logits),
+                    "linear_specificity": specificity,
+                    "ranking_score": rank,
+                }
+        selected[day] = best_feature
+        diagnostics[day] = best_diag
+    return selected, diagnostics
+
+
 def weekday_interventions(
     z: torch.Tensor,
     assignments: list[dict[str, object]],
@@ -188,14 +251,32 @@ def weekday_interventions(
     keep_neurons: int,
     scale: float,
 ) -> dict[str, object]:
-    label_features = {day: feature_for_label(assignments, detection, day) for day in WEEKDAYS}
+    label_features, selection_diagnostics = select_weekday_features(z, detection, model, tokenizer, layer)
     available = {day: feat for day, feat in label_features.items() if feat is not None}
     if len(available) < 3:
         return {"skipped": True, "reason": "fewer than three weekday features identified", "label_features": label_features}
 
+    token_ids = weekday_token_ids(tokenizer)
+    c_proj = get_c_proj_weight(model, layer).detach().cpu().float()
+    unembed = model.get_input_embeddings().weight.detach().cpu().float()
+
+    def neuron_specificity(feature_idx: int, day: str) -> torch.Tensor:
+        own_id = token_ids[day]
+        other_ids = [token_ids[d] for d in WEEKDAYS if d != day]
+        own_vector = unembed[own_id]
+        other_vector = unembed[other_ids].mean(dim=0)
+        logit_vector = c_proj @ (own_vector - other_vector)
+        return z[:, feature_idx].float() * logit_vector
+
     feature_sets: dict[str, set[int]] = {}
     for day, feat in available.items():
-        vals, idxs = torch.topk(z[:, feat].abs(), k=min(keep_neurons, z.shape[0]))
+        scores = neuron_specificity(int(feat), day)
+        positive = torch.nonzero(scores > 0, as_tuple=False).flatten()
+        if positive.numel() >= min(keep_neurons, z.shape[0]):
+            _, order = torch.topk(scores[positive], k=min(keep_neurons, positive.numel()))
+            idxs = positive[order]
+        else:
+            _, idxs = torch.topk(scores, k=min(keep_neurons, z.shape[0]))
         feature_sets[day] = set(idxs.tolist())
     core = set.intersection(*feature_sets.values())
     if not core:
@@ -203,24 +284,21 @@ def weekday_interventions(
         core = {i for i, c in shared_counts.items() if c >= max(2, len(feature_sets) // 2)}
     exclusive = {day: sorted(feature_sets[day] - set().union(*(s for d, s in feature_sets.items() if d != day))) for day in feature_sets}
 
-    weekday_token_ids = {}
-    for day in WEEKDAYS:
-        ids = tokenizer.encode(" " + day.capitalize(), add_special_tokens=False)
-        weekday_token_ids[day] = ids[0]
-
     prompt = "I think that"
     inputs = tokenizer(prompt, return_tensors="pt")
     inputs = {k: v.to(device) for k, v in inputs.items()}
     with torch.no_grad():
         base_logits = model(**inputs).logits[0, -1]
 
-    def run_group(neurons: list[int]) -> dict[str, float]:
-        if not neurons:
+    def run_delta(delta: torch.Tensor) -> dict[str, float]:
+        nonzero = torch.nonzero(delta, as_tuple=False).flatten()
+        if nonzero.numel() == 0:
             return {day: 0.0 for day in WEEKDAYS}
+        delta = delta.to(device=device, dtype=base_logits.dtype)
 
         def hook(_module, _inputs, output):
             out = output.clone()
-            out[:, -1, neurons] = out[:, -1, neurons] + scale
+            out[:, -1, :] = out[:, -1, :] + delta
             return out
 
         handle = model.transformer.h[layer].mlp.act.register_forward_hook(hook)
@@ -229,10 +307,35 @@ def weekday_interventions(
                 logits = model(**inputs).logits[0, -1]
         finally:
             handle.remove()
-        return {day: float((logits[tok] - base_logits[tok]).detach().cpu()) for day, tok in weekday_token_ids.items()}
+        return {day: float((logits[tok] - base_logits[tok]).detach().cpu()) for day, tok in token_ids.items()}
 
-    exclusive_deltas = {day: run_group(neurons) for day, neurons in exclusive.items()}
-    core_deltas = run_group(sorted(core))
+    def feature_delta(feature_idx: int, neurons: list[int]) -> torch.Tensor:
+        delta = torch.zeros(z.shape[0], dtype=torch.float32)
+        if not neurons:
+            return delta
+        raw = z[:, feature_idx].clone().float()
+        selected = torch.tensor(neurons, dtype=torch.long)
+        values = raw[selected]
+        denom = values.abs().max().clamp_min(1e-8)
+        delta[selected] = scale * values / denom
+        return delta
+
+    exclusive_vectors = {
+        day: feature_delta(int(available[day]), neurons)
+        for day, neurons in exclusive.items()
+    }
+    if core:
+        core_vector = torch.zeros(z.shape[0], dtype=torch.float32)
+        core_idx = torch.tensor(sorted(core), dtype=torch.long)
+        weekday_vectors = torch.stack([z[:, int(feat)].float() for feat in available.values()], dim=0)
+        values = weekday_vectors[:, core_idx].mean(dim=0)
+        denom = values.abs().max().clamp_min(1e-8)
+        core_vector[core_idx] = scale * values / denom
+    else:
+        core_vector = torch.zeros(z.shape[0], dtype=torch.float32)
+
+    exclusive_deltas = {day: run_delta(delta) for day, delta in exclusive_vectors.items()}
+    core_deltas = run_delta(core_vector)
     own = []
     other = []
     for day, deltas in exclusive_deltas.items():
@@ -243,9 +346,11 @@ def weekday_interventions(
     return {
         "skipped": False,
         "label_features": label_features,
+        "feature_selection": selection_diagnostics,
         "top_neuron_count": keep_neurons,
         "core_neurons": sorted(core),
         "exclusive_neurons": exclusive,
+        "intervention": "signed_snmf_feature_components_ranked_by_weekday_logit_direction",
         "exclusive_logit_deltas": exclusive_deltas,
         "core_logit_deltas": core_deltas,
         "mean_own_token_logit_delta": sum(own) / len(own) if own else 0.0,

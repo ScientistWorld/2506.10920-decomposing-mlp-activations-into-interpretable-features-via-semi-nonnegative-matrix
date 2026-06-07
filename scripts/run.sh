@@ -21,4 +21,4 @@ bash scripts/method.sh \
   --iterations 80 \
   --keep-percent 5.0 \
   --intervention-neurons 32 \
-  --intervention-scale 6.0
+  --intervention-scale 2.0

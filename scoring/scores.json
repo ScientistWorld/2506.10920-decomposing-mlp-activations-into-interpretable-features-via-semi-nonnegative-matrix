@@ -2,14 +2,8 @@
   "experiments": {
     "concept_detection_positive_rate": {
       "results": {
-        "random_sparse": {
-          "feature_count": 100,
-          "mean_concept_detection_score": -0.009706655631271459,
-          "positive_feature_rate": 0.51
-        },
         "snmf_k100": {
           "feature_count": 100,
-          "mean_concept_detection_score": 0.24315596961570304,
           "positive_feature_rate": 0.65
         }
       }
