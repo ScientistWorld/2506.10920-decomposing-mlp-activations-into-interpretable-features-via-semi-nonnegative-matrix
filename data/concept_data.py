@@ -229,20 +229,160 @@ CONCEPTS: dict[str, ConceptSplit] = {
     ),
 }
 
+TIME_UNIT_CONCEPTS: dict[str, ConceptSplit] = {
+    **{day: CONCEPTS[day] for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")},
+    "weekend": ConceptSplit(
+        train=[
+            "The weekend began with late breakfast and a walk through town.",
+            "Weekend plans included gardening, errands, and a movie night.",
+            "The park fills with families during the weekend.",
+            "She saves long bicycle rides for the weekend.",
+            "Weekend concerts brought food stalls and folding chairs.",
+            "The ferry runs a slower weekend schedule.",
+            "He finished chores early so the weekend felt open.",
+            "Weekend mornings are quieter than school mornings.",
+            "The shop hires extra staff for the weekend rush.",
+            "They packed a small bag for a weekend at the lake.",
+        ],
+        eval=[
+            "The weekend forecast promised clear skies and cool evenings.",
+            "Weekend visitors crowded the museum entrance.",
+            "She reserved the cabin for a quiet weekend.",
+            "The restaurant prints a shorter weekend menu.",
+            "Weekend traffic moved slowly past the beach road.",
+        ],
+    ),
+    "month": ConceptSplit(
+        train=[
+            "January opened the year with snow and careful budgeting.",
+            "The garden blooms differently in each month of spring.",
+            "August heat kept the shutters closed after noon.",
+            "The rent is due at the beginning of every month.",
+            "October leaves covered the courthouse steps.",
+            "She reviews her savings at the end of each month.",
+            "The magazine publishes a new issue every month.",
+            "June weddings filled the hotel calendar.",
+            "December lights appeared in windows across the street.",
+            "Each month the team compares revenue and expenses.",
+        ],
+        eval=[
+            "March winds rattled the signs outside the station.",
+            "The subscription renews once per month.",
+            "September classes started with new notebooks.",
+            "The report summarizes rainfall for the month.",
+            "May flowers lined the path near the library.",
+        ],
+    ),
+    "season": ConceptSplit(
+        train=[
+            "Winter mornings were dark, cold, and quiet.",
+            "Spring rain softened the soil around the seedlings.",
+            "Summer afternoons stretched long beside the river.",
+            "Autumn brought crisp air and orange leaves.",
+            "The tourist season starts when the beaches warm.",
+            "Farmers plan each season around planting and harvest.",
+            "The theater announces a new season of plays.",
+            "Flu season filled the clinic waiting room.",
+            "The dry season made every hillside dusty.",
+            "A rainy season can change the shape of the road.",
+        ],
+        eval=[
+            "The ski season depends on early snow.",
+            "Spring blossoms covered the old orchard.",
+            "The monsoon season closed several mountain paths.",
+            "Summer evenings kept the windows open.",
+            "Autumn markets sold apples and squash.",
+        ],
+    ),
+    "hour": ConceptSplit(
+        train=[
+            "The meeting lasted one hour before the room emptied.",
+            "She checks the oven every half hour.",
+            "The clock tower rings once each hour.",
+            "Rush hour filled the avenue with buses.",
+            "He reserved an hour for reading before dinner.",
+            "The train departs at the top of the hour.",
+            "A quiet hour passed while the baby slept.",
+            "The repair took less than an hour.",
+            "Office hour questions covered homework and grades.",
+            "The storm moved east within the hour.",
+        ],
+        eval=[
+            "The lecture ran over by fifteen minutes of the hour.",
+            "She practiced violin for an hour.",
+            "The museum opens one hour earlier in summer.",
+            "Every hour the guard walks past the gate.",
+            "The final hour of daylight warmed the porch.",
+        ],
+    ),
+    "minute": ConceptSplit(
+        train=[
+            "The timer beeped after exactly five minutes.",
+            "A minute of silence followed the announcement.",
+            "She stirred the sauce for another minute.",
+            "The bus arrived three minutes behind schedule.",
+            "He wrote the answer in the final minute.",
+            "The kettle boiled after several minutes.",
+            "A minute hand moved slowly around the clock.",
+            "The coach called timeout with one minute left.",
+            "They waited ten minutes outside the locked door.",
+            "The song faded during its last minute.",
+        ],
+        eval=[
+            "The printer finished the page in under a minute.",
+            "She paused for a minute before replying.",
+            "The race was decided in the final minutes.",
+            "A few minutes later the lights returned.",
+            "The lesson ended one minute after the bell.",
+        ],
+    ),
+    "calendar": ConceptSplit(
+        train=[
+            "The calendar on the wall marked birthdays in red ink.",
+            "She added the conference deadline to her calendar.",
+            "The school calendar lists holidays and exam weeks.",
+            "A shared calendar helped the team avoid conflicts.",
+            "The calendar reminder appeared before the appointment.",
+            "He flipped the calendar to the next page.",
+            "The festival calendar was printed in the newspaper.",
+            "A calendar invite included the meeting link.",
+            "The family calendar hung beside the refrigerator.",
+            "They checked the calendar before choosing a date.",
+        ],
+        eval=[
+            "The calendar showed three rehearsals this week.",
+            "She moved the appointment on her digital calendar.",
+            "The office calendar tracks vacations and deadlines.",
+            "A paper calendar sat on the crowded desk.",
+            "He circled the exam date on the calendar.",
+        ],
+    ),
+}
 
-def all_concepts() -> list[str]:
-    return sorted(CONCEPTS)
+
+DATASETS: dict[str, dict[str, ConceptSplit]] = {
+    "general": CONCEPTS,
+    "time_units": TIME_UNIT_CONCEPTS,
+}
 
 
-def records(split: str) -> list[dict[str, str]]:
+def all_concepts(dataset: str = "general") -> list[str]:
+    if dataset not in DATASETS:
+        raise ValueError(f"unknown dataset: {dataset}")
+    return sorted(DATASETS[dataset])
+
+
+def records(split: str, dataset: str = "general") -> list[dict[str, str]]:
     if split not in {"train", "eval"}:
         raise ValueError(f"unknown split: {split}")
+    if dataset not in DATASETS:
+        raise ValueError(f"unknown dataset: {dataset}")
     out: list[dict[str, str]] = []
-    for label in all_concepts():
-        for text in getattr(CONCEPTS[label], split):
+    for label in all_concepts(dataset):
+        for text in getattr(DATASETS[dataset][label], split):
             out.append({"label": label, "text": text})
     return out
 
 
-def neutral_records(excluded_label: str) -> list[dict[str, str]]:
-    return [row for row in records("eval") if row["label"] != excluded_label]
+def neutral_records(excluded_label: str, dataset: str = "general") -> list[dict[str, str]]:
+    return [row for row in records("eval", dataset=dataset) if row["label"] != excluded_label]

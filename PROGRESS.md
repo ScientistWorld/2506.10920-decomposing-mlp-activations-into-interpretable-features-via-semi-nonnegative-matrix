@@ -22,13 +22,15 @@
 - Continuation audit on 2026-06-07 verified that `validate.py --compare` passes, `eval/` remains method-independent, and the current method artifacts come from SNMF over saved GPT-2 MLP activations. The next submitted job sweeps GPT-2 layers 4, 8, and 11 to search for a stronger exclusive-weekday intervention without changing the paper's algorithm.
 - Continuation audit on 2026-06-07 found no layer-4/8/11 artifacts in `checkpoints/`, so that sweep did not produce inspectable results. The next submitted job instead sweeps GPT-2 Small layers 3, 6, 9, and 11, which match the paper's reported GPT-2 concept-detection layer set beyond the existing layer-0 run.
 - Job `fa1f21ef-61e` completed successfully for GPT-2 Small layers 3, 6, 9, and 11. Concept detection improved strongly on later layers: layer 9 reached 0.86 positive-feature rate versus 0.52 for the matched random sparse diagnostic baseline, and layer 11 reached 0.81 versus 0.38. Layers 9 and 11 also qualitatively improved the exclusive weekday intervention with positive own-token deltas and negative other-token deltas, but the normalized effect remained small, so `secondary_claims` is not yet claimed.
+- Job `ba9d2f10-2a6` completed successfully for layers 9 and 11 with 4, 8, and 16 exclusive intervention neurons. The tighter groups did not improve the secondary claim. Layer 11 with 8 neurons kept the desired sign pattern, but only weakly after normalization (own 0.106, other -0.051); layer 9 mostly suppressed own and other weekday logits together.
+- Added a tracked `time_units` dataset profile and a `--dataset` method option. The next job uses this closer secondary-analysis corpus and sweeps larger SNMF feature counts (`k=200,400`) on layers 9 and 11, following the paper's Appendix D feature-count axis.
 
 ## Remaining
 
 - The minimum `core_claim` is reached by concept detection and the shared weekday causal intervention.
 - The reproduction has reached `core_claim_plus` on GPT-2 layers 0 and 2.
 - A future extension should focus on the unreproduced secondary exclusive-neuron suppression result. Likely next axes are later GPT-2 layers, a larger model, or a closer recreation of the paper's LLM-generated weekday examples.
-- Pending job: focused intervention-neuron sweep for GPT-2 layers 9 and 11 with 4, 8, and 16 intervened neurons. If tighter exclusive groups increase own weekday logits while suppressing alternatives more clearly, promote the best separately saved score file and update the milestone accordingly.
+- Pending job: time-units larger-k sweep for GPT-2 layers 9 and 11 with 200 and 400 SNMF features. If the focused corpus and larger decomposition produce both strong concept detection and clear own-positive/other-negative weekday intervention, promote the best separately saved score file and update the milestone accordingly.
 
 ## Issues
 
@@ -40,9 +42,11 @@
 - Third successful run showed that signed single-feature interventions still contain a broad weekday direction. Exclusive probes now subtract the mean of the other signed weekday feature directions before choosing neurons and intervening.
 - The contrastive exclusive intervention still did not suppress non-target weekdays on this scaled deterministic setup. This is documented as a remaining secondary gap rather than counted as reproduced.
 - Intervention metrics in `scores.json` are normalized by the evaluator from the run's recorded activation scale to a fixed 2.0 activation-unit scoring scale so repeated runs remain comparable to the paper's fixed-amplification Table 2 values.
+- The focused neuron-count sweep showed that reducing the number of exclusive neurons is not sufficient; several late-layer day directions have mixed signs and shrink the target logit along with alternatives.
 
 ## Deviations from Paper
 
 - The paper evaluates Llama-3.1-8B, Gemma-2-2B, and GPT-2 settings. The first submitted reproduction uses GPT-2 Small layer 0 to keep the core algorithm within the available budget while preserving the SNMF procedure.
 - The paper generated concept datasets and feature descriptions with GPT-4o/Gemini. This reproduction uses fixed, tracked English concept sentences and assigns labels by majority concept among top activating token contexts. The SNMF algorithm itself is unchanged.
 - The paper's main causal steering benchmark uses generated continuations judged by GPT-4o-mini. This reproduction uses the paper's weekday neuron-intervention analysis as the deterministic causal metric to avoid paid API calls.
+- The paper's weekday hierarchy/intervention analysis used a time-units-focused synthetic corpus. The primary benchmark remains the original tracked `general` dataset, and the new `time_units` profile is used only for separately named secondary-analysis artifacts.

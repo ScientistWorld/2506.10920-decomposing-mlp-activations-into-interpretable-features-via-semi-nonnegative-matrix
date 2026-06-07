@@ -13,27 +13,28 @@ set -e
 
 cd /home/user
 
-# Layers 9 and 11 produced the best qualitative exclusive-weekday behavior in
-# the paper-aligned sweep: own-token logits increased while other weekday logits
-# decreased. This follow-up keeps SNMF fixed and only tightens the number of
-# intervened neurons to test whether the exclusive groups become more selective.
+# The paper's weekday composition analysis used a time-units-focused corpus and
+# Appendix D sweeps k = 100, 200, 300, 400. Layers 9 and 11 were the strongest
+# late-layer GPT-2 Small settings from the previous sweep, so this run keeps the
+# SNMF procedure fixed and tests larger k on the closer secondary dataset.
 for layer in 9 11; do
-  for neurons in 4 8 16; do
-    out_dir="checkpoints/snmf_gpt2_layer${layer}_n${neurons}"
+  for features in 200 400; do
+    out_dir="checkpoints/snmf_gpt2_time_units_layer${layer}_k${features}"
     bash scripts/method.sh \
         --model-path data/downloads/gpt2 \
         --output-dir "${out_dir}" \
         --layer "${layer}" \
-        --features 100 \
+        --features "${features}" \
         --iterations 100 \
         --keep-percent 5.0 \
-        --intervention-neurons "${neurons}" \
-        --intervention-scale 6.0
+        --intervention-neurons 32 \
+        --intervention-scale 6.0 \
+        --dataset time_units
 
-    cp scoring/scores.json "scoring/scores_layer${layer}_n${neurons}.json"
+    cp scoring/scores.json "scoring/scores_time_units_layer${layer}_k${features}.json"
     python3 -m eval.evaluate_outputs \
         --artifact "${out_dir}/method_outputs.json" \
-        --output "scoring/scores_layer${layer}_n${neurons}_diagnostic.json" \
+        --output "scoring/scores_time_units_layer${layer}_k${features}_diagnostic.json" \
         --include-random-baseline
   done
 done

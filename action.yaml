@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Focused follow-up on GPT-2 layers 9 and 11: rerun SNMF with exclusive interventions using 4, 8, and 16 neurons to improve the weak secondary weekday suppression result; keep core scores.json restored afterward."
+notes: "Run a paper-aligned secondary sweep on the tracked time_units corpus: GPT-2 layers 9 and 11 with SNMF k=200 and k=400, preserving the core scores.json afterward."

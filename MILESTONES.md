@@ -18,3 +18,8 @@
 - Job `fa1f21ef-61e` completed the paper-aligned GPT-2 layer sweep.
 - Layer 9 reached 0.86 positive concept-detection rate versus 0.52 for the matched random sparse diagnostic baseline; layer 11 reached 0.81 versus 0.38.
 - Layers 9 and 11 showed the desired sign pattern for exclusive weekday interventions (own-token increase, other-token decrease), but the normalized deltas were still small, so the secondary intervention claim remains a target for the next job.
+
+### [2026-06-07 14:40] - core_claim_plus
+- Job `ba9d2f10-2a6` completed the focused layer-9/layer-11 intervention-neuron sweep.
+- Tightening exclusive neuron groups did not improve the secondary claim: the best qualitative case was layer 11 with 8 neurons, but the normalized deltas were only 0.106 own-token and -0.051 other-token.
+- Added a tracked `time_units` data profile and submitted a paper-aligned larger-k sweep on layers 9 and 11, matching the paper's focused weekday/time-unit analysis more closely while preserving the SNMF algorithm.

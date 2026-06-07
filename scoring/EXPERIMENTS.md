@@ -10,11 +10,15 @@ The primary `scoring/scores.json` file reports the validated GPT-2 layer-0 setti
 
 The paper-aligned GPT-2 layer sweep is preserved in `scoring/scores_layer3.json`, `scoring/scores_layer6.json`, `scoring/scores_layer9.json`, and `scoring/scores_layer11.json`, with matched random sparse diagnostics in the corresponding `*_diagnostic.json` files. Layers 9 and 11 provide the strongest concept-detection evidence in this reproduction.
 
+Focused weekday/time-unit runs, when present, are saved as `scoring/scores_time_units_*`. These are separate secondary-analysis artifacts and do not replace the primary benchmark unless explicitly promoted after inspection.
+
 ## weekday_exclusive_neuron_intervention
 
 This experiment tests concept specificity under causal intervention. It asks whether groups associated with individual weekdays preferentially affect the matching weekday output rather than indiscriminately increasing all related weekday tokens.
 
 The validated layer-0 benchmark does not reproduce the paper's suppression of non-target weekday alternatives. In the paper-aligned layer sweep, layers 9 and 11 show the correct qualitative sign pattern for this target, but with smaller normalized deltas than the paper's GPT-2 Large result.
+
+The focused layer-9/layer-11 neuron-count sweep is preserved in `scoring/scores_layer9_n*.json` and `scoring/scores_layer11_n*.json`. It did not improve this target: layer 11 with 8 neurons kept the desired sign pattern but remained weak, while layer 9 generally suppressed target and non-target weekdays together.
 
 ## weekday_core_neuron_intervention
 

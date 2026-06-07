@@ -13,7 +13,7 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from data.concept_data import records
+from data.concept_data import DATASETS, records
 from method.snmf import snmf
 
 
@@ -123,9 +123,10 @@ def concept_detection(
     tokenizer,
     layer: int,
     device: torch.device,
+    dataset: str,
     eps: float = 1e-4,
 ) -> list[dict[str, object]]:
-    eval_rows = records("eval")
+    eval_rows = records("eval", dataset=dataset)
     eval_a, eval_meta = collect_mlp_activations(model, tokenizer, eval_rows, layer, device)
     max_by_sentence = sentence_max_cosines(z.cpu(), eval_a.cpu(), eval_meta)
     sentence_labels = {i: row["label"] for i, row in enumerate(eval_rows)}
@@ -387,6 +388,7 @@ def main() -> None:
     parser.add_argument("--top-label-tokens", type=int, default=20)
     parser.add_argument("--intervention-neurons", type=int, default=32)
     parser.add_argument("--intervention-scale", type=float, default=6.0)
+    parser.add_argument("--dataset", choices=sorted(DATASETS), default="general")
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
@@ -397,7 +399,7 @@ def main() -> None:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    train_rows = records("train")
+    train_rows = records("train", dataset=args.dataset)
     train_a, train_meta = collect_mlp_activations(model, tokenizer, train_rows, args.layer, device)
     work_a = train_a.to(device)
     z, y, history = snmf(
@@ -410,7 +412,7 @@ def main() -> None:
     z_cpu = z.detach().cpu()
     y_cpu = y.detach().cpu()
     assignments = assign_feature_labels(y_cpu, train_meta, args.top_label_tokens)
-    detection = concept_detection(z_cpu, assignments, model, tokenizer, args.layer, device)
+    detection = concept_detection(z_cpu, assignments, model, tokenizer, args.layer, device, dataset=args.dataset)
     intervention = weekday_interventions(
         z_cpu,
         assignments,
@@ -424,7 +426,15 @@ def main() -> None:
     )
     baseline_z = random_sparse_baseline(z_cpu, seed=args.seed + 101)
     baseline_assignments = assign_feature_labels(y_cpu[torch.randperm(y_cpu.shape[0])], train_meta, args.top_label_tokens)
-    baseline_detection = concept_detection(baseline_z, baseline_assignments, model, tokenizer, args.layer, device)
+    baseline_detection = concept_detection(
+        baseline_z,
+        baseline_assignments,
+        model,
+        tokenizer,
+        args.layer,
+        device,
+        dataset=args.dataset,
+    )
 
     torch.save({"Z": z_cpu, "Y": y_cpu, "layer": args.layer}, out_dir / "snmf_factors.pt")
     write_json(
