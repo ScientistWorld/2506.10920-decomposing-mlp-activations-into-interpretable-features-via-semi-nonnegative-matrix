@@ -29,4 +29,4 @@
 - The exclusive weekday suppression result is still not reproduced, so secondary-claim milestones are not claimed.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The reusable environment is packaged and validated across GPT-2 layers 0 and 2; secondary exclusive-neuron suppression remains a documented gap.
+- Completed at milestone `core_claim_plus`.
