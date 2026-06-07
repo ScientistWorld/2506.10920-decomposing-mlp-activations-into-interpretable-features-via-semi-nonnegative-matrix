@@ -13,7 +13,7 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from data.concept_data import neutral_records, records
+from data.concept_data import records
 from method.snmf import snmf
 
 
@@ -143,17 +143,17 @@ def concept_detection(
             for sid, lab in sentence_labels.items()
             if lab != label
         ]
-        # Cosines can be negative for poorly aligned features; shift to a positive
-        # range before the log-ratio while preserving ordering.
-        act_mean = sum(s + 1.0 + eps for s in act_scores) / len(act_scores)
-        neu_mean = sum(s + 1.0 + eps for s in neu_scores) / len(neu_scores)
+        # Paper metric: log ratio of mean maximum cosine similarities.
+        # Clamp only to avoid undefined logs for degenerate/random features.
+        act_mean = max(sum(act_scores) / len(act_scores), eps)
+        neu_mean = max(sum(neu_scores) / len(neu_scores), eps)
         score = math.log(act_mean / neu_mean)
         results.append(
             {
                 "feature": feature,
                 "label": label,
-                "activating_mean_shifted_cosine": act_mean,
-                "neutral_mean_shifted_cosine": neu_mean,
+                "activating_mean_cosine": act_mean,
+                "neutral_mean_cosine": neu_mean,
                 "concept_detection_score": score,
                 "positive": score > 0,
             }
