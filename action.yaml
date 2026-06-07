@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: core_claim
-notes: "Layer 1 had strong shared-core intervention but weaker concept detection than random sparse, so keep milestone at core_claim. Submit GPT-2 layer 2 SNMF run with diagnostic random-baseline scoring; restore layer-0 scores after the job."
+action: done
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: "Layer 2 supports the core claim on an additional setting: concept detection beats matched random sparse and the shared weekday core intervention remains strongly positive. Secondary exclusive-neuron suppression is still unreproduced and documented."

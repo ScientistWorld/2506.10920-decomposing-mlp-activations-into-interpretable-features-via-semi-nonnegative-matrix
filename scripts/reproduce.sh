@@ -19,3 +19,27 @@ set -e
 cd /home/user
 
 bash scripts/method.sh
+python3 -m eval.evaluate_outputs \
+  --artifact checkpoints/snmf_gpt2_core/method_outputs.json \
+  --output scoring/scores_diagnostic.json \
+  --include-random-baseline
+
+bash scripts/method.sh \
+  --model-path data/downloads/gpt2 \
+  --output-dir checkpoints/snmf_gpt2_layer2 \
+  --layer 2 \
+  --features 100 \
+  --iterations 80 \
+  --keep-percent 5.0 \
+  --intervention-neurons 32 \
+  --intervention-scale 6.0
+
+cp scoring/scores.json scoring/scores_layer2.json
+python3 -m eval.evaluate_outputs \
+  --artifact checkpoints/snmf_gpt2_layer2/method_outputs.json \
+  --output scoring/scores_layer2_diagnostic.json \
+  --include-random-baseline
+
+# Keep the primary score file on the validated layer-0 core setting while
+# preserving the layer-2 expansion in scoring/scores_layer2*.json.
+bash scripts/evaluate.sh checkpoints/snmf_gpt2_core/method_outputs.json

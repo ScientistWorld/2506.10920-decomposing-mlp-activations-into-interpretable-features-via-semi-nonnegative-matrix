@@ -17,12 +17,13 @@
 - Job `4a2259f6-4b3` failed before evaluation with `NameError: Counter is not defined` after a cleanup removed an import still needed by feature-label assignment.
 - Job `c224cdcc-1ea` completed successfully after the import fix. It restored a strong shared weekday core effect (mean weekday delta 15.54), but exclusive weekday interventions still moved all weekday tokens together (own 4.41, other 4.39).
 - Job `395539a3-f95` completed successfully with contrastive exclusive directions. After normalizing intervention deltas to the 2.0 activation-unit scoring scale, final reproduced scores are: concept detection positive-feature rate 0.65, shared weekday core mean logit delta 5.18, exclusive own-token delta 1.15, and exclusive other-token delta 1.14.
+- Job `9986ec93-f18` completed successfully for GPT-2 layer 1. It reproduced a strong shared weekday core intervention (24.85 normalized), but concept detection did not beat the matched random sparse diagnostic baseline (SNMF 0.60, random 0.64), so it is not counted as an expanded claim.
+- Job `588d8089-20d` completed successfully for GPT-2 layer 2. It supports `core_claim_plus`: SNMF concept detection beat the matched random sparse diagnostic baseline (SNMF 0.58, random 0.46), and the shared weekday core intervention remained strongly positive (15.67 normalized).
 
 ## Remaining
 
 - The minimum `core_claim` is reached by concept detection and the shared weekday causal intervention.
-- Layer 1 reproduced a strong shared weekday core intervention but did not improve concept detection over the random sparse baseline, so it is not counted as `core_claim_plus`.
-- A layer-2 GPT-2 run is prepared to test another additional setting. If it succeeds, document it as `core_claim_plus`; if it fails, keep the validated layer-0 scores as the primary result.
+- The reproduction has reached `core_claim_plus` on GPT-2 layers 0 and 2.
 - A future extension should focus on the unreproduced secondary exclusive-neuron suppression result. Likely next axes are later GPT-2 layers, a larger model, or a closer recreation of the paper's LLM-generated weekday examples.
 
 ## Issues

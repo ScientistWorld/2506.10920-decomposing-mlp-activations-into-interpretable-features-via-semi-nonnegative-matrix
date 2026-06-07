@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -23,5 +23,10 @@
 - Layer-1 concept detection did not beat the matched random-sparse diagnostic baseline, so it is not counted as `core_claim_plus`.
 - Added diagnostic random-sparse score generation for auxiliary score files and prepared a layer-2 run.
 
+### [2026-06-07 14:23] - core_claim_plus
+- Layer-2 GPT-2 SNMF run completed successfully.
+- On layer 2, SNMF concept detection beat the matched random-sparse diagnostic baseline, and the shared weekday core intervention remained strongly positive.
+- The exclusive weekday suppression result is still not reproduced, so secondary-claim milestones are not claimed.
+
 ## Stop Justification
-- Completed at milestone `core_claim` so far. The reusable environment is packaged and validated; an additional layer run is pending to test whether `core_claim_plus` is supported.
+- Completed at milestone `core_claim_plus`. The reusable environment is packaged and validated across GPT-2 layers 0 and 2; secondary exclusive-neuron suppression remains a documented gap.
