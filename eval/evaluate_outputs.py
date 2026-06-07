@@ -11,7 +11,7 @@ def mean(values: list[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
-def evaluate(artifact: Path) -> dict[str, object]:
+def evaluate(artifact: Path, include_random_baseline: bool = False) -> dict[str, object]:
     payload = json.loads(artifact.read_text())
     detection = payload["concept_detection"]
     intervention = payload["weekday_intervention"]
@@ -35,6 +35,13 @@ def evaluate(artifact: Path) -> dict[str, object]:
             }
         }
     }
+    random_detection = payload.get("random_sparse_baseline_detection", [])
+    random_positive = [1.0 if row["positive"] else 0.0 for row in random_detection]
+    if include_random_baseline and random_positive:
+        scores["experiments"]["concept_detection_positive_rate"]["results"]["random_sparse"] = {
+            "positive_feature_rate": mean(random_positive),
+            "feature_count": len(random_detection),
+        }
     if not intervention.get("skipped", False):
         scores["experiments"]["weekday_exclusive_neuron_intervention"] = {
             "results": {
@@ -59,8 +66,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", default="checkpoints/snmf_gpt2_core/method_outputs.json")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument(
+        "--include-random-baseline",
+        action="store_true",
+        help="Include the diagnostic random sparse baseline. Do not use for scoring/scores.json unless reference.json also defines it.",
+    )
     args = parser.parse_args()
-    scores = evaluate(Path(args.artifact))
+    scores = evaluate(Path(args.artifact), include_random_baseline=args.include_random_baseline)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")

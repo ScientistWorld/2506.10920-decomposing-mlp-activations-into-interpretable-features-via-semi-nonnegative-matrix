@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Audit restored core_claim and fixed method.sh output-dir evaluation. Submit a short GPT-2 layer-1 SNMF run to see whether the core claim extends to an additional setting; layer-0 scores are restored after the job."
+notes: "Layer 1 had strong shared-core intervention but weaker concept detection than random sparse, so keep milestone at core_claim. Submit GPT-2 layer 2 SNMF run with diagnostic random-baseline scoring; restore layer-0 scores after the job."

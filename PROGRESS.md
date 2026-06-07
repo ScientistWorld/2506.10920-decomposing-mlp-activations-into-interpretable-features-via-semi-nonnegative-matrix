@@ -21,7 +21,8 @@
 ## Remaining
 
 - The minimum `core_claim` is reached by concept detection and the shared weekday causal intervention.
-- A layer-1 GPT-2 run is prepared to test whether the core claim holds on an additional setting. If it succeeds, document it as `core_claim_plus`; if it fails, keep the validated layer-0 scores as the primary result.
+- Layer 1 reproduced a strong shared weekday core intervention but did not improve concept detection over the random sparse baseline, so it is not counted as `core_claim_plus`.
+- A layer-2 GPT-2 run is prepared to test another additional setting. If it succeeds, document it as `core_claim_plus`; if it fails, keep the validated layer-0 scores as the primary result.
 - A future extension should focus on the unreproduced secondary exclusive-neuron suppression result. Likely next axes are later GPT-2 layers, a larger model, or a closer recreation of the paper's LLM-generated weekday examples.
 
 ## Issues

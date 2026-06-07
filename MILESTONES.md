@@ -18,5 +18,10 @@
 - Fixed `scripts/method.sh` so non-default `--output-dir` runs are evaluated against their own `method_outputs.json`.
 - Prepared a layer-1 GPT-2 SNMF run to test whether the reproduction can be expanded beyond the minimum setting.
 
+### [2026-06-07 14:20] - core_claim
+- Layer-1 GPT-2 SNMF run completed successfully and reproduced a strong shared weekday core intervention.
+- Layer-1 concept detection did not beat the matched random-sparse diagnostic baseline, so it is not counted as `core_claim_plus`.
+- Added diagnostic random-sparse score generation for auxiliary score files and prepared a layer-2 run.
+
 ## Stop Justification
 - Completed at milestone `core_claim` so far. The reusable environment is packaged and validated; an additional layer run is pending to test whether `core_claim_plus` is supported.
