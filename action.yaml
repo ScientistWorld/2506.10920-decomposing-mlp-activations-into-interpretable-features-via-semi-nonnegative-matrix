@@ -1,9 +1,9 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
+# This iteration submits the train/test split evaluation job.
+# Once you set action to 'submit', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: recomputed concept positivity from numeric scores; added concept margin/gap/coverage and intervention selectivity/coverage metrics; completed reference metric descriptions. Notes: artifact-level scoring remains lightweight but still trusts saved numeric fields."
+notes: "Run scripts/evaluate_train.sh and scripts/evaluate_test.sh over all saved checkpoints to populate split scores."
