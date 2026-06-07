@@ -38,88 +38,67 @@
           "feature_count": 100
         },
         "snmf_gpt2_core": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6923076923076923
+          "type": "baseline"
         },
         "snmf_gpt2_layer1": {
-          "type": "proposed",
-          "positive_feature_rate": 0.5970149253731343
+          "type": "baseline"
         },
         "snmf_gpt2_layer11": {
-          "type": "proposed",
-          "positive_feature_rate": 0.8472222222222222
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n16": {
-          "type": "proposed",
-          "positive_feature_rate": 0.8472222222222222
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n4": {
-          "type": "proposed",
-          "positive_feature_rate": 0.8472222222222222
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n8": {
-          "type": "proposed",
-          "positive_feature_rate": 0.8472222222222222
+          "type": "baseline"
         },
         "snmf_gpt2_layer2": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6268656716417911
+          "type": "baseline"
         },
         "snmf_gpt2_layer3": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6363636363636364
+          "type": "baseline"
         },
         "snmf_gpt2_layer6": {
-          "type": "proposed",
-          "positive_feature_rate": 0.7432432432432432
+          "type": "baseline"
         },
         "snmf_gpt2_layer9": {
-          "type": "proposed",
-          "positive_feature_rate": 0.859375
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n16": {
-          "type": "proposed",
-          "positive_feature_rate": 0.859375
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n4": {
-          "type": "proposed",
-          "positive_feature_rate": 0.859375
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n8": {
-          "type": "proposed",
-          "positive_feature_rate": 0.859375
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k200": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6792452830188679
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k200_positive": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6792452830188679
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k400": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6283185840707964
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k400_positive": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6283185840707964
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k200": {
-          "type": "proposed",
-          "positive_feature_rate": 0.7247706422018348
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k200_positive": {
-          "type": "proposed",
-          "positive_feature_rate": 0.7247706422018348
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k400": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6425339366515838
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k400_positive": {
-          "type": "proposed",
-          "positive_feature_rate": 0.6425339366515838
+          "type": "baseline"
         }
       }
     },
@@ -151,88 +130,67 @@
           "mean_other_token_logit_delta": -1.630952380952381
         },
         "snmf_gpt2_core": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 1.1027908325195312
+          "type": "baseline"
         },
         "snmf_gpt2_layer1": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": -5.875568389892578
+          "type": "baseline"
         },
         "snmf_gpt2_layer11": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 0.9561983744303384
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n16": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 0.7271626790364583
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n4": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": -0.351608912150065
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n8": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": -0.20565605163574216
+          "type": "baseline"
         },
         "snmf_gpt2_layer2": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 2.9200236002604165
+          "type": "baseline"
         },
         "snmf_gpt2_layer3": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 0.7298857371012369
+          "type": "baseline"
         },
         "snmf_gpt2_layer6": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 0.3477993011474609
+          "type": "baseline"
         },
         "snmf_gpt2_layer9": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 0.6404787699381509
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n16": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": -0.4998944600423177
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n4": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": -0.3974043528238932
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n8": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": -0.6717650095621744
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k200": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": -0.24424362182617188
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k200_positive": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 0.6011498769124348
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k400": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 2.22543716430664
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k400_positive": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 1.3469327290852864
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k200": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 1.1653849283854165
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k200_positive": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 3.3710269927978516
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k400": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 3.0374005635579424
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k400_positive": {
-          "type": "proposed",
-          "mean_own_token_logit_delta": 5.896421432495116
+          "type": "baseline"
         }
       }
     },
@@ -259,88 +217,67 @@
           "num_weekday_tokens": 7
         },
         "snmf_gpt2_core": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 5.186713536580403
+          "type": "baseline"
         },
         "snmf_gpt2_layer1": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 24.86285591125488
+          "type": "baseline"
         },
         "snmf_gpt2_layer11": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -6.701320648193359
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n16": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -4.609842936197916
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n4": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -7.785847981770833
+          "type": "baseline"
         },
         "snmf_gpt2_layer11_n8": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -8.173447926839192
+          "type": "baseline"
         },
         "snmf_gpt2_layer2": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 15.60491625467936
+          "type": "baseline"
         },
         "snmf_gpt2_layer3": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 2.04689089457194
+          "type": "baseline"
         },
         "snmf_gpt2_layer6": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -2.796841303507487
+          "type": "baseline"
         },
         "snmf_gpt2_layer9": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -0.0033562978108723947
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n16": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 0.2917868296305338
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n4": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -0.8193677266438801
+          "type": "baseline"
         },
         "snmf_gpt2_layer9_n8": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 1.32623291015625
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k200": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 4.4473527272542315
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k200_positive": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 4.4473527272542315
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k400": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -7.513345082600911
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer11_k400_positive": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -7.513345082600911
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k200": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -0.4307823181152344
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k200_positive": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": -0.4307823181152344
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k400": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 1.8877938588460286
+          "type": "baseline"
         },
         "snmf_gpt2_time_units_layer9_k400_positive": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 1.8877938588460286
+          "type": "baseline"
         }
       }
     }
