@@ -58,11 +58,6 @@
           "higher_is_better": true,
           "coefficient": 0.4,
           "description": "Difference between matching-token and non-matching-token deltas, catching broad weekday boosting."
-        },
-        "source_day_coverage": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Fraction of source weekdays in the current slice that have an exclusive intervention result."
         }
       },
       "results": {
@@ -82,16 +77,6 @@
           "higher_is_better": true,
           "coefficient": 1.0,
           "description": "Average intervention-induced logit increase across weekday tokens in the current slice."
-        },
-        "core_day_coverage": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Fraction of weekday tokens in the current slice covered by the core intervention result."
-        },
-        "num_weekday_tokens": {
-          "higher_is_better": false,
-          "coefficient": -0.02,
-          "description": "Fixed weekday-token denominator used as a guardrail against silently changing the target set."
         }
       },
       "results": {

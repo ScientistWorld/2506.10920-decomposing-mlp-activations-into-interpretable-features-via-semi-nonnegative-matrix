@@ -6,4 +6,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run scripts/evaluate_train.sh and scripts/evaluate_test.sh over all saved checkpoints to populate split scores."
+notes: "Rescore train/test after moving saturated intervention coverage guardrails out of scored metrics."

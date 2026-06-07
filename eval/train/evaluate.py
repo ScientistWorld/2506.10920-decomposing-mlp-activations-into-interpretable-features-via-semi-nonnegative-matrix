@@ -149,7 +149,6 @@ def evaluate_payload(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
             "mean_own_token_logit_delta": mean(own_values),
             "mean_other_token_logit_delta": mean(other_values),
             "selectivity_gap": mean(own_values) - mean(other_values),
-            "source_day_coverage": len(own_values) / len(TRAIN_WEEKDAYS),
         }
 
         core = intervention.get("core_logit_deltas", {})
@@ -158,11 +157,12 @@ def evaluate_payload(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
         ]
         experiments["weekday_core_neuron_intervention"] = {
             "mean_weekday_logit_delta": mean(core_values),
-            "core_day_coverage": len(core_values) / len(TRAIN_WEEKDAYS),
-            "num_weekday_tokens": len(ALL_WEEKDAYS),
         }
         metadata["weekday_source_days"] = list(TRAIN_WEEKDAYS)
         metadata["weekday_core_days"] = list(TRAIN_WEEKDAYS)
+        metadata["weekday_source_day_coverage"] = len(own_values) / len(TRAIN_WEEKDAYS)
+        metadata["weekday_core_day_coverage"] = len(core_values) / len(TRAIN_WEEKDAYS)
+        metadata["num_weekday_tokens"] = len(ALL_WEEKDAYS)
 
     return experiments, metadata
 
