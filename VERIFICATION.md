@@ -2,29 +2,28 @@
 
 ## Initial Assessment
 
-The workspace already contained a packaged reproduction at `core_claim_plus`. The method implementation runs the paper's semi-nonnegative factorization workflow on GPT-2 Small MLP activations, the evaluator reads saved artifacts rather than rerunning the method, and previous train/test artifact evaluation had completed successfully.
+The workspace started from a claimed `core_claim_plus` reproduction. That claim is justified: the code implements the paper's semi-nonnegative factorization workflow on GPT-2 Small MLP activations, the main evaluators read saved method artifacts, and the reproduced results support the core concept-detection and shared weekday-representation claims on more than one setting.
 
-The claimed milestone was justified: the core concept-detection and shared weekday-representation claims are reproduced on multiple settings, while the exclusive weekday-neuron suppression result is clearly documented as not reproduced.
+The secondary exclusive weekday-neuron suppression result remains weak and is documented as unreproduced. That prevents a higher milestone, but it does not invalidate `core_claim_plus`.
 
 ## Issues Found
 
-- Minor: `scoring/EXPERIMENTS.md` and one target example included method-facing details that should not appear in from-scratch-facing scoring documentation.
-- Minor: generated workflow artifacts under `jobs/` and `trajectory/`, plus local core dumps and Python caches, were present in the workspace/tracked tree.
-- None critical: no fabricated scores, scored wall-clock metrics, method imports from `eval/`, broken download URLs, or `shared/` dependencies in committed code were found.
+- Minor: the default artifact evaluator omitted several nonzero-coefficient metrics from `scoring/scores.json` even though the saved method artifact contained enough information to compute them. This weakened scoring completeness for future gym users.
+- None critical: no fabricated scores, scored wall-clock metrics, method imports from `eval/`, broken download URLs, or committed `shared/` dependencies were found.
 
 ## Fixes Applied
 
-- Rewrote `scoring/EXPERIMENTS.md` to describe each experiment only at the scientific objective level.
-- Reworded `scoring/TARGETS.md` examples to avoid naming the reproduced method or a method-specific checkpoint path.
-- Removed generated workflow artifacts from version control, deleted local core/cache files, and added `jobs/` to `.gitignore`.
-- Verified all URLs in `scripts/download.sh` resolve successfully with `curl -I -L --max-time 15`.
-- Re-ran validation after cleanup.
+- Updated `eval/evaluate_outputs.py` to emit the full computable metric set used by the rubric: concept detection margin, activation-neutral gap, label coverage, and weekday selectivity gap.
+- Added the paper-side selectivity gap to `scoring/reference.json` as the difference between the reported own-token and other-token intervention deltas.
+- Regenerated `scoring/scores.json` from the saved artifact with `scripts/evaluate.sh`.
+- Verified all `scripts/download.sh` URLs with `curl -I -L --max-time 20`; each GPT-2 file resolved with HTTP 200.
+- Re-ran `python3 validate.py --compare`; all scoring, separation, and train/test checks passed.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. Improve-mode agents can build from the reproduced method and existing scores, and from-scratch agents can use the method-agnostic problem, data, and evaluation interface without being handed the paper's implementation details.
+The workspace is ready to serve as a research gym. Improve-mode agents can build from the reproduced method and existing artifacts, and from-scratch agents can use the method-agnostic problem, data, and evaluation interface without depending on the paper's implementation.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
 - Confidence: high
-- Key limitation: the secondary exclusive weekday-neuron suppression claim remains unreproduced, while the core and expanded concept-detection/shared-core claims are supported.
+- Key limitation: scaled GPT-2 Small reproduction with fixed agent-authored concept sentences; selective exclusive-weekday suppression remains unreproduced.

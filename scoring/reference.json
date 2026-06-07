@@ -127,7 +127,8 @@
         "snmf_weekday_exclusive": {
           "type": "proposed",
           "mean_own_token_logit_delta": 2.2714285714285714,
-          "mean_other_token_logit_delta": -1.630952380952381
+          "mean_other_token_logit_delta": -1.630952380952381,
+          "selectivity_gap": 3.9023809523809527
         },
         "snmf_gpt2_core": {
           "type": "baseline"

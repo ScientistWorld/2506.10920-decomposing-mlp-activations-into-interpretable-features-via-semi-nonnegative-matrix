@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final autonomous audit passed validate.py --compare; packaged milestone remains core_claim_plus with exclusive-neuron suppression documented as a secondary gap."
+notes: "Final verification passed after scoring-completeness fix; packaged milestone remains core_claim_plus with exclusive-neuron suppression documented as a secondary gap."

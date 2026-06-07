@@ -48,3 +48,8 @@
 - Autonomous final audit re-ran `python3 validate.py --compare`; all validation checks passed.
 - Confirmed `scores.json`, `scores_train.json`, and `scores_test.json` are artifact-only evaluations of saved SNMF outputs.
 - Kept the milestone at `core_claim_plus`; no higher milestone is claimed because selective exclusive-weekday suppression is still not reproduced.
+
+### [2026-06-07 15:29] - core_claim_plus
+- Final verification found a scoring-completeness gap in the default artifact evaluator: several nonzero-coefficient metrics were computable from saved outputs but omitted from `scores.json`.
+- Updated `eval/evaluate_outputs.py` and regenerated `scoring/scores.json` so concept margins, label coverage, and weekday selectivity gap are scored.
+- Re-ran `python3 validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.
