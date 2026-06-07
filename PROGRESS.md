@@ -13,6 +13,7 @@
 - Job `cdb8226c-301` completed successfully. Initial SNMF concept detection positive-feature rate was 0.65 versus 0.51 for the random sparse baseline. The initial shared weekday intervention increased weekday logits, but exclusive weekday groups were not selective.
 - The evaluator schema now matches `reference.json`; `python3 validate.py --compare` passes on the existing artifact. The existing artifact remains below `core_claim` because the exclusive weekday metric reports mean own-token delta 36.74 and mean other-token delta 36.81.
 - Job `16dfa8ad-f5d` completed successfully with the signed component intervention. Concept detection stayed at 0.65, but the ranked exclusive intervention was still weak (own 0.25, other 0.24) and the core group was empty, so `core_claim` is not reached.
+- Job `4a2259f6-4b3` failed before evaluation with `NameError: Counter is not defined` after a cleanup removed an import still needed by feature-label assignment.
 
 ## Remaining
 
@@ -25,6 +26,7 @@
 - Fixed container command mismatch by using `python3` in scripts. The setup log shows dependencies installed successfully into `/usr` for Python 3.10.
 - First successful run showed that flat positive MLP activation interventions are too broad for the exclusive weekday claim. The method now uses signed SNMF feature components and ranks detected weekday features and neurons by induced target-token logit contrast.
 - Second successful run showed that ranking by target contrast alone can eliminate the shared core and that several weekday features have negative linear specificity. The next run flips such feature directions for exclusive probes and evaluates a separate shared-core activation.
+- Fixed the `Counter` import regression from the directional-probe cleanup.
 
 ## Deviations from Paper
 

@@ -28,5 +28,9 @@
 - The run did not support `core_claim`: concept detection remained plausible at 0.65, but exclusive weekday deltas were weak and nonselective, and the shared core intervention was zero because no core neurons were selected.
 - Updated the next method run to use explicit intervention signs for signed SNMF weekday features and a separately selected shared weekday core.
 
+### [2026-06-07 14:24] - method_runs
+- Job `4a2259f6-4b3` failed during feature-label assignment because `Counter` had been removed from imports.
+- Restored the import and kept the current milestone at `method_runs`; no new scores were produced by this failed job.
+
 ## Stop Justification
 - Not stopped.
