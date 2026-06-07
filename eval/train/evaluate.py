@@ -1,0 +1,193 @@
+"""Visible train-slice scoring for saved method artifacts.
+
+This module is intentionally artifact-only: it reads method_outputs.json files
+and does not import or execute method code.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+
+TRAIN_CONCEPT_LABELS = {
+    "monday",
+    "tuesday",
+    "friday",
+    "saturday",
+    "programming",
+    "cooking",
+}
+KNOWN_CONCEPT_LABELS = TRAIN_CONCEPT_LABELS | {
+    "wednesday",
+    "thursday",
+    "sunday",
+    "music",
+}
+TRAIN_WEEKDAYS = ("monday", "tuesday", "friday", "saturday")
+ALL_WEEKDAYS = (
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+)
+SPLIT_SALT = "snmf-eval-split-v1"
+
+
+def mean(values: list[float]) -> float:
+    return sum(values) / len(values) if values else 0.0
+
+
+def method_name_for_artifact(path: Path) -> str:
+    raw = path.parent.name if path.name == "method_outputs.json" else path.stem
+    name = re.sub(r"[^A-Za-z0-9_.-]+", "_", raw).strip("_.-")
+    return name or "method"
+
+
+def unique_method_names(artifacts: list[Path]) -> dict[str, Path]:
+    names: dict[str, Path] = {}
+    counts: dict[str, int] = {}
+    for artifact in artifacts:
+        base = method_name_for_artifact(artifact)
+        count = counts.get(base, 0)
+        counts[base] = count + 1
+        name = base if count == 0 else f"{base}_{count + 1}"
+        names[name] = artifact
+    return names
+
+
+def discover_artifacts(path: Path) -> list[Path]:
+    if path.is_file():
+        return [path]
+    if path.is_dir():
+        return sorted(path.glob("**/method_outputs.json"))
+    raise SystemExit(f"Artifact path does not exist: {path}")
+
+
+def row_hash(row: dict[str, Any]) -> int:
+    key = f"{row.get('label', '')}:{row.get('feature', '')}"
+    digest = hashlib.sha256(f"{SPLIT_SALT}:{key}".encode("utf-8")).digest()
+    return int.from_bytes(digest[:8], "big")
+
+
+def select_detection_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    selected = [row for row in rows if row.get("label") in TRAIN_CONCEPT_LABELS]
+    unknown = [row for row in rows if row.get("label") not in KNOWN_CONCEPT_LABELS]
+    selected.extend(row for row in unknown if row_hash(row) % 2 == 0)
+    if selected:
+        return selected
+
+    ordered = sorted(rows, key=row_hash)
+    return ordered[: len(ordered) // 2]
+
+
+def scaled_intervention(payload: dict[str, Any]) -> tuple[dict[str, Any], float]:
+    intervention = payload["weekday_intervention"]
+    run_scale = float(payload.get("config", {}).get("intervention_scale", 2.0))
+    score_scale = 2.0 / run_scale if run_scale else 1.0
+    return intervention, score_scale
+
+
+def evaluate_payload(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    detection = payload["concept_detection"]
+    selected_detection = select_detection_rows(detection)
+    positive = [1.0 if row["positive"] else 0.0 for row in selected_detection]
+
+    experiments: dict[str, Any] = {
+        "concept_detection_positive_rate": {
+            "positive_feature_rate": mean(positive),
+            "feature_count": len(detection),
+        }
+    }
+    metadata: dict[str, Any] = {
+        "concept_labels": sorted(TRAIN_CONCEPT_LABELS),
+        "selected_concept_rows": len(selected_detection),
+        "total_concept_rows": len(detection),
+    }
+
+    intervention, score_scale = scaled_intervention(payload)
+    if not intervention.get("skipped", False):
+        exclusive = intervention.get("exclusive_logit_deltas", {})
+        own_values: list[float] = []
+        other_values: list[float] = []
+        for source_day in TRAIN_WEEKDAYS:
+            day_deltas = exclusive.get(source_day, {})
+            if source_day in day_deltas:
+                own_values.append(float(day_deltas[source_day]) * score_scale)
+            other_values.extend(
+                float(delta) * score_scale
+                for target_day, delta in day_deltas.items()
+                if target_day != source_day
+            )
+
+        experiments["weekday_exclusive_neuron_intervention"] = {
+            "mean_own_token_logit_delta": mean(own_values),
+            "mean_other_token_logit_delta": mean(other_values),
+        }
+
+        core = intervention.get("core_logit_deltas", {})
+        core_values = [
+            float(core[day]) * score_scale for day in TRAIN_WEEKDAYS if day in core
+        ]
+        experiments["weekday_core_neuron_intervention"] = {
+            "mean_weekday_logit_delta": mean(core_values),
+            "num_weekday_tokens": len(ALL_WEEKDAYS),
+        }
+        metadata["weekday_source_days"] = list(TRAIN_WEEKDAYS)
+        metadata["weekday_core_days"] = list(TRAIN_WEEKDAYS)
+
+    return experiments, metadata
+
+
+def build_scores(artifact_root: Path) -> dict[str, Any]:
+    artifacts = discover_artifacts(artifact_root)
+    if not artifacts:
+        raise SystemExit(f"No method_outputs.json artifacts found under {artifact_root}")
+
+    methods = unique_method_names(artifacts)
+    scores: dict[str, Any] = {
+        "_metadata": {
+            "slice": "train",
+            "artifact_root": str(artifact_root),
+            "methods": {name: str(path) for name, path in methods.items()},
+            "split": {
+                "concept": "fixed visible concept-label subset plus even hash bucket for unknown labels",
+                "weekday": list(TRAIN_WEEKDAYS),
+            },
+            "per_method": {},
+        },
+        "experiments": {},
+    }
+
+    for method_name, artifact in methods.items():
+        payload = json.loads(artifact.read_text())
+        method_scores, method_metadata = evaluate_payload(payload)
+        scores["_metadata"]["per_method"][method_name] = method_metadata
+        for experiment, metrics in method_scores.items():
+            results = scores["experiments"].setdefault(experiment, {"results": {}})
+            results["results"][method_name] = metrics
+
+    return scores
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--artifacts", default="checkpoints")
+    parser.add_argument("--output", default="scoring/scores_train.json")
+    args = parser.parse_args()
+
+    scores = build_scores(Path(args.artifacts))
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
+
+
+if __name__ == "__main__":
+    main()
