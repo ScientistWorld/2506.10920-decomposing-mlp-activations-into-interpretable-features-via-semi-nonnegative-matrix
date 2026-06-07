@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Rerun GPT-2 SNMF after explicit feature-direction signs and restored shared weekday core; expect regenerated scores to test core_claim."
+notes: "Retry GPT-2 SNMF directional weekday run after restoring Counter import; expect regenerated scores to test core_claim."
