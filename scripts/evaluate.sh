@@ -27,4 +27,4 @@ cd /home/user
 mkdir -p scoring
 
 artifact="${1:-checkpoints/snmf_gpt2_core/method_outputs.json}"
-python -m eval.evaluate_outputs --artifact "$artifact" --output scoring/scores.json
+python3 -m eval.evaluate_outputs --artifact "$artifact" --output scoring/scores.json

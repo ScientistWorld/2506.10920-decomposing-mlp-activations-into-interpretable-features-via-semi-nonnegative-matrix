@@ -10,6 +10,7 @@
 ## Results
 
 - No reproduced scores yet. A compute job must run `scripts/run.sh` before any milestone above `none` is claimed.
+- Job `4a0f55f3-39e` failed with exit code 127 before running SNMF (`python: command not found`).
 
 ## Remaining
 
@@ -19,6 +20,7 @@
 ## Issues
 
 - The paper used paid/proprietary LLM calls for sentence generation and judging. This reproduction replaces those with fixed agent-authored concept sentences and deterministic metrics so compute jobs require no internet or paid APIs.
+- Fixed container command mismatch by using `python3` in scripts. The setup log shows dependencies installed successfully into `/usr` for Python 3.10.
 
 ## Deviations from Paper
 

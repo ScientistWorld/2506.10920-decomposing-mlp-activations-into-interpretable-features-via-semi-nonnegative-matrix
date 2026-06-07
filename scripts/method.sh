@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-python -m method.gpt2_snmf_repro "$@"
+python3 -m method.gpt2_snmf_repro "$@"
 bash scripts/evaluate.sh checkpoints/snmf_gpt2_core/method_outputs.json
