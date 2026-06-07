@@ -14,11 +14,12 @@
 - The evaluator schema now matches `reference.json`; `python3 validate.py --compare` passes on the existing artifact. The existing artifact remains below `core_claim` because the exclusive weekday metric reports mean own-token delta 36.74 and mean other-token delta 36.81.
 - Job `16dfa8ad-f5d` completed successfully with the signed component intervention. Concept detection stayed at 0.65, but the ranked exclusive intervention was still weak (own 0.25, other 0.24) and the core group was empty, so `core_claim` is not reached.
 - Job `4a2259f6-4b3` failed before evaluation with `NameError: Counter is not defined` after a cleanup removed an import still needed by feature-label assignment.
+- Job `c224cdcc-1ea` completed successfully after the import fix. It restored a strong shared weekday core effect (mean weekday delta 15.54), but exclusive weekday interventions still moved all weekday tokens together (own 4.41, other 4.39).
 
 ## Remaining
 
-- Rerun after adding explicit intervention signs for negative-specificity SNMF features and restoring a nonempty shared weekday core selected by mean weekday feature loading.
-- Inspect whether directional exclusive neuron interventions improve own-token specificity and whether the restored shared core again promotes weekday tokens.
+- Rerun after changing exclusive probes to a contrastive SNMF direction: target signed weekday feature minus the mean of the other signed weekday features.
+- Inspect whether contrastive exclusive neuron interventions improve own-token specificity while preserving the shared-core result.
 
 ## Issues
 
@@ -27,6 +28,7 @@
 - First successful run showed that flat positive MLP activation interventions are too broad for the exclusive weekday claim. The method now uses signed SNMF feature components and ranks detected weekday features and neurons by induced target-token logit contrast.
 - Second successful run showed that ranking by target contrast alone can eliminate the shared core and that several weekday features have negative linear specificity. The next run flips such feature directions for exclusive probes and evaluates a separate shared-core activation.
 - Fixed the `Counter` import regression from the directional-probe cleanup.
+- Third successful run showed that signed single-feature interventions still contain a broad weekday direction. Exclusive probes now subtract the mean of the other signed weekday feature directions before choosing neurons and intervening.
 
 ## Deviations from Paper
 

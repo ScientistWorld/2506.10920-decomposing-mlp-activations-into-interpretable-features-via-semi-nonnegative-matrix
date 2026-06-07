@@ -32,5 +32,10 @@
 - Job `4a2259f6-4b3` failed during feature-label assignment because `Counter` had been removed from imports.
 - Restored the import and kept the current milestone at `method_runs`; no new scores were produced by this failed job.
 
+### [2026-06-07 14:31] - method_runs
+- Job `c224cdcc-1ea` completed successfully and restored the shared weekday core effect with mean weekday logit delta 15.54.
+- Exclusive weekday probes remained nonselective, with own-token delta 4.41 and other-token delta 4.39.
+- Updated the next run to use contrastive SNMF exclusive directions that subtract the mean of the other signed weekday features.
+
 ## Stop Justification
 - Not stopped.

@@ -252,18 +252,28 @@ def weekday_interventions(
     c_proj = get_c_proj_weight(model, layer).detach().cpu().float()
     unembed = model.get_input_embeddings().weight.detach().cpu().float()
 
-    def neuron_specificity(feature_idx: int, day: str) -> torch.Tensor:
-        sign = float(selection_diagnostics.get(day, {}).get("intervention_sign", 1.0))
+    signed_features = {
+        day: float(selection_diagnostics.get(day, {}).get("intervention_sign", 1.0)) * z[:, int(feat)].float()
+        for day, feat in available.items()
+    }
+
+    def exclusive_contrast(day: str) -> torch.Tensor:
+        others = [vec for other_day, vec in signed_features.items() if other_day != day]
+        if not others:
+            return signed_features[day]
+        return signed_features[day] - torch.stack(others, dim=0).mean(dim=0)
+
+    def neuron_specificity(day: str) -> torch.Tensor:
         own_id = token_ids[day]
         other_ids = [token_ids[d] for d in WEEKDAYS if d != day]
         own_vector = unembed[own_id]
         other_vector = unembed[other_ids].mean(dim=0)
         logit_vector = c_proj @ (own_vector - other_vector)
-        return sign * z[:, feature_idx].float() * logit_vector
+        return exclusive_contrast(day) * logit_vector
 
     feature_sets: dict[str, set[int]] = {}
-    for day, feat in available.items():
-        scores = neuron_specificity(int(feat), day)
+    for day in available:
+        scores = neuron_specificity(day)
         positive = torch.nonzero(scores > 0, as_tuple=False).flatten()
         if positive.numel() >= min(keep_neurons, z.shape[0]):
             _, order = torch.topk(scores[positive], k=min(keep_neurons, positive.numel()))
@@ -301,23 +311,18 @@ def weekday_interventions(
             handle.remove()
         return {day: float((logits[tok] - base_logits[tok]).detach().cpu()) for day, tok in token_ids.items()}
 
-    def feature_delta(feature_idx: int, neurons: list[int], sign: float = 1.0) -> torch.Tensor:
+    def vector_delta(raw: torch.Tensor, neurons: list[int]) -> torch.Tensor:
         delta = torch.zeros(z.shape[0], dtype=torch.float32)
         if not neurons:
             return delta
-        raw = z[:, feature_idx].clone().float()
         selected = torch.tensor(neurons, dtype=torch.long)
         values = raw[selected]
         denom = values.abs().max().clamp_min(1e-8)
-        delta[selected] = sign * scale * values / denom
+        delta[selected] = scale * values / denom
         return delta
 
     exclusive_vectors = {
-        day: feature_delta(
-            int(available[day]),
-            neurons,
-            float(selection_diagnostics.get(day, {}).get("intervention_sign", 1.0)),
-        )
+        day: vector_delta(exclusive_contrast(day), neurons)
         for day, neurons in exclusive.items()
     }
     if core:
@@ -346,7 +351,7 @@ def weekday_interventions(
         "top_neuron_count": keep_neurons,
         "core_neurons": sorted(core),
         "exclusive_neurons": exclusive,
-        "intervention": "directional_snmf_feature_components_with_shared_core_activation",
+        "intervention": "contrastive_directional_snmf_components_with_shared_core_activation",
         "exclusive_logit_deltas": exclusive_deltas,
         "core_logit_deltas": core_deltas,
         "mean_own_token_logit_delta": sum(own) / len(own) if own else 0.0,
