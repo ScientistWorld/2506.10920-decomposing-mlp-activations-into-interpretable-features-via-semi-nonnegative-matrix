@@ -1,9 +1,9 @@
-# This iteration submits the train/test split evaluation job.
-# Once you set action to 'submit', STOP immediately.
+# This iteration finished the train/test split evaluation.
+# Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Rescore train/test after moving saturated intervention coverage guardrails out of scored metrics."
+notes: "Artifact held-out label/day split; 9 train metrics and 9 test metrics across 21 methods; no nulls; train/test mean gaps: positive rate -0.039, concept score -0.149, core weekday delta +0.020, exclusive selectivity -0.084; caveat: artifact-level scoring still trusts saved numeric fields."
