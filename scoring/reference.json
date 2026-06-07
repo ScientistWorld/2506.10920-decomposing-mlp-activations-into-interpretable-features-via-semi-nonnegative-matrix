@@ -36,6 +36,90 @@
           "type": "proposed",
           "positive_feature_rate": 0.75,
           "feature_count": 100
+        },
+        "snmf_gpt2_core": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6923076923076923
+        },
+        "snmf_gpt2_layer1": {
+          "type": "proposed",
+          "positive_feature_rate": 0.5970149253731343
+        },
+        "snmf_gpt2_layer11": {
+          "type": "proposed",
+          "positive_feature_rate": 0.8472222222222222
+        },
+        "snmf_gpt2_layer11_n16": {
+          "type": "proposed",
+          "positive_feature_rate": 0.8472222222222222
+        },
+        "snmf_gpt2_layer11_n4": {
+          "type": "proposed",
+          "positive_feature_rate": 0.8472222222222222
+        },
+        "snmf_gpt2_layer11_n8": {
+          "type": "proposed",
+          "positive_feature_rate": 0.8472222222222222
+        },
+        "snmf_gpt2_layer2": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6268656716417911
+        },
+        "snmf_gpt2_layer3": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6363636363636364
+        },
+        "snmf_gpt2_layer6": {
+          "type": "proposed",
+          "positive_feature_rate": 0.7432432432432432
+        },
+        "snmf_gpt2_layer9": {
+          "type": "proposed",
+          "positive_feature_rate": 0.859375
+        },
+        "snmf_gpt2_layer9_n16": {
+          "type": "proposed",
+          "positive_feature_rate": 0.859375
+        },
+        "snmf_gpt2_layer9_n4": {
+          "type": "proposed",
+          "positive_feature_rate": 0.859375
+        },
+        "snmf_gpt2_layer9_n8": {
+          "type": "proposed",
+          "positive_feature_rate": 0.859375
+        },
+        "snmf_gpt2_time_units_layer11_k200": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6792452830188679
+        },
+        "snmf_gpt2_time_units_layer11_k200_positive": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6792452830188679
+        },
+        "snmf_gpt2_time_units_layer11_k400": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6283185840707964
+        },
+        "snmf_gpt2_time_units_layer11_k400_positive": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6283185840707964
+        },
+        "snmf_gpt2_time_units_layer9_k200": {
+          "type": "proposed",
+          "positive_feature_rate": 0.7247706422018348
+        },
+        "snmf_gpt2_time_units_layer9_k200_positive": {
+          "type": "proposed",
+          "positive_feature_rate": 0.7247706422018348
+        },
+        "snmf_gpt2_time_units_layer9_k400": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6425339366515838
+        },
+        "snmf_gpt2_time_units_layer9_k400_positive": {
+          "type": "proposed",
+          "positive_feature_rate": 0.6425339366515838
         }
       }
     },
@@ -65,6 +149,90 @@
           "type": "proposed",
           "mean_own_token_logit_delta": 2.2714285714285714,
           "mean_other_token_logit_delta": -1.630952380952381
+        },
+        "snmf_gpt2_core": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 1.1027908325195312
+        },
+        "snmf_gpt2_layer1": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": -5.875568389892578
+        },
+        "snmf_gpt2_layer11": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 0.9561983744303384
+        },
+        "snmf_gpt2_layer11_n16": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 0.7271626790364583
+        },
+        "snmf_gpt2_layer11_n4": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": -0.351608912150065
+        },
+        "snmf_gpt2_layer11_n8": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": -0.20565605163574216
+        },
+        "snmf_gpt2_layer2": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 2.9200236002604165
+        },
+        "snmf_gpt2_layer3": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 0.7298857371012369
+        },
+        "snmf_gpt2_layer6": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 0.3477993011474609
+        },
+        "snmf_gpt2_layer9": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 0.6404787699381509
+        },
+        "snmf_gpt2_layer9_n16": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": -0.4998944600423177
+        },
+        "snmf_gpt2_layer9_n4": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": -0.3974043528238932
+        },
+        "snmf_gpt2_layer9_n8": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": -0.6717650095621744
+        },
+        "snmf_gpt2_time_units_layer11_k200": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": -0.24424362182617188
+        },
+        "snmf_gpt2_time_units_layer11_k200_positive": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 0.6011498769124348
+        },
+        "snmf_gpt2_time_units_layer11_k400": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 2.22543716430664
+        },
+        "snmf_gpt2_time_units_layer11_k400_positive": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 1.3469327290852864
+        },
+        "snmf_gpt2_time_units_layer9_k200": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 1.1653849283854165
+        },
+        "snmf_gpt2_time_units_layer9_k200_positive": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 3.3710269927978516
+        },
+        "snmf_gpt2_time_units_layer9_k400": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 3.0374005635579424
+        },
+        "snmf_gpt2_time_units_layer9_k400_positive": {
+          "type": "proposed",
+          "mean_own_token_logit_delta": 5.896421432495116
         }
       }
     },
@@ -77,6 +245,11 @@
           "higher_is_better": true,
           "coefficient": 1.0,
           "description": "Average intervention-induced logit increase across weekday tokens in the current slice."
+        },
+        "num_weekday_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Fixed weekday-token denominator retained as a zero-weight compatibility guardrail for legacy scores."
         }
       },
       "results": {
@@ -84,6 +257,90 @@
           "type": "proposed",
           "mean_weekday_logit_delta": 5.557142857142857,
           "num_weekday_tokens": 7
+        },
+        "snmf_gpt2_core": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 5.186713536580403
+        },
+        "snmf_gpt2_layer1": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 24.86285591125488
+        },
+        "snmf_gpt2_layer11": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -6.701320648193359
+        },
+        "snmf_gpt2_layer11_n16": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -4.609842936197916
+        },
+        "snmf_gpt2_layer11_n4": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -7.785847981770833
+        },
+        "snmf_gpt2_layer11_n8": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -8.173447926839192
+        },
+        "snmf_gpt2_layer2": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 15.60491625467936
+        },
+        "snmf_gpt2_layer3": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 2.04689089457194
+        },
+        "snmf_gpt2_layer6": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -2.796841303507487
+        },
+        "snmf_gpt2_layer9": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -0.0033562978108723947
+        },
+        "snmf_gpt2_layer9_n16": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 0.2917868296305338
+        },
+        "snmf_gpt2_layer9_n4": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -0.8193677266438801
+        },
+        "snmf_gpt2_layer9_n8": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 1.32623291015625
+        },
+        "snmf_gpt2_time_units_layer11_k200": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 4.4473527272542315
+        },
+        "snmf_gpt2_time_units_layer11_k200_positive": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 4.4473527272542315
+        },
+        "snmf_gpt2_time_units_layer11_k400": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -7.513345082600911
+        },
+        "snmf_gpt2_time_units_layer11_k400_positive": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -7.513345082600911
+        },
+        "snmf_gpt2_time_units_layer9_k200": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -0.4307823181152344
+        },
+        "snmf_gpt2_time_units_layer9_k200_positive": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": -0.4307823181152344
+        },
+        "snmf_gpt2_time_units_layer9_k400": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 1.8877938588460286
+        },
+        "snmf_gpt2_time_units_layer9_k400_positive": {
+          "type": "proposed",
+          "mean_weekday_logit_delta": 1.8877938588460286
         }
       }
     }
