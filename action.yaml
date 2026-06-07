@@ -1,8 +1,5 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Fixed missing scoring/reference.json validation error. No reproduction milestone is claimed because method/eval implementation is absent."
+notes: "Audit fixed concept detection metric. Run GPT-2 layer-0 SNMF pipeline and artifact-only evaluation to establish method_runs/core_claim evidence."
