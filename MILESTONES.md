@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -37,5 +37,10 @@
 - Exclusive weekday probes remained nonselective, with own-token delta 4.41 and other-token delta 4.39.
 - Updated the next run to use contrastive SNMF exclusive directions that subtract the mean of the other signed weekday features.
 
+### [2026-06-07 14:37] - core_claim
+- Job `395539a3-f95` completed successfully with contrastive exclusive probes and regenerated `scoring/scores.json`.
+- Core reproduction is supported: SNMF concept detection positive-feature rate is 0.65 on held-out concept sentences, and the shared weekday core intervention causally raises weekday logits with mean delta 15.54.
+- The secondary exclusive-weekday suppression claim remains unreproduced: contrastive exclusive probes improved own-versus-other separation only slightly, with own-token delta 3.46 and other-token delta 3.41.
+
 ## Stop Justification
-- Not stopped.
+- Stopped at `core_claim`. The implemented SNMF algorithm runs end to end and supports the paper's central claim that semi-nonnegative MLP features are interpretable and can expose causally meaningful shared concepts. Additional attempts did not reproduce the paper's stronger exclusive-neuron suppression result on the scaled GPT-2 Small deterministic setup.

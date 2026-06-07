@@ -15,11 +15,12 @@
 - Job `16dfa8ad-f5d` completed successfully with the signed component intervention. Concept detection stayed at 0.65, but the ranked exclusive intervention was still weak (own 0.25, other 0.24) and the core group was empty, so `core_claim` is not reached.
 - Job `4a2259f6-4b3` failed before evaluation with `NameError: Counter is not defined` after a cleanup removed an import still needed by feature-label assignment.
 - Job `c224cdcc-1ea` completed successfully after the import fix. It restored a strong shared weekday core effect (mean weekday delta 15.54), but exclusive weekday interventions still moved all weekday tokens together (own 4.41, other 4.39).
+- Job `395539a3-f95` completed successfully with contrastive exclusive directions. Final reproduced scores are: concept detection positive-feature rate 0.65, shared weekday core mean logit delta 15.54, exclusive own-token delta 3.46, and exclusive other-token delta 3.41.
 
 ## Remaining
 
-- Rerun after changing exclusive probes to a contrastive SNMF direction: target signed weekday feature minus the mean of the other signed weekday features.
-- Inspect whether contrastive exclusive neuron interventions improve own-token specificity while preserving the shared-core result.
+- The minimum `core_claim` is reached by concept detection and the shared weekday causal intervention.
+- A future extension should focus on the unreproduced secondary exclusive-neuron suppression result. Likely next axes are later GPT-2 layers, a larger model, or a closer recreation of the paper's LLM-generated weekday examples.
 
 ## Issues
 
@@ -29,6 +30,7 @@
 - Second successful run showed that ranking by target contrast alone can eliminate the shared core and that several weekday features have negative linear specificity. The next run flips such feature directions for exclusive probes and evaluates a separate shared-core activation.
 - Fixed the `Counter` import regression from the directional-probe cleanup.
 - Third successful run showed that signed single-feature interventions still contain a broad weekday direction. Exclusive probes now subtract the mean of the other signed weekday feature directions before choosing neurons and intervening.
+- The contrastive exclusive intervention still did not suppress non-target weekdays on this scaled deterministic setup. This is documented as a remaining secondary gap rather than counted as reproduced.
 
 ## Deviations from Paper
 
