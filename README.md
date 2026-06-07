@@ -159,7 +159,7 @@ Fit feature directions only on the training concept sentences. Assign feature co
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.

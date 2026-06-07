@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim
-notes: "Reached core_claim: SNMF runs end to end, concept detection is positive on 65/100 features, and normalized shared weekday core intervention raises weekday logits by 5.18. Exclusive weekday suppression remains a documented secondary gap."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
