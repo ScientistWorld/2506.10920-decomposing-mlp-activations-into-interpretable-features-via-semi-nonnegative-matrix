@@ -38,3 +38,8 @@
 - Final train/test split evaluation job `247c71c1-0cc` completed successfully on saved method artifacts.
 - Validation passes with `python3 validate.py --compare`, including method/eval separation and train/test score checks.
 - No higher milestone is claimed because the exclusive-neuron suppression result remains unreproduced.
+
+### [2026-06-07 15:25] - core_claim_plus
+- Final verifier preserved the `core_claim_plus` milestone after checking folder structure, scoring, method/evaluation separation, download portability, and train/test artifacts.
+- Cleaned method-facing details out of from-scratch scoring documentation and removed generated workflow artifacts from the tracked repository.
+- No critical reproduction issue was found; the main limitation remains the unreproduced exclusive weekday-neuron suppression claim.

@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit complete: train/test artifact evaluation job succeeded and python3 validate.py --compare passes. Packaged milestone remains core_claim_plus; exclusive-neuron suppression is documented as unreproduced."
+notes: "Final verification passed after documentation and repository cleanup; packaged milestone remains core_claim_plus."
