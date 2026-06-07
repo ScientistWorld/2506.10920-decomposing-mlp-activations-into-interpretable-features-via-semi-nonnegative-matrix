@@ -13,13 +13,13 @@ set -e
 
 cd /home/user
 
-# The paper's weekday composition analysis used a time-units-focused corpus and
-# Appendix D sweeps k = 100, 200, 300, 400. Layers 9 and 11 were the strongest
-# late-layer GPT-2 Small settings from the previous sweep, so this run keeps the
-# SNMF procedure fixed and tests larger k on the closer secondary dataset.
+# The prior time-units larger-k sweep used signed contrastive SNMF-component
+# interventions. Table 2 describes amplifying exclusive neurons, so this follow-
+# up keeps the same factors/dataset axis but uses positive exclusive-neuron
+# activation to test the paper-literal causal probe.
 for layer in 9 11; do
   for features in 200 400; do
-    out_dir="checkpoints/snmf_gpt2_time_units_layer${layer}_k${features}"
+    out_dir="checkpoints/snmf_gpt2_time_units_layer${layer}_k${features}_positive"
     bash scripts/method.sh \
         --model-path data/downloads/gpt2 \
         --output-dir "${out_dir}" \
@@ -29,12 +29,13 @@ for layer in 9 11; do
         --keep-percent 5.0 \
         --intervention-neurons 32 \
         --intervention-scale 6.0 \
+        --intervention-mode positive_exclusive \
         --dataset time_units
 
-    cp scoring/scores.json "scoring/scores_time_units_layer${layer}_k${features}.json"
+    cp scoring/scores.json "scoring/scores_time_units_layer${layer}_k${features}_positive.json"
     python3 -m eval.evaluate_outputs \
         --artifact "${out_dir}/method_outputs.json" \
-        --output "scoring/scores_time_units_layer${layer}_k${features}_diagnostic.json" \
+        --output "scoring/scores_time_units_layer${layer}_k${features}_positive_diagnostic.json" \
         --include-random-baseline
   done
 done

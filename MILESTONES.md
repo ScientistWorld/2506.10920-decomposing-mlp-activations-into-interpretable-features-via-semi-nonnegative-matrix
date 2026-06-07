@@ -23,3 +23,8 @@
 - Job `ba9d2f10-2a6` completed the focused layer-9/layer-11 intervention-neuron sweep.
 - Tightening exclusive neuron groups did not improve the secondary claim: the best qualitative case was layer 11 with 8 neurons, but the normalized deltas were only 0.106 own-token and -0.051 other-token.
 - Added a tracked `time_units` data profile and submitted a paper-aligned larger-k sweep on layers 9 and 11, matching the paper's focused weekday/time-unit analysis more closely while preserving the SNMF algorithm.
+
+### [2026-06-07 14:46] - core_claim_plus
+- Job `737aa727-cc9` completed the time-units larger-k sweep.
+- The run improved concept detection over matched random sparse diagnostics in all tested settings; the best was layer 9, k=200 with 0.72 versus 0.415.
+- The secondary exclusive-neuron claim remains incomplete: layer 11, k=200 suppressed non-target weekdays at paper-like scale, but also decreased the own token on average. Submitted a final paper-literal positive exclusive-neuron amplification probe.

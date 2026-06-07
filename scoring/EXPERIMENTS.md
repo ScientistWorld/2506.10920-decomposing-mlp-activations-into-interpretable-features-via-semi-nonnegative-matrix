@@ -20,6 +20,8 @@ The validated layer-0 benchmark does not reproduce the paper's suppression of no
 
 The focused layer-9/layer-11 neuron-count sweep is preserved in `scoring/scores_layer9_n*.json` and `scoring/scores_layer11_n*.json`. It did not improve this target: layer 11 with 8 neurons kept the desired sign pattern but remained weak, while layer 9 generally suppressed target and non-target weekdays together.
 
+The time-units larger-k sweep is preserved in `scoring/scores_time_units_layer*_k*.json`. It improved concept detection above random diagnostics, and layer 11 k=200 produced strong non-target suppression, but it also decreased the target token on average. Files ending in `_positive` use positive exclusive-neuron activation, matching the paper's Table 2 wording more directly than the signed contrastive probe.
+
 ## weekday_core_neuron_intervention
 
 This experiment tests whether a broader shared representation exists across related weekday concepts. A strong result means the shared group consistently increases weekday-token logits as a category-level effect.

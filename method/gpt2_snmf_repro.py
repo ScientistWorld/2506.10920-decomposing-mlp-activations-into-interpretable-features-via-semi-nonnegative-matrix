@@ -243,6 +243,7 @@ def weekday_interventions(
     device: torch.device,
     keep_neurons: int,
     scale: float,
+    mode: str,
 ) -> dict[str, object]:
     label_features, selection_diagnostics = select_weekday_features(z, detection, model, tokenizer, layer)
     available = {day: feat for day, feat in label_features.items() if feat is not None}
@@ -322,10 +323,21 @@ def weekday_interventions(
         delta[selected] = scale * values / denom
         return delta
 
-    exclusive_vectors = {
-        day: vector_delta(exclusive_contrast(day), neurons)
-        for day, neurons in exclusive.items()
-    }
+    if mode == "positive_exclusive":
+        exclusive_vectors = {}
+        for day, neurons in exclusive.items():
+            delta = torch.zeros(z.shape[0], dtype=torch.float32)
+            if neurons:
+                selected = torch.tensor(neurons, dtype=torch.long)
+                delta[selected] = scale
+            exclusive_vectors[day] = delta
+    elif mode == "contrastive":
+        exclusive_vectors = {
+            day: vector_delta(exclusive_contrast(day), neurons)
+            for day, neurons in exclusive.items()
+        }
+    else:
+        raise ValueError(f"unknown intervention mode: {mode}")
     if core:
         core_vector = torch.zeros(z.shape[0], dtype=torch.float32)
         core_idx = torch.tensor(sorted(core), dtype=torch.long)
@@ -352,7 +364,7 @@ def weekday_interventions(
         "top_neuron_count": keep_neurons,
         "core_neurons": sorted(core),
         "exclusive_neurons": exclusive,
-        "intervention": "contrastive_directional_snmf_components_with_shared_core_activation",
+        "intervention": mode,
         "exclusive_logit_deltas": exclusive_deltas,
         "core_logit_deltas": core_deltas,
         "mean_own_token_logit_delta": sum(own) / len(own) if own else 0.0,
@@ -388,6 +400,7 @@ def main() -> None:
     parser.add_argument("--top-label-tokens", type=int, default=20)
     parser.add_argument("--intervention-neurons", type=int, default=32)
     parser.add_argument("--intervention-scale", type=float, default=6.0)
+    parser.add_argument("--intervention-mode", choices=["contrastive", "positive_exclusive"], default="contrastive")
     parser.add_argument("--dataset", choices=sorted(DATASETS), default="general")
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
@@ -423,6 +436,7 @@ def main() -> None:
         device,
         keep_neurons=args.intervention_neurons,
         scale=args.intervention_scale,
+        mode=args.intervention_mode,
     )
     baseline_z = random_sparse_baseline(z_cpu, seed=args.seed + 101)
     baseline_assignments = assign_feature_labels(y_cpu[torch.randperm(y_cpu.shape[0])], train_meta, args.top_label_tokens)

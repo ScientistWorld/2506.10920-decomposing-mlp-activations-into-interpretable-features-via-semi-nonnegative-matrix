@@ -24,13 +24,15 @@
 - Job `fa1f21ef-61e` completed successfully for GPT-2 Small layers 3, 6, 9, and 11. Concept detection improved strongly on later layers: layer 9 reached 0.86 positive-feature rate versus 0.52 for the matched random sparse diagnostic baseline, and layer 11 reached 0.81 versus 0.38. Layers 9 and 11 also qualitatively improved the exclusive weekday intervention with positive own-token deltas and negative other-token deltas, but the normalized effect remained small, so `secondary_claims` is not yet claimed.
 - Job `ba9d2f10-2a6` completed successfully for layers 9 and 11 with 4, 8, and 16 exclusive intervention neurons. The tighter groups did not improve the secondary claim. Layer 11 with 8 neurons kept the desired sign pattern, but only weakly after normalization (own 0.106, other -0.051); layer 9 mostly suppressed own and other weekday logits together.
 - Added a tracked `time_units` dataset profile and a `--dataset` method option. The next job uses this closer secondary-analysis corpus and sweeps larger SNMF feature counts (`k=200,400`) on layers 9 and 11, following the paper's Appendix D feature-count axis.
+- Job `737aa727-cc9` completed successfully for the `time_units` larger-k sweep. All four runs beat matched random sparse diagnostics on concept detection. The best concept result was layer 9, k=200: 0.72 positive-feature rate versus 0.415 random. The best suppression result was layer 11, k=200: non-target weekday delta -0.544 after normalization, but own-token delta was also negative (-0.182), so this still does not reproduce the secondary exclusive-neuron claim.
+- Added an explicit `--intervention-mode` option. Existing artifacts use the previous `contrastive` mode; the next job tests `positive_exclusive`, which matches the paper's wording of amplifying exclusive neurons rather than adding signed SNMF component deltas.
 
 ## Remaining
 
 - The minimum `core_claim` is reached by concept detection and the shared weekday causal intervention.
 - The reproduction has reached `core_claim_plus` on GPT-2 layers 0 and 2.
 - A future extension should focus on the unreproduced secondary exclusive-neuron suppression result. Likely next axes are later GPT-2 layers, a larger model, or a closer recreation of the paper's LLM-generated weekday examples.
-- Pending job: time-units larger-k sweep for GPT-2 layers 9 and 11 with 200 and 400 SNMF features. If the focused corpus and larger decomposition produce both strong concept detection and clear own-positive/other-negative weekday intervention, promote the best separately saved score file and update the milestone accordingly.
+- Pending job: positive exclusive-neuron amplification on the same time-units layer 9/11 and k=200/400 grid. If this produces both strong concept detection and clear own-positive/other-negative weekday intervention, promote the best separately saved score file and update the milestone accordingly.
 
 ## Issues
 
@@ -43,6 +45,7 @@
 - The contrastive exclusive intervention still did not suppress non-target weekdays on this scaled deterministic setup. This is documented as a remaining secondary gap rather than counted as reproduced.
 - Intervention metrics in `scores.json` are normalized by the evaluator from the run's recorded activation scale to a fixed 2.0 activation-unit scoring scale so repeated runs remain comparable to the paper's fixed-amplification Table 2 values.
 - The focused neuron-count sweep showed that reducing the number of exclusive neurons is not sufficient; several late-layer day directions have mixed signs and shrink the target logit along with alternatives.
+- The time-units larger-k sweep showed that signed contrastive component deltas can suppress alternatives but may also suppress the target. This motivates testing positive activation of selected neurons, which is closer to the Table 2 intervention.
 
 ## Deviations from Paper
 

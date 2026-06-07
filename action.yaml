@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Run a paper-aligned secondary sweep on the tracked time_units corpus: GPT-2 layers 9 and 11 with SNMF k=200 and k=400, preserving the core scores.json afterward."
+notes: "Test paper-literal positive exclusive-neuron amplification on the time_units layer 9/11, k=200/400 grid; preserve the validated core scores.json afterward."
