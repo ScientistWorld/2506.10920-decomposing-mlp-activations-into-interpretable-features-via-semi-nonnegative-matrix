@@ -13,8 +13,12 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/method.sh \
+  --model-path data/downloads/gpt2 \
+  --output-dir checkpoints/snmf_gpt2_core \
+  --layer 0 \
+  --features 100 \
+  --iterations 80 \
+  --keep-percent 5.0 \
+  --intervention-neurons 32 \
+  --intervention-scale 6.0

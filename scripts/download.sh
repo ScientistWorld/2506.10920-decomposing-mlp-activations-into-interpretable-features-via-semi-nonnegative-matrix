@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: 0.55 GB
+# Estimated disk usage after extraction: 0.55 GB
 #
 # This script is for future portability. Write every fetch to
 # workspace-local paths (data/downloads/, checkpoints/) so a future user
@@ -20,8 +20,11 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads/gpt2
+
+base="https://huggingface.co/openai-community/gpt2/resolve/main"
+for file in config.json generation_config.json merges.txt tokenizer.json tokenizer_config.json vocab.json model.safetensors; do
+    if [ ! -s "data/downloads/gpt2/${file}" ]; then
+        curl -L --fail --retry 3 "${base}/${file}" -o "data/downloads/gpt2/${file}"
+    fi
+done

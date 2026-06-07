@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+artifact="${1:-checkpoints/snmf_gpt2_core/method_outputs.json}"
+python -m eval.evaluate_outputs --artifact "$artifact" --output scoring/scores.json

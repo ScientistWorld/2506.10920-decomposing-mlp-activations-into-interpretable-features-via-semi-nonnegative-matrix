@@ -2,36 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete for the core method and appendix SNMF update rules.
+- Implemented method code for GPT-2 Small layer-0 MLP post-activation collection, SNMF factorization, feature labeling from top `Y` token contexts, held-out concept detection, and weekday neuron interventions.
+- Implemented method-agnostic evaluation that reads saved artifacts and writes `scoring/scores.json`.
+- Download script fetches GPT-2 Small files into `data/downloads/gpt2` for offline compute jobs.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. A compute job must run `scripts/run.sh` before any milestone above `none` is claimed.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Submit GPU test job to build/install dependencies, run SNMF on GPT-2, and write `scoring/scores.json`.
+- Inspect scores after the job. If SNMF does not beat the random sparse baseline or weekday interventions are weak, adjust scale/hyperparameters and resubmit.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper used paid/proprietary LLM calls for sentence generation and judging. This reproduction replaces those with fixed agent-authored concept sentences and deterministic metrics so compute jobs require no internet or paid APIs.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper evaluates Llama-3.1-8B, Gemma-2-2B, and GPT-2 settings. The first submitted reproduction uses GPT-2 Small layer 0 to keep the core algorithm within the available budget while preserving the SNMF procedure.
+- The paper generated concept datasets and feature descriptions with GPT-4o/Gemini. This reproduction uses fixed, tracked English concept sentences and assigns labels by majority concept among top activating token contexts. The SNMF algorithm itself is unchanged.
+- The paper's main causal steering benchmark uses generated continuations judged by GPT-4o-mini. This reproduction uses the paper's weekday neuron-intervention analysis as the deterministic causal metric to avoid paid API calls.

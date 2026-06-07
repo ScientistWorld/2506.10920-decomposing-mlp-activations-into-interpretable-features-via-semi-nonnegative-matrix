@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python -m method.gpt2_snmf_repro "$@"
+bash scripts/evaluate.sh checkpoints/snmf_gpt2_core/method_outputs.json
