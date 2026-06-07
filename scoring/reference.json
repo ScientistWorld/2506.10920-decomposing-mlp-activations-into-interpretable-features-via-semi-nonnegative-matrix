@@ -7,11 +7,28 @@
       "metrics": {
         "positive_feature_rate": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of selected concept features whose numeric detection score is positive."
+        },
+        "mean_concept_detection_score": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Average signed concept-detection score, rewarding margin beyond a barely positive threshold."
+        },
+        "mean_activation_neutral_gap": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Average difference between concept-activating and neutral cosine similarity for selected features."
+        },
+        "slice_label_coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Fraction of labels in the current evaluation slice represented by selected feature rows."
         },
         "feature_count": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Total number of feature rows reported, discouraging trivial gains from unbounded feature enumeration."
         }
       },
       "results": {
@@ -29,11 +46,23 @@
       "metrics": {
         "mean_own_token_logit_delta": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average intervention-induced logit increase for the matching weekday token."
         },
         "mean_other_token_logit_delta": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Average intervention-induced logit change for non-matching weekday tokens; lower values indicate better selectivity."
+        },
+        "selectivity_gap": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Difference between matching-token and non-matching-token deltas, catching broad weekday boosting."
+        },
+        "source_day_coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Fraction of source weekdays in the current slice that have an exclusive intervention result."
         }
       },
       "results": {
@@ -51,11 +80,18 @@
       "metrics": {
         "mean_weekday_logit_delta": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average intervention-induced logit increase across weekday tokens in the current slice."
+        },
+        "core_day_coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Fraction of weekday tokens in the current slice covered by the core intervention result."
         },
         "num_weekday_tokens": {
           "higher_is_better": false,
-          "coefficient": -0.02
+          "coefficient": -0.02,
+          "description": "Fixed weekday-token denominator used as a guardrail against silently changing the target set."
         }
       },
       "results": {

@@ -45,6 +45,11 @@ def mean(values: list[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
+def label_coverage(rows: list[dict[str, Any]], labels: set[str]) -> float:
+    present = {str(row.get("label")) for row in rows if row.get("label") in labels}
+    return len(present) / len(labels) if labels else 0.0
+
+
 def method_name_for_artifact(path: Path) -> str:
     raw = path.parent.name if path.name == "method_outputs.json" else path.stem
     name = re.sub(r"[^A-Za-z0-9_.-]+", "_", raw).strip("_.-")
@@ -98,11 +103,22 @@ def scaled_intervention(payload: dict[str, Any]) -> tuple[dict[str, Any], float]
 def evaluate_payload(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     detection = payload["concept_detection"]
     selected_detection = select_detection_rows(detection)
-    positive = [1.0 if row["positive"] else 0.0 for row in selected_detection]
+    detection_scores = [
+        float(row.get("concept_detection_score", 0.0)) for row in selected_detection
+    ]
+    activation_gaps = [
+        float(row.get("activating_mean_cosine", 0.0))
+        - float(row.get("neutral_mean_cosine", 0.0))
+        for row in selected_detection
+    ]
+    positive = [1.0 if score > 0.0 else 0.0 for score in detection_scores]
 
     experiments: dict[str, Any] = {
         "concept_detection_positive_rate": {
             "positive_feature_rate": mean(positive),
+            "mean_concept_detection_score": mean(detection_scores),
+            "mean_activation_neutral_gap": mean(activation_gaps),
+            "slice_label_coverage": label_coverage(selected_detection, TEST_CONCEPT_LABELS),
             "feature_count": len(detection),
         }
     }
@@ -130,6 +146,8 @@ def evaluate_payload(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
         experiments["weekday_exclusive_neuron_intervention"] = {
             "mean_own_token_logit_delta": mean(own_values),
             "mean_other_token_logit_delta": mean(other_values),
+            "selectivity_gap": mean(own_values) - mean(other_values),
+            "source_day_coverage": len(own_values) / len(TEST_WEEKDAYS),
         }
 
         core = intervention.get("core_logit_deltas", {})
@@ -138,6 +156,7 @@ def evaluate_payload(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
         ]
         experiments["weekday_core_neuron_intervention"] = {
             "mean_weekday_logit_delta": mean(core_values),
+            "core_day_coverage": len(core_values) / len(TEST_WEEKDAYS),
             "num_weekday_tokens": len(ALL_WEEKDAYS),
         }
         metadata["weekday_source_days"] = list(TEST_WEEKDAYS)
