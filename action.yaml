@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaging audit complete: GPT-2 download URLs resolve, source paths use data/downloads/gpt2, and data/downloads/.gitkeep is trackable while fetched files stay ignored."
+notes: "Final audit complete: train/test artifact evaluation job succeeded and python3 validate.py --compare passes. Packaged milestone remains core_claim_plus; exclusive-neuron suppression is documented as unreproduced."

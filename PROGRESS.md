@@ -27,6 +27,7 @@
 - Job `737aa727-cc9` completed successfully for the `time_units` larger-k sweep. All four runs beat matched random sparse diagnostics on concept detection. The best concept result was layer 9, k=200: 0.72 positive-feature rate versus 0.415 random. The best suppression result was layer 11, k=200: non-target weekday delta -0.544 after normalization, but own-token delta was also negative (-0.182), so this still does not reproduce the secondary exclusive-neuron claim.
 - Added an explicit `--intervention-mode` option. Existing artifacts use the previous `contrastive` mode; the next job tests `positive_exclusive`, which matches the paper's wording of amplifying exclusive neurons rather than adding signed SNMF component deltas.
 - Job `7196bdf2-ab3` completed successfully for positive exclusive-neuron amplification on the `time_units` layer 9/11, k=200/400 grid. Positive activation increased own-token logits, but it also increased non-target weekday logits. The best own-token result was layer 9, k=400 (4.85 normalized), but its other-token delta was also high (4.75), so this remains broad weekday promotion rather than selective exclusive-neuron control.
+- Final train/test artifact-only evaluation job `247c71c1-0cc` completed successfully. `python3 validate.py --compare` passes, including import separation, artifact-only evaluation, train/test score differentiation, and primary-metric discrimination checks.
 
 ## Remaining
 
@@ -34,6 +35,7 @@
 - The reproduction has reached `core_claim_plus` on GPT-2 layers 0 and 2, with additional high concept-detection evidence on later layers and the time-units corpus.
 - The secondary exclusive-neuron suppression claim remains unreproduced in this scaled GPT-2 Small setup. The most promising future axes are GPT-2 Large, a closer replica of the paper's generated time-unit corpus, or a more faithful reconstruction of the authors' weekday feature selection from the released code if available.
 - No further job is pending; the environment is packaged at `core_claim_plus`.
+- Train/test score files are available at `scoring/scores_train.json` and `scoring/scores_test.json` for future agents that want split-specific diagnostics across all saved artifacts.
 
 ## Issues
 

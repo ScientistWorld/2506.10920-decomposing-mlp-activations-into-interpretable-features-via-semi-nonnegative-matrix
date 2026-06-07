@@ -33,3 +33,8 @@
 - Job `7196bdf2-ab3` completed the positive exclusive-neuron amplification probe.
 - Positive amplification promoted target weekday tokens but also promoted non-target weekday alternatives, so it did not reproduce the paper's selective exclusive-neuron suppression.
 - Final packaged milestone remains `core_claim_plus`: the environment implements the actual SNMF method, reproduces the core concept-detection/shared-core claims, expands concept detection across additional layers and datasets, and honestly records the unreproduced secondary gap.
+
+### [2026-06-07 15:24] - core_claim_plus
+- Final train/test split evaluation job `247c71c1-0cc` completed successfully on saved method artifacts.
+- Validation passes with `python3 validate.py --compare`, including method/eval separation and train/test score checks.
+- No higher milestone is claimed because the exclusive-neuron suppression result remains unreproduced.
