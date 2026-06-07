@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Audit fixed concept detection metric. Run GPT-2 layer-0 SNMF pipeline and artifact-only evaluation to establish method_runs/core_claim evidence."
+notes: "Retry after fixing job scripts to use python3. Expected to run GPT-2 SNMF pipeline and write scoring/scores.json."
