@@ -34,14 +34,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 52,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -58,14 +61,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 67,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -82,14 +88,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 72,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -106,14 +115,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 72,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -130,14 +142,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 72,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -154,14 +169,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 72,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -178,14 +196,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 67,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -202,14 +223,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 66,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -226,14 +250,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 74,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -250,14 +277,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 64,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -274,14 +304,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 64,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -298,14 +331,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 64,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -322,14 +358,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 64,
         "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -346,14 +385,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 106,
         "total_concept_rows": 200,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -370,14 +412,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 106,
         "total_concept_rows": 200,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -394,14 +439,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 226,
         "total_concept_rows": 400,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -418,14 +466,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 226,
         "total_concept_rows": 400,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -442,14 +493,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 109,
         "total_concept_rows": 200,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -466,14 +520,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 109,
         "total_concept_rows": 200,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -490,14 +547,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 221,
         "total_concept_rows": 400,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -514,14 +574,17 @@
           "saturday",
           "tuesday"
         ],
+        "num_weekday_tokens": 7,
         "selected_concept_rows": 221,
         "total_concept_rows": 400,
+        "weekday_core_day_coverage": 1.0,
         "weekday_core_days": [
           "monday",
           "tuesday",
           "friday",
           "saturday"
         ],
+        "weekday_source_day_coverage": 1.0,
         "weekday_source_days": [
           "monday",
           "tuesday",
@@ -696,109 +759,67 @@
     "weekday_core_neuron_intervention": {
       "results": {
         "snmf_gpt2_core": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 5.186713536580403,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 5.186713536580403
         },
         "snmf_gpt2_layer1": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 24.86285591125488,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 24.86285591125488
         },
         "snmf_gpt2_layer11": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -6.701320648193359,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -6.701320648193359
         },
         "snmf_gpt2_layer11_n16": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -4.609842936197916,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -4.609842936197916
         },
         "snmf_gpt2_layer11_n4": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -7.785847981770833,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -7.785847981770833
         },
         "snmf_gpt2_layer11_n8": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -8.173447926839192,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -8.173447926839192
         },
         "snmf_gpt2_layer2": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 15.60491625467936,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 15.60491625467936
         },
         "snmf_gpt2_layer3": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 2.04689089457194,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 2.04689089457194
         },
         "snmf_gpt2_layer6": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -2.796841303507487,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -2.796841303507487
         },
         "snmf_gpt2_layer9": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -0.0033562978108723947,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -0.0033562978108723947
         },
         "snmf_gpt2_layer9_n16": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 0.2917868296305338,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 0.2917868296305338
         },
         "snmf_gpt2_layer9_n4": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -0.8193677266438801,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -0.8193677266438801
         },
         "snmf_gpt2_layer9_n8": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 1.32623291015625,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 1.32623291015625
         },
         "snmf_gpt2_time_units_layer11_k200": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 4.4473527272542315,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 4.4473527272542315
         },
         "snmf_gpt2_time_units_layer11_k200_positive": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 4.4473527272542315,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 4.4473527272542315
         },
         "snmf_gpt2_time_units_layer11_k400": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -7.513345082600911,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -7.513345082600911
         },
         "snmf_gpt2_time_units_layer11_k400_positive": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -7.513345082600911,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -7.513345082600911
         },
         "snmf_gpt2_time_units_layer9_k200": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -0.4307823181152344,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -0.4307823181152344
         },
         "snmf_gpt2_time_units_layer9_k200_positive": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": -0.4307823181152344,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": -0.4307823181152344
         },
         "snmf_gpt2_time_units_layer9_k400": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 1.8877938588460286,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 1.8877938588460286
         },
         "snmf_gpt2_time_units_layer9_k400_positive": {
-          "core_day_coverage": 1.0,
-          "mean_weekday_logit_delta": 1.8877938588460286,
-          "num_weekday_tokens": 7
+          "mean_weekday_logit_delta": 1.8877938588460286
         }
       }
     },
@@ -807,128 +828,107 @@
         "snmf_gpt2_core": {
           "mean_other_token_logit_delta": 1.070966296725803,
           "mean_own_token_logit_delta": 1.1027908325195312,
-          "selectivity_gap": 0.03182453579372835,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.03182453579372835
         },
         "snmf_gpt2_layer1": {
           "mean_other_token_logit_delta": -6.113980611165364,
           "mean_own_token_logit_delta": -5.875568389892578,
-          "selectivity_gap": 0.23841222127278616,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.23841222127278616
         },
         "snmf_gpt2_layer11": {
           "mean_other_token_logit_delta": 0.5207255681355794,
           "mean_own_token_logit_delta": 0.9561983744303384,
-          "selectivity_gap": 0.43547280629475904,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.43547280629475904
         },
         "snmf_gpt2_layer11_n16": {
           "mean_other_token_logit_delta": 0.47335370381673175,
           "mean_own_token_logit_delta": 0.7271626790364583,
-          "selectivity_gap": 0.2538089752197265,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.2538089752197265
         },
         "snmf_gpt2_layer11_n4": {
           "mean_other_token_logit_delta": -0.45579793718126066,
           "mean_own_token_logit_delta": -0.351608912150065,
-          "selectivity_gap": 0.10418902503119565,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.10418902503119565
         },
         "snmf_gpt2_layer11_n8": {
           "mean_other_token_logit_delta": -0.37375990549723315,
           "mean_own_token_logit_delta": -0.20565605163574216,
-          "selectivity_gap": 0.168103853861491,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.168103853861491
         },
         "snmf_gpt2_layer2": {
           "mean_other_token_logit_delta": 2.8365020751953125,
           "mean_own_token_logit_delta": 2.9200236002604165,
-          "selectivity_gap": 0.08352152506510402,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.08352152506510402
         },
         "snmf_gpt2_layer3": {
           "mean_other_token_logit_delta": 0.6529536777072482,
           "mean_own_token_logit_delta": 0.7298857371012369,
-          "selectivity_gap": 0.07693205939398873,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.07693205939398873
         },
         "snmf_gpt2_layer6": {
           "mean_other_token_logit_delta": 0.18030526902940547,
           "mean_own_token_logit_delta": 0.3477993011474609,
-          "selectivity_gap": 0.1674940321180554,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.1674940321180554
         },
         "snmf_gpt2_layer9": {
           "mean_other_token_logit_delta": 0.32828659481472433,
           "mean_own_token_logit_delta": 0.6404787699381509,
-          "selectivity_gap": 0.31219217512342656,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.31219217512342656
         },
         "snmf_gpt2_layer9_n16": {
           "mean_other_token_logit_delta": -0.7634362114800347,
           "mean_own_token_logit_delta": -0.4998944600423177,
-          "selectivity_gap": 0.263541751437717,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.263541751437717
         },
         "snmf_gpt2_layer9_n4": {
           "mean_other_token_logit_delta": -0.5286250644259982,
           "mean_own_token_logit_delta": -0.3974043528238932,
-          "selectivity_gap": 0.13122071160210502,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.13122071160210502
         },
         "snmf_gpt2_layer9_n8": {
           "mean_other_token_logit_delta": -0.8623481326633029,
           "mean_own_token_logit_delta": -0.6717650095621744,
-          "selectivity_gap": 0.19058312310112846,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.19058312310112846
         },
         "snmf_gpt2_time_units_layer11_k200": {
           "mean_other_token_logit_delta": -0.5690426296657987,
           "mean_own_token_logit_delta": -0.24424362182617188,
-          "selectivity_gap": 0.3247990078396268,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.3247990078396268
         },
         "snmf_gpt2_time_units_layer11_k200_positive": {
           "mean_other_token_logit_delta": 0.545307159423828,
           "mean_own_token_logit_delta": 0.6011498769124348,
-          "selectivity_gap": 0.05584271748860681,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.05584271748860681
         },
         "snmf_gpt2_time_units_layer11_k400": {
           "mean_other_token_logit_delta": 1.869141684638129,
           "mean_own_token_logit_delta": 2.22543716430664,
-          "selectivity_gap": 0.35629547966851116,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.35629547966851116
         },
         "snmf_gpt2_time_units_layer11_k400_positive": {
           "mean_other_token_logit_delta": 1.5555841657850475,
           "mean_own_token_logit_delta": 1.3469327290852864,
-          "selectivity_gap": -0.20865143669976116,
-          "source_day_coverage": 1.0
+          "selectivity_gap": -0.20865143669976116
         },
         "snmf_gpt2_time_units_layer9_k200": {
           "mean_other_token_logit_delta": 0.8930457433064777,
           "mean_own_token_logit_delta": 1.1653849283854165,
-          "selectivity_gap": 0.27233918507893884,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.27233918507893884
         },
         "snmf_gpt2_time_units_layer9_k200_positive": {
           "mean_other_token_logit_delta": 3.256259282430013,
           "mean_own_token_logit_delta": 3.3710269927978516,
-          "selectivity_gap": 0.1147677103678384,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.1147677103678384
         },
         "snmf_gpt2_time_units_layer9_k400": {
           "mean_other_token_logit_delta": 2.7183874977959532,
           "mean_own_token_logit_delta": 3.0374005635579424,
-          "selectivity_gap": 0.3190130657619892,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.3190130657619892
         },
         "snmf_gpt2_time_units_layer9_k400_positive": {
           "mean_other_token_logit_delta": 5.51261043548584,
           "mean_own_token_logit_delta": 5.896421432495116,
-          "selectivity_gap": 0.38381099700927646,
-          "source_day_coverage": 1.0
+          "selectivity_gap": 0.38381099700927646
         }
       }
     }
