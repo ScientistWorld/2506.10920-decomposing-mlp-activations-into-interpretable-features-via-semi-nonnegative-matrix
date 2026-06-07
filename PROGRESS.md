@@ -9,6 +9,7 @@
 
 ## Results
 
+- Continuation audit on 2026-06-07 confirmed the method code implements SNMF over GPT-2 MLP activations, not a surrogate, and `python3 validate.py --compare` passes. A script-routing bug was fixed so `scripts/method.sh --output-dir ...` evaluates that run's artifact instead of the default artifact.
 - Job `4a0f55f3-39e` failed with exit code 127 before running SNMF (`python: command not found`).
 - Job `cdb8226c-301` completed successfully. Initial SNMF concept detection positive-feature rate was 0.65 versus 0.51 for the random sparse baseline. The initial shared weekday intervention increased weekday logits, but exclusive weekday groups were not selective.
 - The evaluator schema now matches `reference.json`; `python3 validate.py --compare` passes on the existing artifact. The existing artifact remains below `core_claim` because the exclusive weekday metric reports mean own-token delta 36.74 and mean other-token delta 36.81.
@@ -20,6 +21,7 @@
 ## Remaining
 
 - The minimum `core_claim` is reached by concept detection and the shared weekday causal intervention.
+- A layer-1 GPT-2 run is prepared to test whether the core claim holds on an additional setting. If it succeeds, document it as `core_claim_plus`; if it fails, keep the validated layer-0 scores as the primary result.
 - A future extension should focus on the unreproduced secondary exclusive-neuron suppression result. Likely next axes are later GPT-2 layers, a larger model, or a closer recreation of the paper's LLM-generated weekday examples.
 
 ## Issues

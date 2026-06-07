@@ -13,5 +13,10 @@
 - Reproduced the shared weekday causal intervention from the compositionality analysis: the shared weekday neuron group raises all weekday-token logits at a magnitude comparable to the paper's Table 2 core effect.
 - Documented the remaining secondary gap: exclusive weekday neuron probes promote target weekdays but do not suppress other weekdays in this reduced deterministic setup.
 
+### [2026-06-07 14:18] - core_claim
+- Audited the existing workspace after milestone reset. The implementation uses the paper's actual SNMF computation on MLP activations and the evaluator reads saved method artifacts without importing `method/`.
+- Fixed `scripts/method.sh` so non-default `--output-dir` runs are evaluated against their own `method_outputs.json`.
+- Prepared a layer-1 GPT-2 SNMF run to test whether the reproduction can be expanded beyond the minimum setting.
+
 ## Stop Justification
-- Completed at milestone `core_claim`. The reusable environment is packaged and validated; higher milestones would require additional layers/models or a closer recreation of the paper's paid-LLM concept generation and judging pipeline.
+- Completed at milestone `core_claim` so far. The reusable environment is packaged and validated; an additional layer run is pending to test whether `core_claim_plus` is supported.
