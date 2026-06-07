@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Sweep paper-reported GPT-2 Small layers 3, 6, 9, and 11 with the implemented SNMF method to probe the unreproduced exclusive weekday intervention claim; keep core scores.json restored afterward."
+notes: "Focused follow-up on GPT-2 layers 9 and 11: rerun SNMF with exclusive interventions using 4, 8, and 16 neurons to improve the weak secondary weekday suppression result; keep core scores.json restored afterward."

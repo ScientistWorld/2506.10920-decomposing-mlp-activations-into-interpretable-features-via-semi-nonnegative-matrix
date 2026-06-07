@@ -8,9 +8,13 @@ Diagnostic score files may also include a `random_sparse` baseline generated wit
 
 The primary `scoring/scores.json` file reports the validated GPT-2 layer-0 setting. The layer-2 expansion supporting `core_claim_plus` is preserved in `scoring/scores_layer2.json` and `scoring/scores_layer2_diagnostic.json`.
 
+The paper-aligned GPT-2 layer sweep is preserved in `scoring/scores_layer3.json`, `scoring/scores_layer6.json`, `scoring/scores_layer9.json`, and `scoring/scores_layer11.json`, with matched random sparse diagnostics in the corresponding `*_diagnostic.json` files. Layers 9 and 11 provide the strongest concept-detection evidence in this reproduction.
+
 ## weekday_exclusive_neuron_intervention
 
 This experiment tests concept specificity under causal intervention. It asks whether groups associated with individual weekdays preferentially affect the matching weekday output rather than indiscriminately increasing all related weekday tokens.
+
+The validated layer-0 benchmark does not reproduce the paper's suppression of non-target weekday alternatives. In the paper-aligned layer sweep, layers 9 and 11 show the correct qualitative sign pattern for this target, but with smaller normalized deltas than the paper's GPT-2 Large result.
 
 ## weekday_core_neuron_intervention
 

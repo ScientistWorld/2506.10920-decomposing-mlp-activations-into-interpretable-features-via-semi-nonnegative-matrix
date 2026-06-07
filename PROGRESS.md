@@ -21,13 +21,14 @@
 - Job `588d8089-20d` completed successfully for GPT-2 layer 2. It supports `core_claim_plus`: SNMF concept detection beat the matched random sparse diagnostic baseline (SNMF 0.58, random 0.46), and the shared weekday core intervention remained strongly positive (15.67 normalized).
 - Continuation audit on 2026-06-07 verified that `validate.py --compare` passes, `eval/` remains method-independent, and the current method artifacts come from SNMF over saved GPT-2 MLP activations. The next submitted job sweeps GPT-2 layers 4, 8, and 11 to search for a stronger exclusive-weekday intervention without changing the paper's algorithm.
 - Continuation audit on 2026-06-07 found no layer-4/8/11 artifacts in `checkpoints/`, so that sweep did not produce inspectable results. The next submitted job instead sweeps GPT-2 Small layers 3, 6, 9, and 11, which match the paper's reported GPT-2 concept-detection layer set beyond the existing layer-0 run.
+- Job `fa1f21ef-61e` completed successfully for GPT-2 Small layers 3, 6, 9, and 11. Concept detection improved strongly on later layers: layer 9 reached 0.86 positive-feature rate versus 0.52 for the matched random sparse diagnostic baseline, and layer 11 reached 0.81 versus 0.38. Layers 9 and 11 also qualitatively improved the exclusive weekday intervention with positive own-token deltas and negative other-token deltas, but the normalized effect remained small, so `secondary_claims` is not yet claimed.
 
 ## Remaining
 
 - The minimum `core_claim` is reached by concept detection and the shared weekday causal intervention.
 - The reproduction has reached `core_claim_plus` on GPT-2 layers 0 and 2.
 - A future extension should focus on the unreproduced secondary exclusive-neuron suppression result. Likely next axes are later GPT-2 layers, a larger model, or a closer recreation of the paper's LLM-generated weekday examples.
-- Pending job: paper-aligned layer sweep for GPT-2 layers 3, 6, 9, and 11. If any layer improves concept detection and selective exclusive weekday intervention, promote its separately saved score file and update the milestone accordingly.
+- Pending job: focused intervention-neuron sweep for GPT-2 layers 9 and 11 with 4, 8, and 16 intervened neurons. If tighter exclusive groups increase own weekday logits while suppressing alternatives more clearly, promote the best separately saved score file and update the milestone accordingly.
 
 ## Issues
 
