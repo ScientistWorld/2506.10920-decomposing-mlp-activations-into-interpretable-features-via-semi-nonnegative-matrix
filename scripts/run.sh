@@ -13,7 +13,10 @@ set -e
 
 cd /home/user
 
-for layer in 4 8 11; do
+# Figure 8 reports GPT-2 Small concept-detection results on layers
+# 0, 3, 6, 9, and 11. Layer 0 is already the primary score, so this
+# sweep targets the remaining reported GPT-2 layers.
+for layer in 3 6 9 11; do
     out_dir="checkpoints/snmf_gpt2_layer${layer}"
     bash scripts/method.sh \
         --model-path data/downloads/gpt2 \
