@@ -43,3 +43,8 @@
 - Final verifier preserved the `core_claim_plus` milestone after checking folder structure, scoring, method/evaluation separation, download portability, and train/test artifacts.
 - Cleaned method-facing details out of from-scratch scoring documentation and removed generated workflow artifacts from the tracked repository.
 - No critical reproduction issue was found; the main limitation remains the unreproduced exclusive weekday-neuron suppression claim.
+
+### [2026-06-07 15:25] - core_claim_plus
+- Autonomous final audit re-ran `python3 validate.py --compare`; all validation checks passed.
+- Confirmed `scores.json`, `scores_train.json`, and `scores_test.json` are artifact-only evaluations of saved SNMF outputs.
+- Kept the milestone at `core_claim_plus`; no higher milestone is claimed because selective exclusive-weekday suppression is still not reproduced.
