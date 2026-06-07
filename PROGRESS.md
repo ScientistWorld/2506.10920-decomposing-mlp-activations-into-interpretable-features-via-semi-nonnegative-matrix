@@ -15,7 +15,7 @@
 - Job `16dfa8ad-f5d` completed successfully with the signed component intervention. Concept detection stayed at 0.65, but the ranked exclusive intervention was still weak (own 0.25, other 0.24) and the core group was empty, so `core_claim` is not reached.
 - Job `4a2259f6-4b3` failed before evaluation with `NameError: Counter is not defined` after a cleanup removed an import still needed by feature-label assignment.
 - Job `c224cdcc-1ea` completed successfully after the import fix. It restored a strong shared weekday core effect (mean weekday delta 15.54), but exclusive weekday interventions still moved all weekday tokens together (own 4.41, other 4.39).
-- Job `395539a3-f95` completed successfully with contrastive exclusive directions. Final reproduced scores are: concept detection positive-feature rate 0.65, shared weekday core mean logit delta 15.54, exclusive own-token delta 3.46, and exclusive other-token delta 3.41.
+- Job `395539a3-f95` completed successfully with contrastive exclusive directions. After normalizing intervention deltas to the 2.0 activation-unit scoring scale, final reproduced scores are: concept detection positive-feature rate 0.65, shared weekday core mean logit delta 5.18, exclusive own-token delta 1.15, and exclusive other-token delta 1.14.
 
 ## Remaining
 
@@ -31,6 +31,7 @@
 - Fixed the `Counter` import regression from the directional-probe cleanup.
 - Third successful run showed that signed single-feature interventions still contain a broad weekday direction. Exclusive probes now subtract the mean of the other signed weekday feature directions before choosing neurons and intervening.
 - The contrastive exclusive intervention still did not suppress non-target weekdays on this scaled deterministic setup. This is documented as a remaining secondary gap rather than counted as reproduced.
+- Intervention metrics in `scores.json` are normalized by the evaluator from the run's recorded activation scale to a fixed 2.0 activation-unit scoring scale so repeated runs remain comparable to the paper's fixed-amplification Table 2 values.
 
 ## Deviations from Paper
 

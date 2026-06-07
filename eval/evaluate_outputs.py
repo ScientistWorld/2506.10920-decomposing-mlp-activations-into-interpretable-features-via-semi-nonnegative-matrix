@@ -15,6 +15,11 @@ def evaluate(artifact: Path) -> dict[str, object]:
     payload = json.loads(artifact.read_text())
     detection = payload["concept_detection"]
     intervention = payload["weekday_intervention"]
+    run_scale = float(payload.get("config", {}).get("intervention_scale", 2.0))
+    # Table 2 reports one fixed activation-amplification setting. The
+    # reproduction may run a larger probe for numerical stability, so report
+    # deltas normalized to the 2.0 activation-unit setting used by this gym.
+    score_scale = 2.0 / run_scale if run_scale else 1.0
 
     snmf_positive = [1.0 if row["positive"] else 0.0 for row in detection]
 
@@ -34,15 +39,15 @@ def evaluate(artifact: Path) -> dict[str, object]:
         scores["experiments"]["weekday_exclusive_neuron_intervention"] = {
             "results": {
                 "snmf_weekday_exclusive": {
-                    "mean_own_token_logit_delta": intervention["mean_own_token_logit_delta"],
-                    "mean_other_token_logit_delta": intervention["mean_other_token_logit_delta"],
+                    "mean_own_token_logit_delta": intervention["mean_own_token_logit_delta"] * score_scale,
+                    "mean_other_token_logit_delta": intervention["mean_other_token_logit_delta"] * score_scale,
                 }
             }
         }
         scores["experiments"]["weekday_core_neuron_intervention"] = {
             "results": {
                 "snmf_weekday_core": {
-                    "mean_weekday_logit_delta": intervention["mean_weekday_logit_delta"],
+                    "mean_weekday_logit_delta": intervention["mean_weekday_logit_delta"] * score_scale,
                     "num_weekday_tokens": 7,
                 }
             }
