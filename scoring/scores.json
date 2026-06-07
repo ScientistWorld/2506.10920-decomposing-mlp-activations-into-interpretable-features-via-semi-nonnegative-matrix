@@ -19,8 +19,8 @@
     "weekday_exclusive_neuron_intervention": {
       "results": {
         "snmf_weekday_exclusive": {
-          "mean_other_token_logit_delta": 4.389798118954613,
-          "mean_own_token_logit_delta": 4.408308846609933
+          "mean_other_token_logit_delta": 3.414435068766276,
+          "mean_own_token_logit_delta": 3.4600088936941966
         }
       }
     }
