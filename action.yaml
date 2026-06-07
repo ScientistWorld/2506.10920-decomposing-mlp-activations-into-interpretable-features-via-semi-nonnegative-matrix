@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Artifact held-out label/day split; 9 train metrics and 9 test metrics across 21 methods; validate.py --post-design passes; train/test mean gaps: positive rate -0.039, concept score -0.149, core weekday delta +0.020, exclusive selectivity -0.084; caveat: artifact-level scoring still trusts saved numeric fields."
+notes: "Packaging audit complete: GPT-2 download URLs resolve, source paths use data/downloads/gpt2, and data/downloads/.gitkeep is trackable while fetched files stay ignored."
