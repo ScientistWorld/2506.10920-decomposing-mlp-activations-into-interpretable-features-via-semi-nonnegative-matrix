@@ -19,12 +19,14 @@
 - Job `395539a3-f95` completed successfully with contrastive exclusive directions. After normalizing intervention deltas to the 2.0 activation-unit scoring scale, final reproduced scores are: concept detection positive-feature rate 0.65, shared weekday core mean logit delta 5.18, exclusive own-token delta 1.15, and exclusive other-token delta 1.14.
 - Job `9986ec93-f18` completed successfully for GPT-2 layer 1. It reproduced a strong shared weekday core intervention (24.85 normalized), but concept detection did not beat the matched random sparse diagnostic baseline (SNMF 0.60, random 0.64), so it is not counted as an expanded claim.
 - Job `588d8089-20d` completed successfully for GPT-2 layer 2. It supports `core_claim_plus`: SNMF concept detection beat the matched random sparse diagnostic baseline (SNMF 0.58, random 0.46), and the shared weekday core intervention remained strongly positive (15.67 normalized).
+- Continuation audit on 2026-06-07 verified that `validate.py --compare` passes, `eval/` remains method-independent, and the current method artifacts come from SNMF over saved GPT-2 MLP activations. The next submitted job sweeps GPT-2 layers 4, 8, and 11 to search for a stronger exclusive-weekday intervention without changing the paper's algorithm.
 
 ## Remaining
 
 - The minimum `core_claim` is reached by concept detection and the shared weekday causal intervention.
 - The reproduction has reached `core_claim_plus` on GPT-2 layers 0 and 2.
 - A future extension should focus on the unreproduced secondary exclusive-neuron suppression result. Likely next axes are later GPT-2 layers, a larger model, or a closer recreation of the paper's LLM-generated weekday examples.
+- Pending job: layer sweep for GPT-2 layers 4, 8, and 11. If any layer improves concept detection and selective exclusive weekday intervention, promote its separately saved score file and update the milestone accordingly.
 
 ## Issues
 

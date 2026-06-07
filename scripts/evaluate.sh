@@ -15,8 +15,7 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh checkpoints/snmf_gpt2_core/method_outputs.json
 #
 # Called from run.sh after training, or independently.
 
@@ -26,5 +25,10 @@ cd /home/user
 
 mkdir -p scoring
 
-artifact="${1:-checkpoints/snmf_gpt2_core/method_outputs.json}"
+if [ $# -lt 1 ]; then
+    echo "Usage: bash scripts/evaluate.sh <artifact-json>" >&2
+    exit 2
+fi
+
+artifact="$1"
 python3 -m eval.evaluate_outputs --artifact "$artifact" --output scoring/scores.json
