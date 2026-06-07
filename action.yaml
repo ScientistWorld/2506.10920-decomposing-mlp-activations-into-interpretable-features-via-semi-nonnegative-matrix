@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry after fixing job scripts to use python3. Expected to run GPT-2 SNMF pipeline and write scoring/scores.json."
+milestone: method_runs
+notes: "Rerun GPT-2 SNMF after signed weekday feature interventions and logit-direction neuron ranking; expect regenerated scores to test core_claim."
