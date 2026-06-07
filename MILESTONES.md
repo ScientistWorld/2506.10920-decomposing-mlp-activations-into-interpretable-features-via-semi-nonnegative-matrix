@@ -23,5 +23,10 @@
 - Updated weekday interventions to select SNMF features and neuron subsets by own-versus-other weekday logit direction before the next GPU run.
 - Current highest milestone remains `method_runs` until the rerun produces selective exclusive weekday results.
 
+### [2026-06-07 14:18] - method_runs
+- Job `16dfa8ad-f5d` completed successfully and regenerated scores from the SNMF artifact.
+- The run did not support `core_claim`: concept detection remained plausible at 0.65, but exclusive weekday deltas were weak and nonselective, and the shared core intervention was zero because no core neurons were selected.
+- Updated the next method run to use explicit intervention signs for signed SNMF weekday features and a separately selected shared weekday core.
+
 ## Stop Justification
 - Not stopped.

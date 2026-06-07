@@ -12,17 +12,19 @@
 - Job `4a0f55f3-39e` failed with exit code 127 before running SNMF (`python: command not found`).
 - Job `cdb8226c-301` completed successfully. Initial SNMF concept detection positive-feature rate was 0.65 versus 0.51 for the random sparse baseline. The initial shared weekday intervention increased weekday logits, but exclusive weekday groups were not selective.
 - The evaluator schema now matches `reference.json`; `python3 validate.py --compare` passes on the existing artifact. The existing artifact remains below `core_claim` because the exclusive weekday metric reports mean own-token delta 36.74 and mean other-token delta 36.81.
+- Job `16dfa8ad-f5d` completed successfully with the signed component intervention. Concept detection stayed at 0.65, but the ranked exclusive intervention was still weak (own 0.25, other 0.24) and the core group was empty, so `core_claim` is not reached.
 
 ## Remaining
 
-- Rerun after changing weekday feature selection and neuron grouping to rank SNMF components by their own-versus-other weekday logit direction.
-- Inspect whether signed exclusive neuron interventions improve own-token specificity enough to support `core_claim`.
+- Rerun after adding explicit intervention signs for negative-specificity SNMF features and restoring a nonempty shared weekday core selected by mean weekday feature loading.
+- Inspect whether directional exclusive neuron interventions improve own-token specificity and whether the restored shared core again promotes weekday tokens.
 
 ## Issues
 
 - The paper used paid/proprietary LLM calls for sentence generation and judging. This reproduction replaces those with fixed agent-authored concept sentences and deterministic metrics so compute jobs require no internet or paid APIs.
 - Fixed container command mismatch by using `python3` in scripts. The setup log shows dependencies installed successfully into `/usr` for Python 3.10.
 - First successful run showed that flat positive MLP activation interventions are too broad for the exclusive weekday claim. The method now uses signed SNMF feature components and ranks detected weekday features and neurons by induced target-token logit contrast.
+- Second successful run showed that ranking by target contrast alone can eliminate the shared core and that several weekday features have negative linear specificity. The next run flips such feature directions for exclusive probes and evaluates a separate shared-core activation.
 
 ## Deviations from Paper
 
