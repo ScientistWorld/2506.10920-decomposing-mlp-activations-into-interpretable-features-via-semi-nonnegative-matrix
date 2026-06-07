@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "concept_detection_positive_rate": {
+      "results": {
+        "random_sparse": {
+          "feature_count": 400,
+          "positive_feature_rate": 0.4575
+        },
+        "snmf_k100": {
+          "feature_count": 400,
+          "positive_feature_rate": 0.6325
+        }
+      }
+    },
+    "weekday_core_neuron_intervention": {
+      "results": {
+        "snmf_weekday_core": {
+          "mean_weekday_logit_delta": -7.520912170410156,
+          "num_weekday_tokens": 7
+        }
+      }
+    },
+    "weekday_exclusive_neuron_intervention": {
+      "results": {
+        "snmf_weekday_exclusive": {
+          "mean_other_token_logit_delta": 0.6639085799928695,
+          "mean_own_token_logit_delta": 1.0920057750883556
+        }
+      }
+    }
+  }
+}
