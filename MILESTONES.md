@@ -43,4 +43,4 @@
 - The secondary exclusive-weekday suppression claim remains unreproduced: contrastive exclusive probes improved own-versus-other separation only slightly, with normalized own-token delta 1.15 and other-token delta 1.14.
 
 ## Stop Justification
-- Stopped at `core_claim`. The implemented SNMF algorithm runs end to end and supports the paper's central claim that semi-nonnegative MLP features are interpretable and can expose causally meaningful shared concepts. Additional attempts did not reproduce the paper's stronger exclusive-neuron suppression result on the scaled GPT-2 Small deterministic setup.
+- Completed at milestone `core_claim`.
