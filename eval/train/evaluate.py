@@ -467,7 +467,10 @@ def main() -> None:
     payload = {"_metadata": {"slice": "train", "methods": {}, "per_method": {},
                              "detection_chance_threshold": round(evaluator.null_threshold, 4),
                              "random_direction_positive_rate": round(
-                                 sum(x > 0 for x in evaluator.null_scores) / len(evaluator.null_scores), 4)},
+                                 sum(x > 0 for x in evaluator.null_scores) / len(evaluator.null_scores), 4),
+                             "random_direction_score_quantiles": {
+                                 str(q): round(float(torch.quantile(torch.tensor(evaluator.null_scores), q)), 4)
+                                 for q in (0.5, 0.75, 0.9, 0.95, 0.99)}},
                "experiments": {e: {"results": {}} for e in METRICS}}
     for name, path in methods.items():
         try:
