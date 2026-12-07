@@ -3,13 +3,18 @@
   "experiments": {
     "concept_detection": {
       "description": "Concept detection (paper Section 4, Appendix D): for every one of the 100 submitted features, the log-ratio of its mean maximum token cosine on held-out sentences of its assigned concept versus held-out sentences of unrelated concepts. The paper reports that most SNMF features (>75%) score positive.",
-      "weight": 0.4,
+      "weight": 0.35,
       "primary_metric": "positive_feature_rate",
       "metrics": {
         "positive_feature_rate": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.25,
           "description": "Fraction of the 100 features whose held-out concept-detection log-ratio is positive. Unused features (zero nonnegative coefficient on every training token) and duplicates of an earlier feature (cosine >= 0.9 or support Jaccard >= 0.8) count as failures."
+        },
+        "above_random_detection_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of the 100 features whose held-out concept-detection log-ratio exceeds the evaluator's chance level: the 95th percentile of the same score over 300 fixed random sparse directions (154 random neurons each, Gaussian weights) labelled and scored by the same procedure. Random directions score about 0.05 by construction; unused and duplicate features count as failures."
         },
         "mean_concept_detection_score": {
           "higher_is_better": true,
@@ -39,7 +44,7 @@
     },
     "concept_steering": {
       "description": "Concept steering (paper Section 5): each feature is amplified in the MLP activation space at every position, with strength set so the next-token KL divergence on the prompt 'I think that' is 0.5 (the paper's largest KL target). A feature steers toward its concept when the steered model's mean token log-probability of held-out sentences of that concept rises more than that of unrelated concepts' sentences. The paper reports that SNMF features steer better than SAE features and difference-in-means directions; it reports LLM-judge scores, which are not on this scale.",
-      "weight": 0.4,
+      "weight": 0.45,
       "primary_metric": "steering_positive_rate",
       "metrics": {
         "steering_positive_rate": {

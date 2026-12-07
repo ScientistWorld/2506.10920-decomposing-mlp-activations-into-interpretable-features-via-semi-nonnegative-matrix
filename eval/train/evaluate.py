@@ -9,10 +9,13 @@ GPT-2; nothing else the method writes is read.
 Fixed here, on the other side of the comparison: the labelling procedure (each
 feature's concept is the majority corpus concept of its top-20 training tokens
 by nonnegative reconstruction coefficient), the held-out sentences
-(``validation_data.json``, visible and disjoint from the hidden test inputs), which concepts serve as each other's neutral text, the
-steering operating point (KL 0.5 on the paper's prompt), the duplicate rule
-and all clipping ranges. A missing, malformed, non-finite or over-dense
-submission scores the worst value of every metric in every experiment.
+(``validation_data.json``, visible and disjoint from the hidden test inputs),
+which concepts serve as each other's neutral text, the
+chance level of concept detection (the 95th percentile of the detection score
+of 300 fixed random sparse directions, labelled the same way), the steering
+operating point (KL 0.5 on the paper's prompt), the duplicate rule and all
+clipping ranges. A missing, malformed, non-finite or over-dense submission
+scores the worst value of every metric in every experiment.
 
 Self-contained: imports nothing from ``data/``, ``method/`` or ``eval/test/``.
 """
@@ -54,6 +57,10 @@ BISECT_STEPS = 20
 STEER_CLIP = 5.0
 STEER_CHUNK = 60
 BOS_ID = 50256  # GPT-2 <|endoftext|>, prepended as in the paper's TransformerLens code
+STEER_PER_CONCEPT = 8  # held-out sentences per concept used for steering (all 8 validation sentences)
+N_NULL = 300  # random sparse directions defining the chance level of concept detection
+NULL_SEED = 20250612
+NULL_QUANTILE = 0.95
 
 # Semantically related corpus concepts are not used as each other's neutral text.
 RELATED = [
@@ -89,6 +96,7 @@ CONCEPT_IDS = {
 METRICS = {
     "concept_detection": {
         "positive_feature_rate": (True, 0.0, 1.0),
+        "above_random_detection_rate": (True, 0.0, 1.0),
         "mean_concept_detection_score": (True, -SCD_CLIP, SCD_CLIP),
     },
     "concept_steering": {
@@ -265,12 +273,32 @@ class Evaluator:
         self.acts_by_concept = {c: [a for (cc, _), a in zip(self.sentences, acts) if cc == c] for c in self.concepts}
         pool_acts = self.model.mlp_acts(self.pool)
         self.heldout_a = torch.cat(acts + pool_acts).T.contiguous()
-        # Steering: prompt plus each held-out sentence, right-padded batches.
+        # Chance level of concept detection: random sparse directions with the
+        # submission's sparsity budget, labelled and scored exactly like a
+        # submission (in blocks of 100, as a submission is labelled).
+        self.null_scores = self._null_detection_scores()
+        self.null_threshold = float(torch.quantile(torch.tensor(self.null_scores), NULL_QUANTILE))
+        # Steering: prompt plus the first STEER_PER_CONCEPT held-out sentences of
+        # every concept, right-padded batches.
+        steer = [(c, s) for c in self.concepts for s in self.data["general"][c][:STEER_PER_CONCEPT]]
         self.prompt_ids = self.model.ids(STEER_PROMPT)
         self.prompt_base = self.model.next_logprobs(self.prompt_ids)
-        self.steer_batch = self._make_batch([s for _, s in self.sentences])
-        self.idx_concept = {c: [i for i, (cc, _) in enumerate(self.sentences) if cc == c] for c in self.concepts}
+        self.steer_batch = self._make_batch([s for _, s in steer])
+        self.idx_concept = {c: [i for i, (cc, _) in enumerate(steer) if cc == c] for c in self.concepts}
         self.steer_base = self.model.continuation_logprobs(self.steer_batch)
+
+    def _null_detection_scores(self) -> list[float]:
+        gen = torch.Generator().manual_seed(NULL_SEED)
+        z = torch.zeros(D_MLP, N_NULL)
+        for j in range(N_NULL):
+            idx = torch.randperm(D_MLP, generator=gen)[:MAX_NONZERO]
+            z[idx, j] = torch.randn(MAX_NONZERO, generator=gen)
+        scores = []
+        for s in range(0, N_NULL, N_FEATURES):
+            zn = F.normalize(z[:, s:s + N_FEATURES].to(self.device), dim=0)
+            labels = self.label_features(zn)
+            scores += [x for x, lab in zip(self.detection_scores(zn, list(enumerate(labels))), labels) if lab is not None]
+        return scores
 
     def _make_batch(self, texts):
         seqs, starts = [], []
@@ -325,7 +353,8 @@ class Evaluator:
         return dup, max(max_cos_prev), max(max_jacc_prev)
 
     # ---- experiments --------------------------------------------------
-    def detection(self, zn, valid):
+    def detection_scores(self, zn, valid) -> list[float]:
+        """Clipped concept-detection log-ratio of every feature (failures: -SCD_CLIP)."""
         act = {c: max_cos(zn, self.acts_by_concept[c]).mean(dim=0) for c in self.concepts}
         scores = []
         for i, lab in valid:
@@ -335,9 +364,16 @@ class Evaluator:
             neu = torch.stack([act[o][i] for o in self.neutral_of[lab]]).mean()
             s = math.log(max(float(act[lab][i]), COS_FLOOR) / max(float(neu), COS_FLOOR))
             scores.append(min(max(s, -SCD_CLIP), SCD_CLIP))
+        return scores
+
+    def detection(self, scores, valid):
+        n = len(scores)
         return {
-            "positive_feature_rate": sum(s > 0 for s in scores) / len(scores),
-            "mean_concept_detection_score": sum(scores) / len(scores),
+            "positive_feature_rate": sum(s > 0 for s in scores) / n,
+            # detects its concept better than 95% of random sparse directions do
+            "above_random_detection_rate": sum(
+                s > self.null_threshold and lab is not None for s, (_i, lab) in zip(scores, valid)) / n,
+            "mean_concept_detection_score": sum(scores) / n,
         }
 
     def _calibrated_alpha(self, vec: torch.Tensor) -> float:
@@ -366,7 +402,7 @@ class Evaluator:
             neu = torch.stack([delta[self.idx_concept[o]].mean() for o in self.neutral_of[lab]]).mean()
             gains.append(min(max(float(own - neu), -STEER_CLIP), STEER_CLIP))
             fluency.append(float(neu))  # collateral change on unrelated concepts' text
-        return {
+        return gains, {
             "steering_positive_rate": sum(g > 0 for g in gains) / len(gains),
             "mean_steering_gain": sum(gains) / len(gains),
             "neutral_text_logprob_change": sum(fluency) / len(fluency) if fluency else -STEER_CLIP,
@@ -381,9 +417,11 @@ class Evaluator:
         valid = [(i, None if (lab is None or dup[i]) else lab) for i, lab in enumerate(labels)]
         y = nnls(zn, self.heldout_a)
         fve = 1.0 - float(((self.heldout_a - zn @ y) ** 2).sum() / (self.heldout_a ** 2).sum())
+        scd = self.detection_scores(zn, valid)
+        gains, steering = self.steering(zn, valid)
         scores = clip_scores({
-            "concept_detection": self.detection(zn, valid),
-            "concept_steering": self.steering(zn, valid),
+            "concept_detection": self.detection(scd, valid),
+            "concept_steering": steering,
             "activation_decomposition": {"heldout_reconstruction_fve": fve},
         })
         meta = {
@@ -392,6 +430,11 @@ class Evaluator:
             "duplicate_features": sum(dup),
             "max_cosine_to_earlier_feature": round(max_cos_prev, 4),
             "max_support_jaccard_to_earlier_feature": round(max_jacc_prev, 4),
+            "per_feature": {
+                "label": [lab for _i, lab in valid],
+                "detection_score": [round(x, 4) for x in scd],
+                "steering_gain": [round(x, 4) for x in gains],
+            },
         }
         return scores, meta
 
@@ -421,7 +464,10 @@ def main() -> None:
         methods = discover_methods(Path(args.checkpoints))
     evaluator = Evaluator(device)
 
-    payload = {"_metadata": {"slice": "train", "methods": {}, "per_method": {}},
+    payload = {"_metadata": {"slice": "train", "methods": {}, "per_method": {},
+                             "detection_chance_threshold": round(evaluator.null_threshold, 4),
+                             "random_direction_positive_rate": round(
+                                 sum(x > 0 for x in evaluator.null_scores) / len(evaluator.null_scores), 4)},
                "experiments": {e: {"results": {}} for e in METRICS}}
     for name, path in methods.items():
         try:

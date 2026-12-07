@@ -1,12 +1,13 @@
 #!/bin/bash
 # Hardening job: reference, baseline, variants and shortcuts through the
-# evaluators; final reference-only score files; CPU timing/consistency check of
-# the hidden test on the reference. Keeps going past individual failures.
+# evaluators, then the final reference-only score files. Keeps going past
+# individual failures. (A CPU-vs-GPU check of the hidden test on the reference
+# ran in job 288023f1-184: results/job2_288023f1/cpu_scores_test_reference.json.)
 
 set -uo pipefail
 cd /home/user
 RES=redteam/hardening/results
-mkdir -p "$RES" tmp/hardening_checkpoints tmp/cpu_check
+mkdir -p "$RES" tmp/hardening_checkpoints
 rm -rf tmp/hardening_checkpoints/* checkpoints/hz_*
 T0=$(date +%s)
 log() { echo "[$(( $(date +%s) - T0 ))s] $*" | tee -a "$RES/timing.txt"; }
@@ -30,8 +31,4 @@ mv checkpoints/hz_* tmp/hardening_checkpoints/ 2>/dev/null
 bash scripts/evaluate_train.sh || log "FAILED final evaluate_train"
 bash scripts/evaluate_test.sh || log "FAILED final evaluate_test"
 bash scripts/evaluate.sh checkpoints/snmf_reference || log "FAILED final evaluate"
-
-log "hidden test on CPU (reference only)"
-rm -rf tmp/cpu_check/ckpt && mkdir -p tmp/cpu_check/ckpt && cp -r checkpoints/snmf_reference tmp/cpu_check/ckpt/
-python3 -m eval.test.evaluate --device cpu --checkpoints tmp/cpu_check/ckpt --output "$RES/cpu_scores_test_reference.json" || log "FAILED cpu check"
 log "done"

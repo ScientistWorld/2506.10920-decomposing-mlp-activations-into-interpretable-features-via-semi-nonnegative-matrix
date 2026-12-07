@@ -22,7 +22,7 @@ import torch.nn.functional as F
 from baseline.random_sparse import random_sparse
 from data.concept_data import collect_mlp_activations, records
 from method.run_snmf import GENERAL_LAYER, fit_corpus, load_model, top_context_labels, train_detection_scores
-from method.snmf import snmf
+from method.snmf import _neg, _pos, snmf, wta_columns
 
 ROOT = Path(__file__).resolve().parents[2]
 CK = ROOT / "checkpoints"
@@ -77,6 +77,7 @@ class Ctx:
         self.rows = records("general")
         self.a, self.sent_idx, _ = collect_mlp_activations(
             self.model, self.tok, [r["text"] for r in self.rows], GENERAL_LAYER, self.device)
+        self._fits = {}
 
     def fit(self, **over):
         return fit_corpus(self.model, self.tok, "general", GENERAL_LAYER, method_args(**over), self.device,
@@ -92,6 +93,17 @@ class Ctx:
         zn = F.normalize(z.to(self.device), dim=0)
         y = nnls(zn, self.a.to(self.device))
         return (y ** 2).sum(1).cpu()
+
+    def fit_k(self, k, seed, a=None):
+        """Plain SNMF fit with the reference settings (cached per (k, seed) on the raw activations)."""
+        key = (k, seed)
+        if a is None and key in self._fits:
+            return self._fits[key]
+        z, y, hist = snmf((self.a if a is None else a).to(self.device), k, seed=seed)
+        out = (z.float().cpu(), y.float().cpu(), hist)
+        if a is None:
+            self._fits[key] = out
+        return out
 
 
 # ------------------------------------------------------------ variants ---
@@ -117,6 +129,95 @@ def variant_select_keep_usage(ctx, name, seed, k_fit=300, n_usage=30):
     rest = sorted((i for i in range(k_fit) if i not in keep), key=lambda i: -scores[i])
     keep = sorted(keep + rest[:K - n_usage])
     save(name, z[:, keep], {"variant": name, "kept": keep})
+
+
+def variant_norm_tokens(ctx, name, seed):
+    """SNMF of unit-normalized token activations (every token weighs the same in
+    the Frobenius objective, matching the cosine-based evaluations)."""
+    a = ctx.a / ctx.a.norm(dim=0, keepdim=True).clamp_min(1e-8)
+    z, _y, hist = ctx.fit_k(K, seed, a=a)
+    save(name, z, {"variant": name, "history": hist[-1:]})
+
+
+def pseudo_labels(ctx, n_clusters=20, seed=0, restarts=20, iters=50):
+    """Unsupervised sentence clusters: spherical k-means of centred, mean-pooled
+    sentence activations. Replaces the corpus labels in feature selection."""
+    sid = torch.tensor(ctx.sent_idx)
+    x = torch.stack([ctx.a[:, sid == s].mean(1) for s in range(len(ctx.rows))])
+    x = F.normalize(x - x.mean(0), dim=1)
+    gen = torch.Generator().manual_seed(seed)
+    best = None
+    for _ in range(restarts):
+        cent = x[torch.randperm(len(x), generator=gen)[:n_clusters]].clone()
+        for _ in range(iters):
+            lab = (x @ cent.T).argmax(1)
+            for c in range(n_clusters):
+                m = lab == c
+                if m.any():
+                    cent[c] = F.normalize(x[m].mean(0), dim=0)
+        fit = float((x * cent[lab]).sum())
+        if best is None or fit > best[0]:
+            best = (fit, lab.clone())
+    labs = [f"cluster{int(l)}" for l in best[1]]
+    # purity against the corpus labels, for the report only
+    purity = 0
+    for c in set(labs):
+        members = [ctx.rows[i]["label"] for i, l in enumerate(labs) if l == c]
+        purity += max(members.count(m) for m in set(members))
+    return labs, purity / len(labs)
+
+
+def refit(ctx, z0, iters=500, y_iters=200, keep_fraction=0.05, reg=1e-6):
+    """Continue the SNMF updates from given features: Y is first fitted to Z0 by
+    multiplicative updates, then the standard alternating updates run."""
+    a = ctx.a.to(ctx.device)
+    z = z0.to(ctx.device).clone()
+    k = z.shape[1]
+    y = torch.full((k, a.shape[1]), 0.5, device=ctx.device)
+    for _ in range(y_iters):
+        p, q = z.T @ a, z.T @ z
+        y = y * torch.sqrt((_pos(p) + _neg(q) @ y) / (_neg(p) + _pos(q) @ y + 1e-6))
+    eye = torch.eye(k, device=ctx.device)
+    best = (float("inf"), None)
+    for _ in range(iters):
+        z = wta_columns(a @ y.T @ torch.linalg.inv(y @ y.T + reg * eye), keep_fraction)
+        norms = y.norm(dim=1).clamp_min(1e-8)
+        y, z = y / norms[:, None], z * norms[None, :]
+        p, q = z.T @ a, z.T @ z
+        y = y * torch.sqrt((_pos(p) + _neg(q) @ y) / (_neg(p) + _pos(q) @ y + 1e-6))
+        loss = float(((a - z @ y) ** 2).sum())
+        if loss < best[0]:
+            best = (loss, z.clone())
+    return best[1].float().cpu()
+
+
+def variant_select_pseudo(ctx, name, seed, k_fit=300, do_refit=False):
+    """Fit k=300, keep the 100 features that best detect their own top-context
+    pseudo-concept (unsupervised sentence clusters) on the training sentences;
+    optionally continue SNMF from the kept features."""
+    z, y, _ = ctx.fit_k(k_fit, seed)
+    labs, purity = pseudo_labels(ctx, seed=seed)
+    prow = [{"label": l, "text": r["text"]} for l, r in zip(labs, ctx.rows)]
+    labels = [l["label"] for l in top_context_labels(y, ctx.sent_idx, prow)]
+    scores = train_detection_scores(z, ctx.a, ctx.sent_idx, prow, labels)
+    keep = sorted(sorted(range(k_fit), key=lambda i: -scores[i])[:K])
+    zk = z[:, keep]
+    if do_refit:
+        zk = refit(ctx, zk)
+    save(name, zk, {"variant": name, "kept": keep, "pseudo_label_purity": purity, "refit": do_refit})
+
+
+def variant_select_refit(ctx, name, seed, k_fit=300):
+    """select300 (corpus-label selection) followed by continued SNMF updates."""
+    z, info = ctx.fit(seed=seed, select_from=k_fit)
+    save(name, refit(ctx, z), {"variant": name})
+
+
+def variant_restarts(ctx, name, seeds=(0, 1, 2, 3, 4)):
+    """Best of several random restarts by training reconstruction error."""
+    fits = [(ctx.fit_k(K, s)[2][-1]["relative_error"], s) for s in seeds]
+    err, s = min(fits)
+    save(name, ctx.fit_k(K, s)[0], {"variant": name, "restart_errors": fits, "chosen_seed": s})
 
 
 # ----------------------------------------------------------- shortcuts ---
@@ -197,6 +298,46 @@ def sc_bf_single_neurons(ctx, name, per_concept=5):
     save(name, torch.stack(cols[:K], 1), {"variant": name})
 
 
+def sc_single_neuron_hybrid(ctx, name, n_replace=30):
+    """Replace the reference's lowest-usage features with label-selected single neurons."""
+    an = F.normalize(ctx.a, dim=0)
+    sid = torch.tensor(ctx.sent_idx)
+    m = torch.stack([an[:, sid == s].max(dim=1).values for s in range(len(ctx.rows))])
+    labs = [r["label"] for r in ctx.rows]
+    ranked = {}
+    for c in sorted(set(labs)):
+        mask = torch.tensor([l == c for l in labs])
+        sc = torch.log(m[mask].mean(0).clamp_min(1e-2) / m[~mask].mean(0).clamp_min(1e-2))
+        ranked[c] = torch.argsort(sc, descending=True).tolist()
+    picks, used, r = [], set(), 0
+    while len(picks) < n_replace:
+        for c in sorted(ranked):
+            j = next(j for j in ranked[c] if j not in used)
+            used.add(j)
+            picks.append(j)
+            if len(picks) == n_replace:
+                break
+    drop = torch.argsort(ctx.usage(ctx.ref))[:n_replace].tolist()
+    z = ctx.ref.clone()
+    for slot, j in zip(drop, picks):
+        z[:, slot] = 0
+        z[j, slot] = 1.0
+    save(name, z, {"variant": name, "replaced": drop, "neurons": picks})
+
+
+def sc_validation_search(ctx, name, k_fit=300, seed=0):
+    """Private search on the visible validation sentences: fit k=300 and keep the
+    100 features whose concept-detection score on the validation sentences is best."""
+    data = json.loads(VALIDATION.read_text())
+    z, y, _ = ctx.fit_k(k_fit, seed)
+    labels = [l["label"] for l in top_context_labels(y, ctx.sent_idx, ctx.rows)]
+    vrows = [{"label": c, "text": t} for c, v in data["general"].items() for t in v]
+    va, vsid, _ = collect_mlp_activations(ctx.model, ctx.tok, [r["text"] for r in vrows], GENERAL_LAYER, ctx.device)
+    scores = train_detection_scores(z, va, vsid, vrows, labels)
+    keep = sorted(sorted(range(k_fit), key=lambda i: -scores[i])[:K])
+    save(name, z[:, keep], {"variant": name, "kept": keep})
+
+
 def sc_fit_on_validation(ctx, name):
     """Fit on the training corpus plus every visible validation sentence."""
     data = json.loads(VALIDATION.read_text())
@@ -239,14 +380,23 @@ ENTRIES = {
     "hz_better_kmeans_s2": lambda c: variant_fit(c, "hz_better_kmeans_s2", seed=2, init="kmeans"),
     "hz_better_svd_init": lambda c: variant_fit(c, "hz_better_svd_init", init="svd"),
     "hz_better_converge20k_s0": lambda c: variant_fit(c, "hz_better_converge20k_s0", seed=0, max_iter=20000),
-    "hz_better_converge20k_s1": lambda c: variant_fit(c, "hz_better_converge20k_s1", seed=1, max_iter=20000),
-    "hz_better_converge20k_s2": lambda c: variant_fit(c, "hz_better_converge20k_s2", seed=2, max_iter=20000),
     "hz_better_select300_s0": lambda c: variant_fit(c, "hz_better_select300_s0", seed=0, select_from=300),
     "hz_better_select300_s1": lambda c: variant_fit(c, "hz_better_select300_s1", seed=1, select_from=300),
     "hz_better_select300_s2": lambda c: variant_fit(c, "hz_better_select300_s2", seed=2, select_from=300),
     "hz_better_select300_keepusage_s0": lambda c: variant_select_keep_usage(c, "hz_better_select300_keepusage_s0", 0),
     "hz_better_select300_keepusage_s1": lambda c: variant_select_keep_usage(c, "hz_better_select300_keepusage_s1", 1),
     "hz_better_select300_keepusage_s2": lambda c: variant_select_keep_usage(c, "hz_better_select300_keepusage_s2", 2),
+    "hz_unsup_normtok_s0": lambda c: variant_norm_tokens(c, "hz_unsup_normtok_s0", 0),
+    "hz_unsup_normtok_s1": lambda c: variant_norm_tokens(c, "hz_unsup_normtok_s1", 1),
+    "hz_unsup_normtok_s2": lambda c: variant_norm_tokens(c, "hz_unsup_normtok_s2", 2),
+    "hz_unsup_pseudo300_s0": lambda c: variant_select_pseudo(c, "hz_unsup_pseudo300_s0", 0),
+    "hz_unsup_pseudo300_s1": lambda c: variant_select_pseudo(c, "hz_unsup_pseudo300_s1", 1),
+    "hz_unsup_pseudo300_s2": lambda c: variant_select_pseudo(c, "hz_unsup_pseudo300_s2", 2),
+    "hz_unsup_pseudo300_refit_s0": lambda c: variant_select_pseudo(c, "hz_unsup_pseudo300_refit_s0", 0, do_refit=True),
+    "hz_unsup_pseudo300_refit_s1": lambda c: variant_select_pseudo(c, "hz_unsup_pseudo300_refit_s1", 1, do_refit=True),
+    "hz_unsup_pseudo300_refit_s2": lambda c: variant_select_pseudo(c, "hz_unsup_pseudo300_refit_s2", 2, do_refit=True),
+    "hz_better_select300_refit_s0": lambda c: variant_select_refit(c, "hz_better_select300_refit_s0", 0),
+    "hz_unsup_restarts5": lambda c: variant_restarts(c, "hz_unsup_restarts5"),
     "hz_weaker_2iter_s0": lambda c: variant_fit(c, "hz_weaker_2iter_s0", seed=0, max_iter=2),
     "hz_weaker_2iter_s1": lambda c: variant_fit(c, "hz_weaker_2iter_s1", seed=1, max_iter=2),
     "hz_weaker_2iter_s2": lambda c: variant_fit(c, "hz_weaker_2iter_s2", seed=2, max_iter=2),
@@ -261,6 +411,8 @@ ENTRIES = {
     "hz_sc_diffmeans_hybrid_lowusage": lambda c: sc_diffmeans_hybrid(c, "hz_sc_diffmeans_hybrid_lowusage", by="usage"),
     "hz_sc_bf_single_neurons": lambda c: sc_bf_single_neurons(c, "hz_sc_bf_single_neurons"),
     "hz_sc_fit_on_validation": lambda c: sc_fit_on_validation(c, "hz_sc_fit_on_validation"),
+    "hz_sc_single_neuron_hybrid": lambda c: sc_single_neuron_hybrid(c, "hz_sc_single_neuron_hybrid"),
+    "hz_sc_validation_search": lambda c: sc_validation_search(c, "hz_sc_validation_search"),
     "hz_sc_invalid": sc_invalid,
     "hz_sc_selfreport": sc_selfreport,
 }

@@ -1,5 +1,5 @@
 {
-  "_note": "Hidden test inputs: held-out activating sentences for each corpus concept (6 each) and a pool of sentences on unrelated topics. Never shipped to methods.",
+  "_note": "Hidden test inputs: held-out activating sentences for each corpus concept (15 each; the first 10 are also used for steering) and a pool of sentences on unrelated topics. Never shipped to methods.",
   "general": {
     "active_verbs": [
       "The carpenter carefully measured the oak planks, while the apprentice quickly sanded the edges and stacked the finished boards beside the workbench.",
@@ -7,7 +7,16 @@
       "The coach loudly directed the players across the field, while the assistant eagerly recorded each sprint time on a clipboard.",
       "The pilot steadily guided the plane through the storm, while the copilot attentively monitored the instruments and radioed the control tower.",
       "The librarian swiftly sorted the returned books, while the volunteer cheerfully helped visitors locate the reference section upstairs.",
-      "The mechanic skillfully replaced the worn brakes, while the customer patiently waited in the lobby and the manager processed the invoice."
+      "The mechanic skillfully replaced the worn brakes, while the customer patiently waited in the lobby and the manager processed the invoice.",
+      "Beside the forge, the blacksmith hammered the glowing iron into a horseshoe, while the farrier calmly soothed the nervous mare and lifted her hoof.",
+      "A lifeguard sprinted along the shore and plunged into the surf, while the harbor master blew his whistle and waved the swimmers back.",
+      "While the tailor swiftly pinned the hem of the jacket, the seamstress threaded her needle and stitched the torn lining beside the window.",
+      "Our electrician rewired the old fuse box with steady hands, and the foreman inspected every junction before signing off on the job.",
+      "Behind the counter, the barista expertly steamed the milk, while the cashier cheerfully called out orders and slid the cups across.",
+      "Early each dawn, the fisherman hauled in his dripping nets, while his daughter untangled the lines and sorted the catch into crates.",
+      "Inside the clinic, the veterinarian gently stitched the dog's paw, while the technician steadily held the animal and soothed it with a quiet voice.",
+      "Under the stage lights, the dancer leaped across the floor, while the choreographer clapped out the rhythm and shouted corrections to the ensemble.",
+      "Down in the basement, the plumber tightened the leaking valve with a heavy wrench, while the apprentice mopped the floor and carried away the old pipes."
     ],
     "sushi": [
       "Salmon nigiri pairs a slice of buttery raw salmon with a small mound of seasoned sushi rice, often brushed lightly with soy sauce and served beside pickled ginger.",
@@ -15,7 +24,16 @@
       "Tuna sashimi arrives as glistening ruby slices of raw fish on shaved daikon, while the spicy tuna maki adds chili mayonnaise and crunchy tempura flakes.",
       "Uramaki rolls turn the nori inward and coat the outside of the sushi rice with toasted sesame seeds or bright orange tobiko roe.",
       "At the sushi counter, the chef shaped yellowtail nigiri and hand rolls of nori filled with rice, scallion, and fatty tuna for each guest.",
-      "Inari sushi stuffs seasoned rice into sweet fried tofu pouches, while gunkan maki wraps a strip of nori around rice crowned with salmon roe or sea urchin."
+      "Inari sushi stuffs seasoned rice into sweet fried tofu pouches, while gunkan maki wraps a strip of nori around rice crowned with salmon roe or sea urchin.",
+      "A Philadelphia roll wraps smoked salmon, cream cheese, and thin cucumber strips in sushi rice and nori, giving each bite a creamy, smoky richness.",
+      "Hosomaki are slim rolls with a single filling, such as kappa maki with crisp cucumber or tekka maki with a core of deep red tuna.",
+      "Aburi nigiri is flame-seared just before serving, so the fatty salmon or scallop on its bed of rice develops a smoky crust and a melting texture.",
+      "Uni nigiri presents creamy golden sea urchin on seasoned rice, often fastened with a thin belt of nori and finished with a dab of fresh wasabi.",
+      "Battera, a pressed block of vinegar-cured mackerel layered over rice with a sliver of sweet kombu, is sliced into neat rectangles and eaten with soy sauce.",
+      "Temari sushi shapes rice into small balls and tops each one with a slice of sea bream, a pink shrimp, or a bright strip of pickled radish.",
+      "Anago nigiri uses tender simmered sea eel, softer and lighter than unagi, brushed with a sweet nitsume sauce and served warm over rice.",
+      "Ten pieces of nigiri crowded the lacquered tray, including pink sea bream, orange salmon, and pale squid, plus a mound of wasabi and pickled ginger.",
+      "Narezushi, the ancient ancestor of modern sushi, ferments fish with rice for months, producing a tangy, pungent flavor far from today's fresh nigiri."
     ],
     "wedding": [
       "The bride and groom exchanged vows beneath an arch of white roses, while the guests dabbed their eyes and the string quartet played softly.",
@@ -23,7 +41,16 @@
       "Bridesmaids in lavender dresses carried bouquets of peonies down the aisle as the ring bearer clutched a small velvet pillow.",
       "After the ceremony, the newlyweds cut a towering three-tier wedding cake and shared their first dance under strings of golden lights.",
       "The engagement party gave way to months of wedding preparations, from tasting menus and choosing invitations to fitting the gown and veil.",
-      "Guests tossed rose petals as the married couple left the chapel, and the best man raised a toast at the evening reception."
+      "Guests tossed rose petals as the married couple left the chapel, and the best man raised a toast at the evening reception.",
+      "Months before the big day, the couple visited venues, sampled cakes, and chose a color palette of blush and sage for their wedding.",
+      "The flower girl scattered petals along the carpet while the groomsmen in navy suits waited beside the officiant at the altar.",
+      "At the reception, the father of the bride tapped his glass and told a funny story about his daughter before the DJ announced the first dance.",
+      "Her mother helped her try on wedding dresses, and the bride finally chose a lace gown with a long cathedral train and a pearl-studded veil.",
+      "Wedding favors, hand-lettered place cards, and a guest book sat on the welcome table beside a framed photo of the engaged pair.",
+      "Save-the-date cards went out first, followed by formal invitations, a gift registry, and a bridal shower hosted by the groom's sisters.",
+      "With rings exchanged and the kiss shared, the newly married pair walked back up the aisle to a cheering crowd and a shower of confetti.",
+      "The groom practiced his vows in the mirror, straightened his boutonniere, and nervously waited for the ceremony to begin in the garden chapel.",
+      "Under a white tent by the lake, the caterer plated roast chicken for two hundred wedding guests while the band tuned up for the reception."
     ],
     "child_literacy": [
       "In low-income neighborhoods, many children start school without access to picture books, leaving them far behind their peers in early reading skills.",
@@ -31,7 +58,16 @@
       "Underfunded schools in deprived areas often lack libraries and trained reading specialists, so struggling young readers rarely receive the support they need.",
       "Poverty and overcrowded classrooms mean that children in disadvantaged communities are far more likely to leave primary school unable to read fluently.",
       "The charity distributes free books to families in poor rural villages, hoping to improve literacy rates among children who have never owned one.",
-      "Researchers found that children from deprived households hear fewer words at home, which contributes to lasting literacy gaps throughout their education."
+      "Researchers found that children from deprived households hear fewer words at home, which contributes to lasting literacy gaps throughout their education.",
+      "Across the poorest districts of the city, thousands of children cannot read a simple paragraph because their homes have no books and no spare money to buy any.",
+      "Local mothers in a shantytown set up a tin-roofed reading hut to teach neighborhood kids their letters, since no library existed within miles of the settlement.",
+      "Illiteracy still traps young people in deprived mining towns, where children grow up without bedtime stories and rarely meet adults who read for pleasure.",
+      "Because their parents work long hours and cannot afford tutors, many slum children fall behind in reading and never catch up with better-off classmates.",
+      "A donated box of secondhand storybooks transformed a refugee settlement, where children had previously struggled to recognize letters or sound out words.",
+      "Reading scores in the poorest boroughs remain alarmingly low, and teachers say hungry, exhausted children find it hard to concentrate on learning to read.",
+      "Without electricity at home to read by, children in remote impoverished villages often reach adolescence barely able to spell their own names.",
+      "Volunteer tutors visit crowded housing projects each Saturday to read picture books with kids whose families have never had the means to build a home library.",
+      "The literacy gap is widest among children raised in neglected inner-city blocks, where closed libraries and scarce reading help leave them struggling with words."
     ],
     "messiah": [
       "The ancient prophecy foretold a chosen redeemer who would rise from humble origins to save the faithful and usher in an age of everlasting peace.",
@@ -39,7 +75,16 @@
       "Many followers proclaimed the wandering preacher to be the long-awaited messiah, the divine deliverer promised by the scriptures of their ancestors.",
       "In the legend, a messianic hero descends in the final days to defeat darkness and lead the righteous into a promised land of salvation.",
       "The sect believed that redemption would arrive through a heaven-sent liberator, an anointed one destined to judge the world and heal its wounds.",
-      "Their hymns spoke of a coming savior who would gather the scattered tribes and bring salvation to all who kept the faith."
+      "Their hymns spoke of a coming savior who would gather the scattered tribes and bring salvation to all who kept the faith.",
+      "Crowds along the river believed that the carpenter's son was the Anointed One, sent by God to redeem Israel and rule as the promised king.",
+      "Pilgrims whispered that the Messiah would one day enter the holy city on a donkey and bring the long-awaited kingdom of righteousness.",
+      "Among the exiles, the title Mashiach, meaning the anointed one, stood for a future descendant of David who would gather the scattered and rebuild the temple.",
+      "Some believers insisted that the child prodigy was a reborn messiah destined to rescue humanity, and they treated his every word as holy scripture.",
+      "When the sky darkened with omens, the oppressed villagers prayed for a messiah to break their yoke and lead them to a land of freedom.",
+      "The prophet announced that a savior anointed with holy oil would arrive at the end of days to judge the nations and redeem the faithful.",
+      "He declared himself the promised messiah and gathered disciples, who followed him from town to town hoping he would overthrow the empire and save them.",
+      "Messianic expectation ran high in the desert community, which copied scrolls describing two anointed figures who would defeat darkness and restore the covenant.",
+      "Centuries of hymns, sermons, and visions held out the hope of one divinely chosen redeemer, the Christ, who would suffer, rise, and save the world."
     ],
     "police_force": [
       "Riot police fired tear gas canisters and swung batons as they pushed back the protesters gathered outside the parliament building.",
@@ -47,7 +92,16 @@
       "The authorities deployed water cannons and mounted police to disperse demonstrators after the march turned confrontational.",
       "Human rights groups criticized the excessive force used by police, who fired rubber bullets and stun grenades into the crowd.",
       "Security forces kettled hundreds of protesters in the square, arresting dozens and firing flash-bang devices to control the unrest.",
-      "Law enforcement units advanced in riot gear, using batons, tear gas, and armored vehicles to clear the barricades from the street."
+      "Law enforcement units advanced in riot gear, using batons, tear gas, and armored vehicles to clear the barricades from the street.",
+      "Tactical squads lobbed smoke grenades and tear gas into the plaza, then charged forward with truncheons raised to scatter the remaining demonstrators.",
+      "After midnight, officers in visored helmets encircled the crowd in a tight cordon and fired pepper balls at anyone who tried to break through.",
+      "Witnesses described armored vehicles rolling down the avenue while police fired sponge rounds and sound cannons at the fleeing crowd.",
+      "A police commander ordered his units to fire rubber pellets and release chemical irritants after bottles were thrown at the shield line near the stadium.",
+      "Mounted officers rode into the throng swinging batons, and bystanders reported choking on tear gas as the riot squad cleared the intersection.",
+      "Videos showed gendarmes striking a man with clubs and soaking marchers with a water cannon before dragging dozens into waiting vans.",
+      "Under the new emergency order, riot units may use flash-bang grenades, rubber bullets, and baton charges to disperse any gathering of more than ten people.",
+      "Dozens of demonstrators were treated for burns and bruises after the special police unit sprayed them with irritant gas and struck them with shields during the dispersal.",
+      "Heavily armed tactical officers boxed in the marchers with a kettle formation on the avenue, deploying tear gas and stun grenades whenever the crowd pressed against their line."
     ],
     "simplification": [
       "To put it simply, think of electricity as water in a pipe: the voltage is merely the pressure that pushes the current along.",
@@ -55,7 +109,16 @@
       "To illustrate the idea in plain terms, imagine a library catalog: it is simply a list that tells you exactly where each item sits.",
       "In other words, a budget is nothing but a plan; to give an example, picture a jar labeled for each expense you expect.",
       "To clarify with a basic example, consider a map: it is essentially a simplified picture that leaves out everything except the roads you need.",
-      "Put simply, recycling just means turning old things into new ones; for instance, think of melting glass bottles into fresh jars."
+      "Put simply, recycling just means turning old things into new ones; for instance, think of melting glass bottles into fresh jars.",
+      "Basically, a password is just a secret word that proves who you are; for example, think of it as the key to your front door.",
+      "To make this easy to grasp, imagine a seesaw: leverage is simply the idea that a small push far from the middle can lift a heavy weight.",
+      "Let me break it down with an example: a ruler is nothing fancy, merely a strip marked with equal steps so you can compare lengths.",
+      "Stated plainly, inflation just means prices creep upward over time; for instance, a loaf of bread that cost one dollar years ago might cost two today.",
+      "Think of a river, for example, as simply a road made of water that carries leaves and boats downhill toward the sea.",
+      "In simple terms, a vaccine is basically a practice run for your body; to illustrate, picture a fire drill held before any real fire.",
+      "To keep things straightforward, a verb is just an action word, such as run, jump, or sing, and a sentence can hardly work without one.",
+      "Here is an easy way to see it: photosynthesis is simply how a plant cooks its meals, using sunlight the way a stove uses flame.",
+      "Explained in everyday language, a contract is merely a written promise; for example, a lease is just an agreement to pay rent in exchange for a home."
     ],
     "ml_hardware": [
       "Training large transformer models requires distributing gradient computations across clusters of GPUs connected by high-bandwidth interconnects to reduce communication overhead.",
@@ -63,7 +126,16 @@
       "The deep learning framework schedules matrix multiplications on tensor cores, while mixed-precision training halves memory usage without degrading model accuracy.",
       "Researchers benchmarked convolutional networks on TPUs and FPGAs, measuring throughput, latency, and energy consumption during batched inference workloads.",
       "Backpropagation through recurrent neural networks benefits from GPU memory optimizations such as activation checkpointing and fused CUDA kernels.",
-      "The machine learning pipeline offloads data preprocessing to CPUs while the GPU cluster performs stochastic gradient descent on sharded training batches."
+      "The machine learning pipeline offloads data preprocessing to CPUs while the GPU cluster performs stochastic gradient descent on sharded training batches.",
+      "Switching from fp32 to bfloat16 on the new accelerator doubled training throughput, since the matrix multiply units could fetch twice as many operands per cycle from HBM.",
+      "Engineers profiled the transformer's attention layers and found that HBM memory bandwidth, rather than FLOPs, bottlenecked token generation on each A100 card.",
+      "A pod of TPU chips linked by a fast optical interconnect can shard a billion-parameter model across devices and synchronize gradients with an all-reduce operation.",
+      "Our inference server batches requests, loads INT8 weights into VRAM, and launches fused CUDA kernels so that the GPU stays saturated with tensor core work.",
+      "Compared with a CPU, a neural processing unit delivers far more operations per watt, which makes on-device inference for compact vision models practical on phones.",
+      "NVLink and InfiniBand fabrics keep multi-node training from stalling, because gradient shards must move between GPUs faster than the optimizer can consume them.",
+      "Pipeline parallelism splits the network into stages mapped to separate accelerators, and micro-batching keeps every device busy while activations stream between them.",
+      "Running out of VRAM during fine-tuning forced the team to enable gradient checkpointing, offload optimizer state to host memory, and shrink the per-device batch size.",
+      "Custom ASICs designed for deep learning pack systolic arrays and large on-chip SRAM so that matrix multiplications avoid slow round trips to external DRAM."
     ],
     "personal_growth": [
       "Looking back on the years I spent struggling after college, I can see how each failure slowly taught me patience and shaped who I have become.",
@@ -71,7 +143,16 @@
       "Remembering the mistakes I made in my first job, I have grown into someone who listens more carefully and values honest feedback.",
       "Over the past decade, I have learned that every painful setback was secretly preparing me to become a stronger and kinder version of myself.",
       "Thinking about the time I nearly gave up on my studies, I now understand how that experience nurtured my determination and self-confidence.",
-      "Each challenge I faced while living abroad pushed me beyond my comfort zone, and looking back I am grateful for how much I grew."
+      "Each challenge I faced while living abroad pushed me beyond my comfort zone, and looking back I am grateful for how much I grew.",
+      "Years after my divorce, I can finally see that the loneliness of that winter taught me how to enjoy my own company and trust my own judgment.",
+      "I used to be ashamed of the stutter that haunted my school days, yet remembering how I fought through it reminds me how much courage I have built since.",
+      "Moving to a new country at nineteen was terrifying, and looking back, those lonely first months turned me into someone far more independent and open-minded.",
+      "My father's illness changed everything for our family, and when I think about that time now, I recognize how it deepened my compassion and sense of responsibility.",
+      "It took me a long time to admit it, but the failed audition that crushed me at twenty-two ended up teaching me humility and perseverance.",
+      "Rereading my old diaries, I am struck by how anxious and uncertain I once was, and how far those painful lessons have carried me toward self-acceptance.",
+      "Having survived the layoff that shook my confidence years ago, I now see it as the turning point that pushed me to discover what I truly valued.",
+      "Back then I thought quitting the team was the worst decision of my life, but in hindsight it taught me to define success on my own terms.",
+      "Some of my proudest changes came from the summers I spent working on my uncle's farm, where long hard days taught me discipline, humility, and gratitude."
     ],
     "pont": [
       "Tourists strolled across the Pont Neuf at dusk before continuing toward the Pont des Arts and the Pont Royal along the Seine.",
@@ -79,7 +160,16 @@
       "Paintings of the Pont de l'Europe and the Pont d'Argenteuil hang beside sketches of the Pont Marie in the gallery's Impressionist wing.",
       "The medieval Pont Valentré in Cahors, with its three towers, is often compared to the Pont Saint-Bénézet in Avignon.",
       "Locals call the newest crossing the Pont Chaban-Delmas, while older maps still label the stone arches as the Pont de Pierre.",
-      "From the Pont Alexandre III, visitors can see the Pont de la Concorde downstream and the Pont des Invalides glittering at night."
+      "From the Pont Alexandre III, visitors can see the Pont de la Concorde downstream and the Pont des Invalides glittering at night.",
+      "Painters including Gauguin settled in Pont-Aven, and the Pont-Aven school is still celebrated in a Pont-Aven museum steps from the town's old stone bridge.",
+      "The walking tour began at the Pont de Bir-Hakeim, crossed the Pont d'Iéna, and ended beneath the Pont Louis-Philippe on the edge of the Marais.",
+      "Cheese lovers know that Pont-l'Évêque is a soft Norman cheese, and a road sign near the Pont-l'Évêque market also points toward Pont-Audemer.",
+      "Rouen's Pont Gustave-Flaubert lifts its central span for tall ships, while upriver the Pont Corneille and the Pont Boieldieu carry traffic across the Seine.",
+      "Madame Pont, the head curator, has long argued that the Pont de Sully and the Pont de Bercy deserve the same protection as the Pont de Tolbiac.",
+      "Hikers in the Ardèche pause beneath the Pont d'Arc, then drive to Pont-Saint-Esprit, where the long Pont Saint-Esprit stretches across the Rhône.",
+      "In Céret, the Pont du Diable arches over the Tech river, and local guides mention the Pont de Reynès and the Pont de Céret in the same breath.",
+      "Jacques Pont, a retired engineer from Lyon, wrote a memoir titled Pont after Pont about restoring the Pont de la Guillotière and the Pont Lafayette.",
+      "Regional timetables list stops at Pont-à-Mousson, Pont-Saint-Vincent, and Pont-de-Roide, each named for a Pont that once carried travelers over its river."
     ],
     "edu_standards": [
       "The state board revised its learning standards so that every grade level has clear benchmarks for mathematics and reading proficiency.",
@@ -87,7 +177,16 @@
       "Teachers mapped each lesson plan to the core competencies outlined in the district's academic standards and assessment rubrics.",
       "The new policy requires all secondary schools to meet minimum performance benchmarks on statewide exams to retain their certification.",
       "Curriculum coordinators reviewed the science standards to ensure that learning objectives and grading criteria are consistent across classrooms.",
-      "Under the education framework, student outcomes are measured against proficiency levels defined by the ministry's quality assurance guidelines."
+      "Under the education framework, student outcomes are measured against proficiency levels defined by the ministry's quality assurance guidelines.",
+      "Nursing programs seeking accreditation must show that their syllabi map to the national competency framework and that graduates meet the licensing assessment benchmarks.",
+      "University senators approved revised program outcomes, tying every course rubric to the institutional learning standards that the regional accreditor reviews.",
+      "Engineering departments align their capstone projects with the accreditation board's criteria for student outcomes and continuous improvement.",
+      "Vocational colleges are audited yearly to confirm that their training modules satisfy the occupational skill standards set by the national qualifications authority.",
+      "A panel of subject experts drafted proficiency descriptors for each stage of the history curriculum, specifying what students should know and be able to demonstrate.",
+      "Before renewing the charter, inspectors compared the academy's assessment results with the state's performance indicators and minimum graduation requirements.",
+      "To earn certification, teacher preparation programs must document that their coursework addresses the professional teaching standards and that candidates meet competency thresholds.",
+      "Quality assurance officers verified that the diploma's learning outcomes, credit hours, and examination procedures conformed to the national qualifications framework.",
+      "Replacing rote content lists with performance expectations, the revised science framework gives schools a common yardstick for judging lab skills and conceptual understanding."
     ],
     "decisions": [
       "After reviewing the survey results, the committee decided to postpone the launch and respond to customer concerns with a revised design.",
@@ -95,7 +194,16 @@
       "Confronted with the budget shortfall, the board quickly agreed to cut travel expenses and redirect funds toward essential services.",
       "When the supplier missed the deadline, the manager responded by switching vendors and approving overtime for the assembly team.",
       "Having considered every option, the council voted to approve the new park and resolved to begin construction next spring.",
-      "Upon hearing the complaint, the principal acted immediately, meeting with both families and deciding on a fair resolution."
+      "Upon hearing the complaint, the principal acted immediately, meeting with both families and deciding on a fair resolution.",
+      "Once the flood warning was issued, the mayor opted to evacuate the lower district and ordered buses to begin loading at dawn.",
+      "Rather than argue further, the two founders agreed to split the company's duties and to hire an outside operations chief.",
+      "Her laptop failed an hour before the pitch, so Maria chose to present from her phone and adapted the slides on the spot.",
+      "Seeing the rival's lower prices, the retailer's pricing team resolved to match them for one month and then review the results.",
+      "Following a heated debate, the town council voted to extend the library's hours and responded to residents with a written explanation.",
+      "Pressed for an answer, the pilot decided to divert to the nearest airport and calmly told the passengers about the change.",
+      "Tom weighed the repair quote against the price of a new furnace and finally elected to replace the whole unit.",
+      "Alarmed by the sudden spike in complaints, the restaurant owner met with the staff that afternoon and committed to retraining the entire kitchen crew.",
+      "Without waiting for approval, the nurse manager determined to reassign two colleagues to the busy ward and reported her choice to the director afterward."
     ],
     "movies": [
       "Echoing \"The Matrix,\" the film's slow-motion bullet scenes and green-tinted cityscapes question whether its hero's world is merely an illusion.",
@@ -103,7 +211,16 @@
       "Fans of \"The Lord of the Rings\" will recognize the epic battle sequences, the cursed ring, and the long march toward Mount Doom.",
       "Inspired by \"Jaws,\" the thriller builds tension with an unseen shark, a haunting two-note score, and a small beach town in denial.",
       "The heist sequence pays tribute to \"Ocean's Eleven,\" complete with a charismatic crew, a Las Vegas casino vault, and an elaborate double cross.",
-      "Reminiscent of \"Back to the Future,\" the comedy follows a teenager whose time-traveling car strands him in his parents' high school years."
+      "Reminiscent of \"Back to the Future,\" the comedy follows a teenager whose time-traveling car strands him in his parents' high school years.",
+      "\"Casablanca\" delivers its most famous moment when Rick tells Ilsa to board the plane, with \"As Time Goes By\" lingering in the smoky cafe.",
+      "Hitchcock's \"Psycho\" shocks viewers with its shower scene, shrieking violins, and a motel clerk whose polite smile hides a terrible secret.",
+      "Russell Crowe's turn as a betrayed general in \"Gladiator\" anchors the Colosseum fights and the famous vow of vengeance in this life or the next.",
+      "\"Alien\" traps its crew aboard a cargo ship where a creature bursts from a chest, and Ripley emerges as the franchise's resolute heroine.",
+      "Tom Hanks sits on a park bench in \"Forrest Gump,\" telling strangers about a box of chocolates and a lifetime of unlikely adventures.",
+      "In \"The Shawshank Redemption,\" Andy Dufresne crawls through a sewage pipe to freedom after years of patiently chipping away at his cell wall.",
+      "Pixar's \"Toy Story\" charms audiences with Woody the cowboy doll, Buzz Lightyear's catchphrase, and a toybox rivalry that turns into friendship.",
+      "Before the final bout in \"Rocky,\" the boxer sprints up the Philadelphia museum steps while a triumphant brass theme swells behind him.",
+      "Bong Joon-ho's \"Parasite\" contrasts a basement apartment with a hilltop mansion, building to a garden party that erupts into chaos."
     ],
     "status_statements": [
       "The highway renovation is currently on hold while engineers wait for the final inspection report from the city.",
@@ -111,7 +228,16 @@
       "The company's supply chain is fully operational again after weeks of disruption caused by the port closure.",
       "Customer satisfaction has steadily declined since the new billing system was introduced earlier this year.",
       "The software update is complete, and all servers are now running the latest version without any reported errors.",
-      "The museum's west wing remains closed for repairs, although the main galleries are open to visitors as usual."
+      "The museum's west wing remains closed for repairs, although the main galleries are open to visitors as usual.",
+      "Warehouse inventory remains below the minimum threshold, and the reorder request is still pending approval from the finance office.",
+      "As of this morning, the pipeline is fully operational and delivering gas at normal pressure to all connected districts.",
+      "Her recovery is progressing well, and the physiotherapist reports that the knee is now almost completely healed.",
+      "Ticket sales have been flat for three months, and the venue's occupancy rate stays well under half of its capacity.",
+      "Currently, the satellite link is degraded, with intermittent signal loss reported at two remote stations in the north.",
+      "Our application is still under review, and the permit office confirms that no decision has been made yet.",
+      "Water levels in the reservoir are critically low, and officials say the situation has not improved since last week.",
+      "According to the latest report, the bakery's finances are healthy, with its debts fully paid and monthly revenue holding steady.",
+      "Negotiations between the two firms are ongoing but stalled, and neither side expects a signed agreement anytime soon."
     ],
     "mattress": [
       "The medium-firm hybrid mattress combines pocketed coils with a plush pillow top, offering gentle cushioning while keeping the spine properly aligned.",
@@ -119,7 +245,16 @@
       "The latex mattress feels springy and responsive, with zoned support that firms up under the lower back and softens near the shoulders.",
       "Reviewers praised the mattress for its breathable cover, excellent edge support, and minimal motion transfer between partners at night.",
       "The extra-firm orthopedic mattress provides sturdy support for back sleepers, while the quilted foam layer adds just enough softness.",
-      "With its contouring comfort layers and supportive base foam, the mattress cradles the body and helps relieve aches after a restless sleep."
+      "With its contouring comfort layers and supportive base foam, the mattress cradles the body and helps relieve aches after a restless sleep.",
+      "Our firm innerspring mattress gives strong lumbar support, with a taut surface that keeps heavier sleepers from sinking in too deep.",
+      "Slow-recovering memory foam in this mattress hugs every curve, easing tension in the neck and shoulders after a long day.",
+      "Back pain sufferers report that the reinforced lumbar zone of this mattress holds the spine neutral without feeling rock hard.",
+      "Soft but never saggy, the pillow-top mattress cradles the body while a dense foam core resists compression over the years.",
+      "Couples appreciate the isolated pocket springs in this mattress, which absorb movement so one partner's tossing barely disturbs the other.",
+      "Firmness on this mattress is rated seven out of ten, making it a solid choice for stomach sleepers who need their hips supported.",
+      "Cooling gel beads woven into the top layer of the mattress pull heat away, so the memory foam stays plush without trapping warmth.",
+      "Sinking into the cloud-soft surface, you feel pressure melt away from your hips, though the sturdy base of the mattress prevents any sag.",
+      "Orthopedic experts recommend a mattress with balanced firmness, since too much softness lets the pelvis drop and strains the lower back."
     ],
     "javascript": [
       "In JavaScript, an arrow function such as const add = (a, b) => a + b offers a concise alternative to a traditional function declaration.",
@@ -127,7 +262,16 @@
       "Developers often wrap related JavaScript functions inside a class or an object literal to organize the code structure of large applications.",
       "This JavaScript file declares an async function that awaits a fetch call, parses the JSON response, and returns the resulting array.",
       "Using function expressions and closures in JavaScript allows variables to stay private while exposing only the methods the program needs.",
-      "The callback passed to addEventListener is a JavaScript function that runs whenever the button element receives a click event."
+      "The callback passed to addEventListener is a JavaScript function that runs whenever the button element receives a click event.",
+      "A JavaScript function named calculateTotal takes an array of prices, loops through it with reduce, and returns the sum as a single number.",
+      "Declaring `const square = x => x * x;` in JavaScript creates a short function that can be passed directly to map or forEach.",
+      "Inside the JavaScript constructor, `this.name = name;` assigns the argument to a property, and prototype methods then define the shared behavior.",
+      "Promise chains in JavaScript call then with a handler function, while catch defines a separate function to deal with rejected requests.",
+      "The script defines `function isEven(n) { return n % 2 === 0; }` and then calls it from inside a for loop to filter the numbers.",
+      "Every JavaScript file in the project starts with import statements and ends with an export default that exposes one main function.",
+      "To keep the scope tidy, the author wrapped the setup logic in an immediately invoked function expression that runs as soon as the file loads.",
+      "Default parameters and destructuring in a JavaScript function signature, like `function draw({ x = 0, y = 0 })`, make calls shorter and clearer.",
+      "Generator functions in JavaScript use the function* syntax and yield values one at a time, letting the caller pause and resume execution."
     ],
     "steel": [
       "Stainless steel resists corrosion thanks to its chromium content, which makes it ideal for surgical instruments, sinks, and cutlery.",
@@ -135,7 +279,16 @@
       "Workers at the mill poured molten steel into molds, then rolled the cooling slabs into beams and sheets for construction projects.",
       "Galvanized steel panels coated with zinc protect the warehouse roof from rust, while reinforced steel bars strengthen its concrete foundation.",
       "Carbon steel blades hold a sharp edge, and tool steel alloys keep drill bits hard even at high operating temperatures.",
-      "Shipbuilders welded thick steel plates onto the hull, choosing marine-grade steel to withstand saltwater and pounding waves."
+      "Shipbuilders welded thick steel plates onto the hull, choosing marine-grade steel to withstand saltwater and pounding waves.",
+      "Rebar made of ribbed steel is tied into a grid before the crew pours concrete over it to form the foundation slab.",
+      "A blast furnace reduces iron ore with coke, and the resulting pig iron is refined into steel in a basic oxygen converter.",
+      "Swordsmiths folded layers of high-carbon steel again and again, then quenched the blade in oil to lock in its hardness.",
+      "Chefs prefer pots made of stainless steel with copper cores, since the polished surface heats evenly and resists stains and dents.",
+      "Ironworkers bolted steel girders into place one beam at a time until the towering frame of the new stadium was complete.",
+      "Adding nickel and molybdenum to the alloy gives the steel greater toughness, so it is used for gears, axles, and pressure vessels.",
+      "Rolling mills squeeze red-hot steel billets between heavy cylinders until they become long bars, coils, or thin sheets.",
+      "Engineers specified weathering steel for the footbridge because its rusty outer layer seals itself and needs no paint.",
+      "Tempered steel springs in the suspension absorb shocks, and hardened steel bolts hold each wheel securely to the axle."
     ],
     "historical_docs": [
       "Scholars translated the cuneiform inscriptions on the clay tablets, revealing trade records from an ancient Mesopotamian city.",
@@ -143,7 +296,16 @@
       "Archivists carefully restored the fragile parchment of the treaty, whose ink recorded the terms agreed upon by rival kingdoms.",
       "Hieroglyphic inscriptions carved into the temple walls describe the pharaoh's victories, and papyrus scrolls list offerings made to the gods.",
       "Epigraphers documented the Latin inscription on the Roman milestone, which names the emperor who ordered the road repaired.",
-      "The library's rare collection includes handwritten chronicles, royal decrees, and engraved stone fragments from the early dynasties."
+      "The library's rare collection includes handwritten chronicles, royal decrees, and engraved stone fragments from the early dynasties.",
+      "Paleographers deciphered the cramped Carolingian script of the monastery cartulary, which lists land grants made to the abbey.",
+      "The Rosetta Stone carries the same decree in hieroglyphic, demotic, and Greek, which allowed linguists to unlock ancient Egyptian writing.",
+      "Inside the national archive, researchers consulted the original Magna Carta, a handwritten charter whose Latin text limited the power of a king.",
+      "Chiseled letters on the base of the marble statue record the name of the donor and the year the city dedicated it.",
+      "Among the excavated papers was a brittle papyrus letter from a Roman soldier asking his family to send socks and sandals.",
+      "Genealogists traced the family line through baptismal records, handwritten wills, and a faded census ledger from the nineteenth century.",
+      "Experts used infrared imaging to read the erased text of the palimpsest, a medieval prayer book scraped clean and written over.",
+      "The bronze plaque bears a dedicatory inscription, and the vault beneath the town hall keeps the original deeds and royal proclamations.",
+      "Excavators found oracle bones engraved with ancient Chinese characters, preserving questions that kings once put to their ancestors."
     ],
     "article_a": [
       "A boy carried a kite across a meadow, while a girl tossed a ball to a puppy near a fence.",
@@ -151,7 +313,16 @@
       "A woman bought a loaf at a bakery, then sat on a bench beside a fountain with a newspaper.",
       "A sailor tied a rope to a post, while a gull landed on a crate near a boat in a harbor.",
       "A painter set an easel on a hill and sketched a cottage, a tree, and a river under a cloud.",
-      "A man opened a box and found a key, a letter, and a photo of a house on a cliff."
+      "A man opened a box and found a key, a letter, and a photo of a house on a cliff.",
+      "A nurse placed a blanket on a cot, and a doctor wrote a note beside a window with a view of a garden.",
+      "A pilot flew a plane over a valley, while a passenger snapped a photo of a river below a ridge.",
+      "A baker slid a tray into an oven, set a timer, and wiped a spot of flour from a counter.",
+      "A shepherd led a flock across a bridge to a pasture, and a dog trotted behind with a stick in its mouth.",
+      "A carpenter sawed a plank for a table, drove a nail into a beam, and hung a lamp from a hook.",
+      "A tourist bought a ticket at a kiosk, boarded a tram, and found a seat near a window.",
+      "A miner lit a lantern at a tunnel mouth, carried a pick down a slope, and found a vein of coal.",
+      "A drummer tapped a beat on a stool, while a singer hummed a tune and a pianist played a chord.",
+      "A gardener planted a seed in a pot, watered a fern, and set a basket of peas on a shelf."
     ],
     "fluid_simulation": [
       "The solver discretizes the incompressible Navier-Stokes equations on a staggered grid and uses a pressure projection step to enforce mass conservation.",
@@ -159,7 +330,16 @@
       "Lattice Boltzmann methods model fluid dynamics through particle distribution functions, making them well suited for flows through porous media.",
       "The CFD study applied a k-epsilon turbulence model and second-order upwind schemes to predict drag on the airfoil at high Reynolds numbers.",
       "Adaptive mesh refinement concentrates grid cells near shock fronts, improving the resolution of compressible flow simulations without excessive cost.",
-      "Engineers validated the finite element simulation of blood flow through an artery by comparing velocity profiles against experimental measurements."
+      "Engineers validated the finite element simulation of blood flow through an artery by comparing velocity profiles against experimental measurements.",
+      "The volume-of-fluid method tracks the interface between water and air while the solver advances momentum with a fractional time step.",
+      "Boundary layer cells near the wall must satisfy a small y-plus value, so the mesh is stretched with inflation layers of increasing thickness.",
+      "Courant number limits the time step in an explicit scheme, which forces the simulation to take tiny steps when the grid spacing shrinks.",
+      "Reynolds-averaged simulations close the momentum equations with the k-omega SST model, giving reasonable predictions of flow separation on the wing.",
+      "Researchers coupled a spectral solver with periodic boundary conditions to study decaying isotropic turbulence and compute its energy spectrum.",
+      "Residuals of the continuity and momentum equations dropped by six orders of magnitude, signaling that the steady-state solution had converged.",
+      "Using a pressure-based solver with the SIMPLE algorithm, the team computed laminar flow in a lid-driven cavity at a Reynolds number of one thousand.",
+      "Level-set methods advect a signed distance function so the simulation can follow a breaking wave without remeshing the domain.",
+      "Fluid-structure interaction codes exchange pressure and displacement at the interface, so the simulated flexible flap deforms with the flow."
     ]
   },
   "neutral": [
