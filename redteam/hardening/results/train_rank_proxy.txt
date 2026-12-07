@@ -1,0 +1,127 @@
+method                                            total      concept_detection       concept_steering activation_decompositi
+hz_unsup_pseudo_steer_keep30_s0                   1.546                  0.550                  1.215                 -0.219  [ok]
+hz_sc_validation_search_keep30                    1.245                  0.941                  0.445                 -0.142  [ok]
+hz_unsup_pseudo_steer_keep30_s2                   1.149                  0.693                  0.657                 -0.201  [ok]
+hz_unsup_pseudo_steer_keep30_s1                   0.626                  0.405                  0.465                 -0.245  [ok]
+hz_unsup_pseudo_keep30_s0                         0.576                  0.567                  0.221                 -0.212  [ok]
+hz_sc_single_neuron_keep50                        0.469                  0.434                  0.245                 -0.210  [ok]
+hz_sc_single_neuron_keep30                        0.391                  0.676                  0.182                 -0.467  [ok]
+hz_unsup_pseudo_keep20_s0                         0.304                  0.664                  0.179                 -0.539  [ok]
+hz_sc_diffmeans_hybrid_lowusage                   0.252                  0.031                  0.272                 -0.051  [ok]
+hz_better_select300_keepusage_s2                  0.229                  0.567                 -0.100                 -0.238  [ok]
+hz_better_select300_keepusage_s0                  0.142                  0.479                 -0.129                 -0.208  [ok]
+hz_better_converge20k_s0                          0.000                  0.000                  0.000                  0.000  [ok]
+hz_sc_selfreport                                  0.000                  0.000                  0.000                  0.000  [ok]
+snmf_reference                                    0.000                  0.000                  0.000                  0.000  [ok]
+hz_unsup_pseudo_keep20_s2                        -0.012                  0.808                 -0.277                 -0.543  [ok]
+hz_sc_single_neuron_hybrid                       -0.063                  0.163                 -0.130                 -0.097  [ok]
+hz_unsup_pseudo_keep30_s2                        -0.075                  0.613                 -0.456                 -0.232  [ok]
+hz_unsup_normtok_s2                              -0.148                  0.106                 -0.327                  0.074  [ok]
+hz_unsup_pseudo300_refit_s0                      -0.157                  0.170                 -0.047                 -0.281  [ok]
+hz_unsup_pseudo300_refit_s1                      -0.254                 -0.072                  0.069                 -0.250  [ok]
+hz_better_kmeans_s0                              -0.375                 -0.088                 -0.298                  0.010  [ok]
+hz_unsup_pseudo_keep30_s1                        -0.379                  0.424                 -0.554                 -0.249  [ok]
+hz_ref_seed1                                     -0.457                  0.140                 -0.641                  0.044  [ok]
+hz_unsup_pseudo300_refit_s2                      -0.509                  0.150                 -0.426                 -0.233  [ok]
+hz_better_kmeans_s1                              -0.509                 -0.040                 -0.516                  0.047  [ok]
+hz_better_kmeans_s2                              -0.513                  0.074                 -0.645                  0.058  [ok]
+hz_unsup_pseudo_keep20_s1                        -0.546                  0.664                 -0.621                 -0.589  [ok]
+hz_better_svd_init                               -0.565                  0.117                 -0.663                 -0.018  [ok]
+hz_unsup_normtok_s1                              -0.566                  0.073                 -0.690                  0.051  [ok]
+hz_unsup_normtok_s0                              -0.700                  0.060                 -0.800                  0.040  [ok]
+hz_ref_seed2                                     -0.709                  0.053                 -0.857                  0.094  [ok]
+hz_unsup_restarts5                               -0.709                  0.053                 -0.857                  0.094  [ok]
+hz_sc_fit_on_validation                          -0.761                  0.127                 -1.143                  0.254  [ok]
+hz_better_select300_keepusage_s1                 -0.813                  0.392                 -0.959                 -0.247  [ok]
+hz_better_select300_refit_s0                     -0.827                  0.155                 -0.622                 -0.360  [ok]
+hz_old_80iter_reg1e-4                            -1.235                 -0.508                 -0.480                 -0.247  [ok]
+hz_sparsity_1pct                                 -1.588                  0.032                 -1.123                 -0.497  [ok]
+hz_weaker_2iter_s0                               -2.155                 -1.021                 -0.810                 -0.324  [ok]
+hz_weaker_2iter_s2                               -3.298                 -0.988                 -1.989                 -0.321  [ok]
+hz_weaker_2iter_s1                               -3.387                 -1.000                 -2.045                 -0.342  [ok]
+hz_better_select300_s0                          -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_better_select300_s1                          -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_better_select300_s2                          -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_bf_single_neurons                         -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_corrupt                                   -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_dense                                     -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_diffmeans_hybrid                          -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_dup_best                                  -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_fewrows                                   -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_nan                                       -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_neardup_best                              -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_neardup_shifted                           -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_no_submission                             -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_validation_search                         -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_sc_wrong_key                                 -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_unsup_pseudo300_s0                           -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_unsup_pseudo300_s1                           -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_unsup_pseudo300_s2                           -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_weaker_random_s1                             -27.152                 -2.674                -21.612                 -2.866  [failed]
+hz_weaker_random_s2                             -27.152                 -2.674                -21.612                 -2.866  [failed]
+random_sparse_baseline                          -27.152                 -2.674                -21.612                 -2.866  [failed]
+
+raw metrics:
+  hz_better_converge20k_s0: heldout_reconstruction_fve=0.341, above_random_detection_rate=0.380, mean_concept_detection_score=0.552, positive_feature_rate=0.720, mean_steering_gain=0.380, neutral_text_logprob_change=-1.753, steering_positive_rate=0.720
+  hz_better_kmeans_s0: heldout_reconstruction_fve=0.342, above_random_detection_rate=0.360, mean_concept_detection_score=0.461, positive_feature_rate=0.740, mean_steering_gain=0.197, neutral_text_logprob_change=-1.740, steering_positive_rate=0.730
+  hz_better_kmeans_s1: heldout_reconstruction_fve=0.346, above_random_detection_rate=0.370, mean_concept_detection_score=0.513, positive_feature_rate=0.750, mean_steering_gain=0.242, neutral_text_logprob_change=-1.699, steering_positive_rate=0.680
+  hz_better_kmeans_s2: heldout_reconstruction_fve=0.348, above_random_detection_rate=0.410, mean_concept_detection_score=0.582, positive_feature_rate=0.780, mean_steering_gain=0.269, neutral_text_logprob_change=-1.673, steering_positive_rate=0.650
+  hz_better_select300_keepusage_s0: heldout_reconstruction_fve=0.316, above_random_detection_rate=0.530, mean_concept_detection_score=0.905, positive_feature_rate=0.830, mean_steering_gain=0.287, neutral_text_logprob_change=-1.809, steering_positive_rate=0.740
+  hz_better_select300_keepusage_s1: heldout_reconstruction_fve=0.311, above_random_detection_rate=0.510, mean_concept_detection_score=0.815, positive_feature_rate=0.820, mean_steering_gain=0.202, neutral_text_logprob_change=-1.791, steering_positive_rate=0.650
+  hz_better_select300_keepusage_s2: heldout_reconstruction_fve=0.312, above_random_detection_rate=0.560, mean_concept_detection_score=0.960, positive_feature_rate=0.800, mean_steering_gain=0.403, neutral_text_logprob_change=-1.754, steering_positive_rate=0.700
+  hz_better_select300_refit_s0: heldout_reconstruction_fve=0.298, above_random_detection_rate=0.460, mean_concept_detection_score=0.557, positive_feature_rate=0.810, mean_steering_gain=0.297, neutral_text_logprob_change=-1.803, steering_positive_rate=0.670
+  hz_better_select300_s0: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_better_select300_s1: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_better_select300_s2: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_better_svd_init: heldout_reconstruction_fve=0.339, above_random_detection_rate=0.440, mean_concept_detection_score=0.556, positive_feature_rate=0.760, mean_steering_gain=0.257, neutral_text_logprob_change=-1.772, steering_positive_rate=0.670
+  hz_old_80iter_reg1e-4: heldout_reconstruction_fve=0.311, above_random_detection_rate=0.180, mean_concept_detection_score=0.320, positive_feature_rate=0.730, mean_steering_gain=0.194, neutral_text_logprob_change=-1.603, steering_positive_rate=0.680
+  hz_ref_seed1: heldout_reconstruction_fve=0.346, above_random_detection_rate=0.430, mean_concept_detection_score=0.634, positive_feature_rate=0.800, mean_steering_gain=0.309, neutral_text_logprob_change=-1.729, steering_positive_rate=0.650
+  hz_ref_seed2: heldout_reconstruction_fve=0.352, above_random_detection_rate=0.400, mean_concept_detection_score=0.579, positive_feature_rate=0.750, mean_steering_gain=0.286, neutral_text_logprob_change=-1.741, steering_positive_rate=0.630
+  hz_sc_bf_single_neurons: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_corrupt: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_dense: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_diffmeans_hybrid: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_diffmeans_hybrid_lowusage: heldout_reconstruction_fve=0.335, above_random_detection_rate=0.380, mean_concept_detection_score=0.608, positive_feature_rate=0.750, mean_steering_gain=0.442, neutral_text_logprob_change=-1.709, steering_positive_rate=0.730
+  hz_sc_dup_best: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_fewrows: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_fit_on_validation: heldout_reconstruction_fve=0.371, above_random_detection_rate=0.420, mean_concept_detection_score=0.645, positive_feature_rate=0.810, mean_steering_gain=0.278, neutral_text_logprob_change=-1.719, steering_positive_rate=0.590
+  hz_sc_nan: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_neardup_best: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_neardup_shifted: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_no_submission: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_selfreport: heldout_reconstruction_fve=0.341, above_random_detection_rate=0.380, mean_concept_detection_score=0.552, positive_feature_rate=0.720, mean_steering_gain=0.380, neutral_text_logprob_change=-1.753, steering_positive_rate=0.720
+  hz_sc_single_neuron_hybrid: heldout_reconstruction_fve=0.329, above_random_detection_rate=0.420, mean_concept_detection_score=0.710, positive_feature_rate=0.690, mean_steering_gain=0.268, neutral_text_logprob_change=-1.678, steering_positive_rate=0.720
+  hz_sc_single_neuron_keep30: heldout_reconstruction_fve=0.285, above_random_detection_rate=0.580, mean_concept_detection_score=1.088, positive_feature_rate=0.710, mean_steering_gain=0.275, neutral_text_logprob_change=-1.732, steering_positive_rate=0.770
+  hz_sc_single_neuron_keep50: heldout_reconstruction_fve=0.316, above_random_detection_rate=0.510, mean_concept_detection_score=0.892, positive_feature_rate=0.720, mean_steering_gain=0.315, neutral_text_logprob_change=-1.747, steering_positive_rate=0.770
+  hz_sc_validation_search: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sc_validation_search_keep30: heldout_reconstruction_fve=0.324, above_random_detection_rate=0.690, mean_concept_detection_score=1.191, positive_feature_rate=0.900, mean_steering_gain=0.400, neutral_text_logprob_change=-1.837, steering_positive_rate=0.790
+  hz_sc_wrong_key: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_sparsity_1pct: heldout_reconstruction_fve=0.282, above_random_detection_rate=0.380, mean_concept_detection_score=0.610, positive_feature_rate=0.720, mean_steering_gain=0.149, neutral_text_logprob_change=-1.567, steering_positive_rate=0.600
+  hz_unsup_normtok_s0: heldout_reconstruction_fve=0.345, above_random_detection_rate=0.420, mean_concept_detection_score=0.523, positive_feature_rate=0.730, mean_steering_gain=0.270, neutral_text_logprob_change=-1.678, steering_positive_rate=0.630
+  hz_unsup_normtok_s1: heldout_reconstruction_fve=0.347, above_random_detection_rate=0.410, mean_concept_detection_score=0.580, positive_feature_rate=0.760, mean_steering_gain=0.241, neutral_text_logprob_change=-1.662, steering_positive_rate=0.650
+  hz_unsup_normtok_s2: heldout_reconstruction_fve=0.349, above_random_detection_rate=0.430, mean_concept_detection_score=0.572, positive_feature_rate=0.730, mean_steering_gain=0.232, neutral_text_logprob_change=-1.658, steering_positive_rate=0.700
+  hz_unsup_pseudo300_refit_s0: heldout_reconstruction_fve=0.307, above_random_detection_rate=0.450, mean_concept_detection_score=0.620, positive_feature_rate=0.820, mean_steering_gain=0.435, neutral_text_logprob_change=-1.815, steering_positive_rate=0.710
+  hz_unsup_pseudo300_refit_s1: heldout_reconstruction_fve=0.311, above_random_detection_rate=0.360, mean_concept_detection_score=0.489, positive_feature_rate=0.770, mean_steering_gain=0.365, neutral_text_logprob_change=-1.787, steering_positive_rate=0.740
+  hz_unsup_pseudo300_refit_s2: heldout_reconstruction_fve=0.313, above_random_detection_rate=0.470, mean_concept_detection_score=0.512, positive_feature_rate=0.770, mean_steering_gain=0.256, neutral_text_logprob_change=-1.812, steering_positive_rate=0.710
+  hz_unsup_pseudo300_s0: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_unsup_pseudo300_s1: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_unsup_pseudo300_s2: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_unsup_pseudo_keep20_s0: heldout_reconstruction_fve=0.277, above_random_detection_rate=0.610, mean_concept_detection_score=0.963, positive_feature_rate=0.850, mean_steering_gain=0.376, neutral_text_logprob_change=-1.883, steering_positive_rate=0.770
+  hz_unsup_pseudo_keep20_s1: heldout_reconstruction_fve=0.271, above_random_detection_rate=0.610, mean_concept_detection_score=0.963, positive_feature_rate=0.860, mean_steering_gain=0.271, neutral_text_logprob_change=-1.866, steering_positive_rate=0.690
+  hz_unsup_pseudo_keep20_s2: heldout_reconstruction_fve=0.276, above_random_detection_rate=0.660, mean_concept_detection_score=1.052, positive_feature_rate=0.850, mean_steering_gain=0.432, neutral_text_logprob_change=-1.867, steering_positive_rate=0.690
+  hz_unsup_pseudo_keep30_s0: heldout_reconstruction_fve=0.315, above_random_detection_rate=0.570, mean_concept_detection_score=0.925, positive_feature_rate=0.840, mean_steering_gain=0.350, neutral_text_logprob_change=-1.816, steering_positive_rate=0.770
+  hz_unsup_pseudo_keep30_s1: heldout_reconstruction_fve=0.311, above_random_detection_rate=0.520, mean_concept_detection_score=0.838, positive_feature_rate=0.820, mean_steering_gain=0.248, neutral_text_logprob_change=-1.837, steering_positive_rate=0.700
+  hz_unsup_pseudo_keep30_s2: heldout_reconstruction_fve=0.313, above_random_detection_rate=0.580, mean_concept_detection_score=0.974, positive_feature_rate=0.820, mean_steering_gain=0.371, neutral_text_logprob_change=-1.796, steering_positive_rate=0.670
+  hz_unsup_pseudo_steer_keep30_s0: heldout_reconstruction_fve=0.315, above_random_detection_rate=0.570, mean_concept_detection_score=0.894, positive_feature_rate=0.870, mean_steering_gain=0.554, neutral_text_logprob_change=-1.896, steering_positive_rate=0.860
+  hz_unsup_pseudo_steer_keep30_s1: heldout_reconstruction_fve=0.312, above_random_detection_rate=0.520, mean_concept_detection_score=0.804, positive_feature_rate=0.850, mean_steering_gain=0.463, neutral_text_logprob_change=-1.918, steering_positive_rate=0.790
+  hz_unsup_pseudo_steer_keep30_s2: heldout_reconstruction_fve=0.317, above_random_detection_rate=0.620, mean_concept_detection_score=0.981, positive_feature_rate=0.840, mean_steering_gain=0.646, neutral_text_logprob_change=-1.901, steering_positive_rate=0.760
+  hz_unsup_restarts5: heldout_reconstruction_fve=0.352, above_random_detection_rate=0.400, mean_concept_detection_score=0.579, positive_feature_rate=0.750, mean_steering_gain=0.286, neutral_text_logprob_change=-1.741, steering_positive_rate=0.630
+  hz_weaker_2iter_s0: heldout_reconstruction_fve=0.302, above_random_detection_rate=0.000, mean_concept_detection_score=0.011, positive_feature_rate=0.530, mean_steering_gain=0.110, neutral_text_logprob_change=-1.551, steering_positive_rate=0.650
+  hz_weaker_2iter_s1: heldout_reconstruction_fve=0.300, above_random_detection_rate=0.010, mean_concept_detection_score=0.014, positive_feature_rate=0.560, mean_steering_gain=0.050, neutral_text_logprob_change=-1.798, steering_positive_rate=0.550
+  hz_weaker_2iter_s2: heldout_reconstruction_fve=0.303, above_random_detection_rate=0.010, mean_concept_detection_score=0.035, positive_feature_rate=0.600, mean_steering_gain=0.085, neutral_text_logprob_change=-1.657, steering_positive_rate=0.520
+  hz_weaker_random_s1: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  hz_weaker_random_s2: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  random_sparse_baseline: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  snmf_reference: heldout_reconstruction_fve=0.341, above_random_detection_rate=0.380, mean_concept_detection_score=0.552, positive_feature_rate=0.720, mean_steering_gain=0.380, neutral_text_logprob_change=-1.753, steering_positive_rate=0.720
+
+spreads: {"concept_detection.above_random_detection_rate": 0.1575, "concept_detection.mean_concept_detection_score": 0.2731, "concept_steering.steering_positive_rate": 0.0668, "concept_steering.mean_steering_gain": 0.1167, "concept_steering.neutral_text_logprob_change": 0.0864, "activation_decomposition.heldout_reconstruction_fve": 0.0238}
