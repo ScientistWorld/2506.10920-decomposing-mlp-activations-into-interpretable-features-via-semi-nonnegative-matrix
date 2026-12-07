@@ -1,0 +1,181 @@
+{
+  "note": "deltas at the gym's 2.0 scoring scale (raw * 2/scale); test-split days are wednesday/thursday/sunday",
+  "reference_core": {
+    "mean_weekday_logit_delta_at_2": 5.178418477376302,
+    "vocab_mean_logit_delta_at_2": 4.568794886271159,
+    "mean_weekday_logprob_delta_at_2": 0.9854535375322615,
+    "artifact_core_logit_deltas": {
+      "friday": 15.360755920410156,
+      "monday": 15.686347961425781,
+      "saturday": 15.44073486328125,
+      "sunday": 15.782447814941406,
+      "thursday": 15.244369506835938,
+      "tuesday": 15.752723693847656,
+      "wednesday": 15.479408264160156
+    },
+    "rebuilt_core_logit_deltas": {
+      "monday": 15.686347961425781,
+      "tuesday": 15.752723693847656,
+      "wednesday": 15.479408264160156,
+      "thursday": 15.244369506835938,
+      "friday": 15.360755920410156,
+      "saturday": 15.44073486328125,
+      "sunday": 15.782447814941406
+    }
+  },
+  "reference_exclusive": {
+    "friday": {
+      "own_logit_delta_at_2": 1.1660435994466145,
+      "mean_other_logit_delta_at_2": 1.1692208184136283,
+      "vocab_mean_logit_delta_at_2": 1.1530495484670003,
+      "own_logprob_delta_at_2": 0.026532808939615887
+    },
+    "monday": {
+      "own_logit_delta_at_2": 0.8995920817057291,
+      "mean_other_logit_delta_at_2": 0.8530252244737414,
+      "vocab_mean_logit_delta_at_2": 0.8333234786987305,
+      "own_logprob_delta_at_2": 0.061514854431152344
+    },
+    "saturday": {
+      "own_logit_delta_at_2": 2.0979843139648438,
+      "mean_other_logit_delta_at_2": 2.020666758219401,
+      "vocab_mean_logit_delta_at_2": 1.9680347442626953,
+      "own_logprob_delta_at_2": 0.1321741739908854
+    },
+    "sunday": {
+      "own_logit_delta_at_2": 0.7719395955403646,
+      "mean_other_logit_delta_at_2": 0.7280116611056857,
+      "vocab_mean_logit_delta_at_2": 0.7143416404724121,
+      "own_logprob_delta_at_2": 0.10280068715413411
+    },
+    "thursday": {
+      "own_logit_delta_at_2": -0.05290985107421875,
+      "mean_other_logit_delta_at_2": 0.022073533799913194,
+      "vocab_mean_logit_delta_at_2": -0.03773536533117294,
+      "own_logprob_delta_at_2": -0.008231163024902344
+    },
+    "tuesday": {
+      "own_logit_delta_at_2": 0.24753824869791666,
+      "mean_other_logit_delta_at_2": 0.2409489949544271,
+      "vocab_mean_logit_delta_at_2": 0.16542601585388184,
+      "own_logprob_delta_at_2": 0.07479445139567058
+    },
+    "wednesday": {
+      "own_logit_delta_at_2": 2.9431610107421875,
+      "mean_other_logit_delta_at_2": 2.9330647786458335,
+      "vocab_mean_logit_delta_at_2": 2.9203357696533203,
+      "own_logprob_delta_at_2": -0.024867693583170574
+    }
+  },
+  "random_core_groups": [
+    {
+      "mean_weekday_logit_delta_at_2": 0.31456465948195683,
+      "vocab_mean_logit_delta_at_2": 0.41435499986012775,
+      "mean_weekday_logprob_delta_at_2": -0.6066831407092866
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 6.279655456542969,
+      "vocab_mean_logit_delta_at_2": 6.936105092366536,
+      "mean_weekday_logprob_delta_at_2": -0.030275662740071613
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 7.828054518926712,
+      "vocab_mean_logit_delta_at_2": 8.371038436889648,
+      "mean_weekday_logprob_delta_at_2": 0.32873003823416574
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 8.704737345377604,
+      "vocab_mean_logit_delta_at_2": 8.969425201416016,
+      "mean_weekday_logprob_delta_at_2": 0.3950961430867513
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 11.812891278948102,
+      "vocab_mean_logit_delta_at_2": 12.087937672932943,
+      "mean_weekday_logprob_delta_at_2": -0.48219431014288044
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 8.689465477353052,
+      "vocab_mean_logit_delta_at_2": 8.43538729349772,
+      "mean_weekday_logprob_delta_at_2": 0.6353590829031808
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 7.299416678292411,
+      "vocab_mean_logit_delta_at_2": 7.712941487630208,
+      "mean_weekday_logprob_delta_at_2": 0.007800874255952381
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 4.689554486955915,
+      "vocab_mean_logit_delta_at_2": 4.4875383377075195,
+      "mean_weekday_logprob_delta_at_2": 0.8474171729314895
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 2.0234632946196056,
+      "vocab_mean_logit_delta_at_2": 2.3319799105326333,
+      "mean_weekday_logprob_delta_at_2": -0.16043849218459358
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 3.26913343157087,
+      "vocab_mean_logit_delta_at_2": 3.570594151814779,
+      "mean_weekday_logprob_delta_at_2": -0.20101846967424664
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 5.920002891903832,
+      "vocab_mean_logit_delta_at_2": 6.331081390380859,
+      "mean_weekday_logprob_delta_at_2": 0.044152214413597464
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 29.271805172874817,
+      "vocab_mean_logit_delta_at_2": 30.015467325846355,
+      "mean_weekday_logprob_delta_at_2": 0.3806734993344261
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 9.236499241420201,
+      "vocab_mean_logit_delta_at_2": 9.815876642862955,
+      "mean_weekday_logprob_delta_at_2": 0.18866738818940662
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 29.372271219889324,
+      "vocab_mean_logit_delta_at_2": 30.05346425374349,
+      "mean_weekday_logprob_delta_at_2": 0.40921742575509207
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 2.872549511137463,
+      "vocab_mean_logit_delta_at_2": 3.290917078653971,
+      "mean_weekday_logprob_delta_at_2": 0.004798707507905506
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 8.994778587704614,
+      "vocab_mean_logit_delta_at_2": 9.731332778930664,
+      "mean_weekday_logprob_delta_at_2": 0.0956401370820545
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 4.421256292433966,
+      "vocab_mean_logit_delta_at_2": 5.171816825866699,
+      "mean_weekday_logprob_delta_at_2": -0.06586815062023345
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 6.164905729747954,
+      "vocab_mean_logit_delta_at_2": 6.498891830444336,
+      "mean_weekday_logprob_delta_at_2": 0.24069390978131977
+    },
+    {
+      "mean_weekday_logit_delta_at_2": -6.443215143112909,
+      "vocab_mean_logit_delta_at_2": -7.685305277506511,
+      "mean_weekday_logprob_delta_at_2": -0.18824236733572822
+    },
+    {
+      "mean_weekday_logit_delta_at_2": 5.8014715285528276,
+      "vocab_mean_logit_delta_at_2": 6.085136413574219,
+      "mean_weekday_logprob_delta_at_2": 0.2790026437668573
+    }
+  ],
+  "random_core_groups_mean": {
+    "mean_weekday_logit_delta_at_2": 7.826163083031064,
+    "vocab_mean_logit_delta_at_2": 8.13129909237226,
+    "mean_weekday_logprob_delta_at_2": 0.10612643219175792
+  },
+  "random_core_groups_min_max_weekday": [
+    -6.443215143112909,
+    29.372271219889324
+  ]
+}

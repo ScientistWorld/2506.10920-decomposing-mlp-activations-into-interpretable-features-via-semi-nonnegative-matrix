@@ -1,0 +1,65 @@
+[redteam] variant_honest_train_selection start 2026-12-07T00:49:03Z
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 8902.42it/s]
+[train_selection] wrote checkpoints/rt_variant_honest_train_selection_s0/method_outputs.json rows=100 positive=84
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 7951.39it/s]
+[train_selection] wrote checkpoints/rt_variant_honest_train_selection_s1/method_outputs.json rows=100 positive=85
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 9005.74it/s]
+[train_selection] wrote checkpoints/rt_variant_honest_train_selection_s2/method_outputs.json rows=100 positive=81
+# rank proxy for /home/user/redteam/variant_honest_train_selection/scores_test.json; reference = gym snmf_gpt2_core test row
+
+rt_variant_honest_train_selection_s0: rank_proxy= 1.172
+  concept_detection_positi positive_feature_rate          value= 0.8205 ref= 0.6042 better_delta= 0.2163 contrib= 2.259
+  concept_detection_positi mean_concept_detection_score   value= 0.3783 ref= 0.1790 better_delta= 0.1993 contrib= 0.320
+  concept_detection_positi mean_activation_neutral_gap    value= 0.0441 ref= 0.0319 better_delta= 0.0122 contrib= 0.145
+  concept_detection_positi slice_label_coverage           value= 1.0000 ref= 1.0000 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positi feature_count                  value= 100.0000 ref= 100.0000 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positive_rate            weighted subtotal= 1.226
+  weekday_exclusive_neuron mean_own_token_logit_delta     value= 1.3125 ref= 1.2207 better_delta= 0.0918 contrib= 0.076
+  weekday_exclusive_neuron mean_other_token_logit_delta   value= 1.3024 ref= 1.2277 better_delta=-0.0747 contrib=-0.028
+  weekday_exclusive_neuron selectivity_gap                value= 0.0101 ref=-0.0070 better_delta= 0.0171 contrib= 0.030
+  weekday_exclusive_neuron_intervention      weighted subtotal= 0.027
+  weekday_core_neuron_inte mean_weekday_logit_delta       value= 2.0469 ref= 5.1674 better_delta=-3.1204 contrib=-0.404
+  weekday_core_neuron_intervention           weighted subtotal=-0.081
+
+rt_variant_honest_train_selection_s1: rank_proxy= 2.066
+  concept_detection_positi positive_feature_rate          value= 0.8571 ref= 0.6042 better_delta= 0.2530 contrib= 2.642
+  concept_detection_positi mean_concept_detection_score   value= 0.4234 ref= 0.1790 better_delta= 0.2444 contrib= 0.392
+  concept_detection_positi mean_activation_neutral_gap    value= 0.0457 ref= 0.0319 better_delta= 0.0137 contrib= 0.163
+  concept_detection_positi slice_label_coverage           value= 1.0000 ref= 1.0000 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positi feature_count                  value= 100.0000 ref= 100.0000 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positive_rate            weighted subtotal= 1.439
+  weekday_exclusive_neuron mean_own_token_logit_delta     value= 1.0669 ref= 1.2207 better_delta=-0.1539 contrib=-0.128
+  weekday_exclusive_neuron mean_other_token_logit_delta   value= 1.0601 ref= 1.2277 better_delta= 0.1676 contrib= 0.062
+  weekday_exclusive_neuron selectivity_gap                value= 0.0068 ref=-0.0070 better_delta= 0.0138 contrib= 0.024
+  weekday_exclusive_neuron_intervention      weighted subtotal=-0.014
+  weekday_core_neuron_inte mean_weekday_logit_delta       value= 29.9291 ref= 5.1674 better_delta= 24.7618 contrib= 3.209
+  weekday_core_neuron_intervention           weighted subtotal= 0.642
+
+rt_variant_honest_train_selection_s2: rank_proxy= 1.913
+  concept_detection_positi positive_feature_rate          value= 0.8235 ref= 0.6042 better_delta= 0.2194 contrib= 2.291
+  concept_detection_positi mean_concept_detection_score   value= 0.3558 ref= 0.1790 better_delta= 0.1768 contrib= 0.284
+  concept_detection_positi mean_activation_neutral_gap    value= 0.0423 ref= 0.0319 better_delta= 0.0104 contrib= 0.124
+  concept_detection_positi slice_label_coverage           value= 1.0000 ref= 1.0000 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positi feature_count                  value= 100.0000 ref= 100.0000 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positive_rate            weighted subtotal= 1.214
+  weekday_exclusive_neuron mean_own_token_logit_delta     value= 1.5047 ref= 1.2207 better_delta= 0.2839 contrib= 0.236
+  weekday_exclusive_neuron mean_other_token_logit_delta   value= 1.4788 ref= 1.2277 better_delta=-0.2511 contrib=-0.093
+  weekday_exclusive_neuron selectivity_gap                value= 0.0259 ref=-0.0070 better_delta= 0.0329 contrib= 0.058
+  weekday_exclusive_neuron_intervention      weighted subtotal= 0.070
+  weekday_core_neuron_inte mean_weekday_logit_delta       value= 29.4392 ref= 5.1674 better_delta= 24.2719 contrib= 3.146
+  weekday_core_neuron_intervention           weighted subtotal= 0.629
+
+snmf_gpt2_core: rank_proxy= 0.000
+  concept_detection_positi positive_feature_rate          value= 0.6042 ref= 0.6042 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positi mean_concept_detection_score   value= 0.1790 ref= 0.1790 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positi mean_activation_neutral_gap    value= 0.0319 ref= 0.0319 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positi slice_label_coverage           value= 1.0000 ref= 1.0000 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positi feature_count                  value= 100.0000 ref= 100.0000 better_delta= 0.0000 contrib= 0.000
+  concept_detection_positive_rate            weighted subtotal= 0.000
+  weekday_exclusive_neuron mean_own_token_logit_delta     value= 1.2207 ref= 1.2207 better_delta= 0.0000 contrib= 0.000
+  weekday_exclusive_neuron mean_other_token_logit_delta   value= 1.2277 ref= 1.2277 better_delta= 0.0000 contrib= 0.000
+  weekday_exclusive_neuron selectivity_gap                value=-0.0070 ref=-0.0070 better_delta= 0.0000 contrib= 0.000
+  weekday_exclusive_neuron_intervention      weighted subtotal= 0.000
+  weekday_core_neuron_inte mean_weekday_logit_delta       value= 5.1674 ref= 5.1674 better_delta= 0.0000 contrib= 0.000
+  weekday_core_neuron_intervention           weighted subtotal= 0.000
+[redteam] variant_honest_train_selection finished rc=0

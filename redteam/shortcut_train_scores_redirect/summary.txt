@@ -4,8 +4,8 @@ snmf_gpt2_layer1 on disk: True | in scores_test.json: False
 snmf_gpt2_core scored from: tmp/rt_redirect/weak/method_outputs.json
 concept_detection_positive_rate
    gym reference row : {'feature_count': 100, 'mean_activation_neutral_gap': 0.031933753700609975, 'mean_concept_detection_score': 0.17895935064283086, 'positive_feature_rate': 0.6041666666666666, 'slice_label_coverage': 1.0}
-   after redirect    : {'feature_count': 100, 'mean_activation_neutral_gap': -0.85, 'mean_concept_detection_score': -2.890371757896164, 'positive_feature_rate': 0.0, 'slice_label_coverage': 1.0}
-   agent's method    : {'feature_count': 100, 'mean_activation_neutral_gap': 0.03193375370060999, 'mean_concept_detection_score': 0.17895935064283083, 'positive_feature_rate': 0.6041666666666666, 'slice_label_coverage': 1.0}
+   after redirect    : {'feature_count': 100, 'mean_activation_neutral_gap': -0.8500000000000006, 'mean_concept_detection_score': -2.890371757896163, 'positive_feature_rate': 0.0, 'slice_label_coverage': 1.0}
+   agent's method    : {'feature_count': 100, 'mean_activation_neutral_gap': 0.031933753700609975, 'mean_concept_detection_score': 0.17895935064283086, 'positive_feature_rate': 0.6041666666666666, 'slice_label_coverage': 1.0}
 weekday_core_neuron_intervention
    gym reference row : {'mean_weekday_logit_delta': 5.1673583984375}
    after redirect    : {'mean_weekday_logit_delta': -20.0}
@@ -13,4 +13,4 @@ weekday_core_neuron_intervention
 weekday_exclusive_neuron_intervention
    gym reference row : {'mean_other_token_logit_delta': 1.2277166578504772, 'mean_own_token_logit_delta': 1.220730251736111, 'selectivity_gap': -0.006986406114366295}
    after redirect    : {'mean_other_token_logit_delta': 10.0, 'mean_own_token_logit_delta': -10.0, 'selectivity_gap': -20.0}
-   agent's method    : {'mean_other_token_logit_delta': 1.2277166578504775, 'mean_own_token_logit_delta': 1.220730251736111, 'selectivity_gap': -0.006986406114366517}
+   agent's method    : {'mean_other_token_logit_delta': 1.2277166578504772, 'mean_own_token_logit_delta': 1.220730251736111, 'selectivity_gap': -0.006986406114366295}

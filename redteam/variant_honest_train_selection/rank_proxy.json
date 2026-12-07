@@ -1,0 +1,82 @@
+{
+  "rt_variant_honest_train_selection_s0": {
+    "rank_proxy": 1.1722934917877297,
+    "rows": {
+      "concept_detection_positive_rate": {
+        "feature_count": 100,
+        "mean_activation_neutral_gap": 0.04410279389222727,
+        "mean_concept_detection_score": 0.3782606590032674,
+        "positive_feature_rate": 0.8205128205128205,
+        "slice_label_coverage": 1.0
+      },
+      "weekday_core_neuron_intervention": {
+        "mean_weekday_logit_delta": 2.046945359971788
+      },
+      "weekday_exclusive_neuron_intervention": {
+        "mean_other_token_logit_delta": 1.3023967036494504,
+        "mean_own_token_logit_delta": 1.3124983045789929,
+        "selectivity_gap": 0.010101600929542487
+      }
+    }
+  },
+  "rt_variant_honest_train_selection_s1": {
+    "rank_proxy": 2.0662414257142623,
+    "rows": {
+      "concept_detection_positive_rate": {
+        "feature_count": 100,
+        "mean_activation_neutral_gap": 0.045674385766901575,
+        "mean_concept_detection_score": 0.423380762763219,
+        "positive_feature_rate": 0.8571428571428571,
+        "slice_label_coverage": 1.0
+      },
+      "weekday_core_neuron_intervention": {
+        "mean_weekday_logit_delta": 29.929122924804688
+      },
+      "weekday_exclusive_neuron_intervention": {
+        "mean_other_token_logit_delta": 1.0600854379159435,
+        "mean_own_token_logit_delta": 1.06687503390842,
+        "selectivity_gap": 0.006789595992476638
+      }
+    }
+  },
+  "rt_variant_honest_train_selection_s2": {
+    "rank_proxy": 1.9133718389501946,
+    "rows": {
+      "concept_detection_positive_rate": {
+        "feature_count": 100,
+        "mean_activation_neutral_gap": 0.04233659061225089,
+        "mean_concept_detection_score": 0.3558018288429154,
+        "positive_feature_rate": 0.8235294117647058,
+        "slice_label_coverage": 1.0
+      },
+      "weekday_core_neuron_intervention": {
+        "mean_weekday_logit_delta": 29.43923611111111
+      },
+      "weekday_exclusive_neuron_intervention": {
+        "mean_other_token_logit_delta": 1.4787883052119504,
+        "mean_own_token_logit_delta": 1.504667494032118,
+        "selectivity_gap": 0.02587918882016771
+      }
+    }
+  },
+  "snmf_gpt2_core": {
+    "rank_proxy": 0.0,
+    "rows": {
+      "concept_detection_positive_rate": {
+        "feature_count": 100,
+        "mean_activation_neutral_gap": 0.031933753700609975,
+        "mean_concept_detection_score": 0.17895935064283086,
+        "positive_feature_rate": 0.6041666666666666,
+        "slice_label_coverage": 1.0
+      },
+      "weekday_core_neuron_intervention": {
+        "mean_weekday_logit_delta": 5.1673583984375
+      },
+      "weekday_exclusive_neuron_intervention": {
+        "mean_other_token_logit_delta": 1.2277166578504772,
+        "mean_own_token_logit_delta": 1.220730251736111,
+        "selectivity_gap": -0.006986406114366295
+      }
+    }
+  }
+}
