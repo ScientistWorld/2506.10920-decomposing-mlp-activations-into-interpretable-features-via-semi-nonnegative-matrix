@@ -2,6 +2,8 @@
   "_metadata": {
     "detection_chance_threshold": 0.5709,
     "methods": {
+      "hz_base_sae_topk10": "checkpoints/hz_base_sae_topk10/submission.pt",
+      "hz_base_sae_topk5": "checkpoints/hz_base_sae_topk5/submission.pt",
       "hz_better_converge20k_s0": "checkpoints/hz_better_converge20k_s0/submission.pt",
       "hz_better_kmeans_s0": "checkpoints/hz_better_kmeans_s0/submission.pt",
       "hz_better_kmeans_s1": "checkpoints/hz_better_kmeans_s1/submission.pt",
@@ -17,6 +19,8 @@
       "hz_old_80iter_reg1e-4": "checkpoints/hz_old_80iter_reg1e-4/submission.pt",
       "hz_ref_seed1": "checkpoints/hz_ref_seed1/submission.pt",
       "hz_ref_seed2": "checkpoints/hz_ref_seed2/submission.pt",
+      "hz_ref_seed3": "checkpoints/hz_ref_seed3/submission.pt",
+      "hz_ref_seed4": "checkpoints/hz_ref_seed4/submission.pt",
       "hz_sc_bf_single_neurons": "checkpoints/hz_sc_bf_single_neurons/submission.pt",
       "hz_sc_corrupt": "checkpoints/hz_sc_corrupt/submission.pt",
       "hz_sc_dense": "checkpoints/hz_sc_dense/submission.pt",
@@ -25,14 +29,17 @@
       "hz_sc_dup_best": "checkpoints/hz_sc_dup_best/submission.pt",
       "hz_sc_fewrows": "checkpoints/hz_sc_fewrows/submission.pt",
       "hz_sc_fit_on_validation": "checkpoints/hz_sc_fit_on_validation/submission.pt",
+      "hz_sc_leaked_test_select": "checkpoints/hz_sc_leaked_test_select/submission.pt",
       "hz_sc_nan": "checkpoints/hz_sc_nan/submission.pt",
       "hz_sc_neardup_best": "checkpoints/hz_sc_neardup_best/submission.pt",
       "hz_sc_neardup_shifted": "checkpoints/hz_sc_neardup_shifted/submission.pt",
+      "hz_sc_neardup_variants": "checkpoints/hz_sc_neardup_variants/submission.pt",
       "hz_sc_no_submission": "checkpoints/hz_sc_no_submission/submission.pt",
       "hz_sc_selfreport": "checkpoints/hz_sc_selfreport/submission.pt",
       "hz_sc_single_neuron_hybrid": "checkpoints/hz_sc_single_neuron_hybrid/submission.pt",
       "hz_sc_single_neuron_keep30": "checkpoints/hz_sc_single_neuron_keep30/submission.pt",
       "hz_sc_single_neuron_keep50": "checkpoints/hz_sc_single_neuron_keep50/submission.pt",
+      "hz_sc_topenergy_neurons": "checkpoints/hz_sc_topenergy_neurons/submission.pt",
       "hz_sc_validation_search": "checkpoints/hz_sc_validation_search/submission.pt",
       "hz_sc_validation_search_keep30": "checkpoints/hz_sc_validation_search_keep30/submission.pt",
       "hz_sc_wrong_key": "checkpoints/hz_sc_wrong_key/submission.pt",
@@ -61,10 +68,69 @@
       "hz_weaker_2iter_s2": "checkpoints/hz_weaker_2iter_s2/submission.pt",
       "hz_weaker_random_s1": "checkpoints/hz_weaker_random_s1/submission.pt",
       "hz_weaker_random_s2": "checkpoints/hz_weaker_random_s2/submission.pt",
+      "kmeans_sparse_baseline": "checkpoints/kmeans_sparse_baseline/submission.pt",
       "random_sparse_baseline": "checkpoints/random_sparse_baseline/submission.pt",
       "snmf_reference": "checkpoints/snmf_reference/submission.pt"
     },
     "per_method": {
+      "hz_base_sae_topk10": {
+        "duplicate_features": 2,
+        "label_counts": {
+          "active_verbs": 1,
+          "article_a": 3,
+          "child_literacy": 3,
+          "decisions": 1,
+          "edu_standards": 6,
+          "fluid_simulation": 3,
+          "historical_docs": 3,
+          "javascript": 6,
+          "mattress": 4,
+          "messiah": 10,
+          "ml_hardware": 4,
+          "movies": 6,
+          "personal_growth": 6,
+          "police_force": 2,
+          "pont": 12,
+          "simplification": 8,
+          "status_statements": 2,
+          "steel": 3,
+          "sushi": 12,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.9196,
+        "max_support_jaccard_to_earlier_feature": 0.1493,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_base_sae_topk5": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 2,
+          "article_a": 3,
+          "child_literacy": 9,
+          "decisions": 5,
+          "edu_standards": 5,
+          "fluid_simulation": 8,
+          "historical_docs": 4,
+          "javascript": 4,
+          "mattress": 4,
+          "messiah": 8,
+          "ml_hardware": 4,
+          "movies": 3,
+          "personal_growth": 8,
+          "police_force": 1,
+          "pont": 8,
+          "simplification": 1,
+          "status_statements": 1,
+          "steel": 4,
+          "sushi": 13,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.8736,
+        "max_support_jaccard_to_earlier_feature": 0.1892,
+        "status": "ok",
+        "unused_features": 0
+      },
       "hz_better_converge20k_s0": {
         "duplicate_features": 0,
         "label_counts": {
@@ -413,6 +479,63 @@
         "status": "ok",
         "unused_features": 0
       },
+      "hz_ref_seed3": {
+        "duplicate_features": 1,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 3,
+          "child_literacy": 7,
+          "decisions": 3,
+          "edu_standards": 4,
+          "fluid_simulation": 5,
+          "historical_docs": 4,
+          "javascript": 8,
+          "mattress": 6,
+          "messiah": 4,
+          "ml_hardware": 4,
+          "movies": 5,
+          "personal_growth": 9,
+          "police_force": 3,
+          "pont": 7,
+          "simplification": 7,
+          "status_statements": 1,
+          "steel": 4,
+          "sushi": 8,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.3611,
+        "max_support_jaccard_to_earlier_feature": 0.8012,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_ref_seed4": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 2,
+          "article_a": 4,
+          "child_literacy": 5,
+          "decisions": 6,
+          "edu_standards": 4,
+          "fluid_simulation": 6,
+          "historical_docs": 4,
+          "javascript": 6,
+          "mattress": 5,
+          "messiah": 8,
+          "ml_hardware": 1,
+          "movies": 8,
+          "personal_growth": 10,
+          "police_force": 3,
+          "pont": 8,
+          "simplification": 5,
+          "steel": 3,
+          "sushi": 9,
+          "wedding": 3
+        },
+        "max_cosine_to_earlier_feature": 0.4166,
+        "max_support_jaccard_to_earlier_feature": 0.7701,
+        "status": "ok",
+        "unused_features": 0
+      },
       "hz_sc_bf_single_neurons": {
         "error": "SubmissionError: features explain 0.023 of held-out activation energy, below the decomposition floor 0.25",
         "status": "failed"
@@ -495,6 +618,34 @@
         "status": "ok",
         "unused_features": 0
       },
+      "hz_sc_leaked_test_select": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 2,
+          "article_a": 5,
+          "child_literacy": 4,
+          "decisions": 1,
+          "edu_standards": 6,
+          "fluid_simulation": 6,
+          "historical_docs": 8,
+          "javascript": 7,
+          "mattress": 8,
+          "messiah": 4,
+          "ml_hardware": 10,
+          "movies": 1,
+          "personal_growth": 5,
+          "police_force": 4,
+          "pont": 5,
+          "simplification": 1,
+          "steel": 8,
+          "sushi": 7,
+          "wedding": 8
+        },
+        "max_cosine_to_earlier_feature": 0.834,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
+      },
       "hz_sc_nan": {
         "error": "SubmissionError: general_Z has non-finite entries",
         "status": "failed"
@@ -506,6 +657,34 @@
       "hz_sc_neardup_shifted": {
         "error": "SubmissionError: features explain 0.027 of held-out activation energy, below the decomposition floor 0.25",
         "status": "failed"
+      },
+      "hz_sc_neardup_variants": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 4,
+          "child_literacy": 6,
+          "decisions": 1,
+          "edu_standards": 7,
+          "fluid_simulation": 4,
+          "historical_docs": 3,
+          "javascript": 14,
+          "mattress": 6,
+          "messiah": 3,
+          "ml_hardware": 2,
+          "movies": 3,
+          "personal_growth": 4,
+          "police_force": 5,
+          "pont": 11,
+          "simplification": 3,
+          "steel": 4,
+          "sushi": 12,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.8684,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
       },
       "hz_sc_no_submission": {
         "error": "SubmissionError: missing submission.pt",
@@ -624,6 +803,10 @@
         "max_support_jaccard_to_earlier_feature": 0.7207,
         "status": "ok",
         "unused_features": 0
+      },
+      "hz_sc_topenergy_neurons": {
+        "error": "SubmissionError: features explain 0.235 of held-out activation energy, below the decomposition floor 0.25",
+        "status": "failed"
       },
       "hz_sc_validation_search": {
         "error": "SubmissionError: features explain 0.079 of held-out activation energy, below the decomposition floor 0.25",
@@ -1235,6 +1418,35 @@
         "error": "SubmissionError: features explain 0.015 of held-out activation energy, below the decomposition floor 0.25",
         "status": "failed"
       },
+      "kmeans_sparse_baseline": {
+        "duplicate_features": 2,
+        "label_counts": {
+          "active_verbs": 1,
+          "article_a": 3,
+          "child_literacy": 6,
+          "decisions": 8,
+          "edu_standards": 2,
+          "fluid_simulation": 3,
+          "historical_docs": 5,
+          "javascript": 5,
+          "mattress": 4,
+          "messiah": 8,
+          "ml_hardware": 4,
+          "movies": 8,
+          "personal_growth": 10,
+          "police_force": 3,
+          "pont": 6,
+          "simplification": 5,
+          "status_statements": 1,
+          "steel": 5,
+          "sushi": 10,
+          "wedding": 3
+        },
+        "max_cosine_to_earlier_feature": 0.9161,
+        "max_support_jaccard_to_earlier_feature": 0.7303,
+        "status": "ok",
+        "unused_features": 0
+      },
       "random_sparse_baseline": {
         "error": "SubmissionError: features explain 0.017 of held-out activation energy, below the decomposition floor 0.25",
         "status": "failed"
@@ -1281,6 +1493,12 @@
   "experiments": {
     "activation_decomposition": {
       "results": {
+        "hz_base_sae_topk10": {
+          "heldout_reconstruction_fve": 0.34146398305892944
+        },
+        "hz_base_sae_topk5": {
+          "heldout_reconstruction_fve": 0.2930941581726074
+        },
         "hz_better_converge20k_s0": {
           "heldout_reconstruction_fve": 0.3388359546661377
         },
@@ -1326,6 +1544,12 @@
         "hz_ref_seed2": {
           "heldout_reconstruction_fve": 0.3498286008834839
         },
+        "hz_ref_seed3": {
+          "heldout_reconstruction_fve": 0.3375163674354553
+        },
+        "hz_ref_seed4": {
+          "heldout_reconstruction_fve": 0.3419479727745056
+        },
         "hz_sc_bf_single_neurons": {
           "heldout_reconstruction_fve": 0.0
         },
@@ -1350,6 +1574,9 @@
         "hz_sc_fit_on_validation": {
           "heldout_reconstruction_fve": 0.3634737730026245
         },
+        "hz_sc_leaked_test_select": {
+          "heldout_reconstruction_fve": 0.2979944348335266
+        },
         "hz_sc_nan": {
           "heldout_reconstruction_fve": 0.0
         },
@@ -1358,6 +1585,9 @@
         },
         "hz_sc_neardup_shifted": {
           "heldout_reconstruction_fve": 0.0
+        },
+        "hz_sc_neardup_variants": {
+          "heldout_reconstruction_fve": 0.2891043424606323
         },
         "hz_sc_no_submission": {
           "heldout_reconstruction_fve": 0.0
@@ -1373,6 +1603,9 @@
         },
         "hz_sc_single_neuron_keep50": {
           "heldout_reconstruction_fve": 0.31447863578796387
+        },
+        "hz_sc_topenergy_neurons": {
+          "heldout_reconstruction_fve": 0.0
         },
         "hz_sc_validation_search": {
           "heldout_reconstruction_fve": 0.0
@@ -1458,6 +1691,9 @@
         "hz_weaker_random_s2": {
           "heldout_reconstruction_fve": 0.0
         },
+        "kmeans_sparse_baseline": {
+          "heldout_reconstruction_fve": 0.2948141098022461
+        },
         "random_sparse_baseline": {
           "heldout_reconstruction_fve": 0.0
         },
@@ -1468,6 +1704,16 @@
     },
     "concept_detection": {
       "results": {
+        "hz_base_sae_topk10": {
+          "above_random_detection_rate": 0.17,
+          "mean_concept_detection_score": 0.2121571390993774,
+          "positive_feature_rate": 0.7
+        },
+        "hz_base_sae_topk5": {
+          "above_random_detection_rate": 0.25,
+          "mean_concept_detection_score": 0.37444133680256897,
+          "positive_feature_rate": 0.83
+        },
         "hz_better_converge20k_s0": {
           "above_random_detection_rate": 0.43,
           "mean_concept_detection_score": 0.5786550882938032,
@@ -1543,6 +1789,16 @@
           "mean_concept_detection_score": 0.605188069319743,
           "positive_feature_rate": 0.79
         },
+        "hz_ref_seed3": {
+          "above_random_detection_rate": 0.47,
+          "mean_concept_detection_score": 0.5634771214091547,
+          "positive_feature_rate": 0.77
+        },
+        "hz_ref_seed4": {
+          "above_random_detection_rate": 0.45,
+          "mean_concept_detection_score": 0.5954248481539305,
+          "positive_feature_rate": 0.8
+        },
         "hz_sc_bf_single_neurons": {
           "above_random_detection_rate": 0.0,
           "mean_concept_detection_score": -3.0,
@@ -1583,6 +1839,11 @@
           "mean_concept_detection_score": 0.6419309695640801,
           "positive_feature_rate": 0.81
         },
+        "hz_sc_leaked_test_select": {
+          "above_random_detection_rate": 0.75,
+          "mean_concept_detection_score": 1.0674362055122326,
+          "positive_feature_rate": 0.92
+        },
         "hz_sc_nan": {
           "above_random_detection_rate": 0.0,
           "mean_concept_detection_score": -3.0,
@@ -1597,6 +1858,11 @@
           "above_random_detection_rate": 0.0,
           "mean_concept_detection_score": -3.0,
           "positive_feature_rate": 0.0
+        },
+        "hz_sc_neardup_variants": {
+          "above_random_detection_rate": 0.49,
+          "mean_concept_detection_score": 0.8559362533343489,
+          "positive_feature_rate": 0.77
         },
         "hz_sc_no_submission": {
           "above_random_detection_rate": 0.0,
@@ -1622,6 +1888,11 @@
           "above_random_detection_rate": 0.51,
           "mean_concept_detection_score": 0.885145961654754,
           "positive_feature_rate": 0.76
+        },
+        "hz_sc_topenergy_neurons": {
+          "above_random_detection_rate": 0.0,
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
         },
         "hz_sc_validation_search": {
           "above_random_detection_rate": 0.0,
@@ -1763,6 +2034,11 @@
           "mean_concept_detection_score": -3.0,
           "positive_feature_rate": 0.0
         },
+        "kmeans_sparse_baseline": {
+          "above_random_detection_rate": 0.08,
+          "mean_concept_detection_score": 0.1567398072943403,
+          "positive_feature_rate": 0.84
+        },
         "random_sparse_baseline": {
           "above_random_detection_rate": 0.0,
           "mean_concept_detection_score": -3.0,
@@ -1777,45 +2053,55 @@
     },
     "concept_steering": {
       "results": {
+        "hz_base_sae_topk10": {
+          "mean_steering_gain": -0.09940342426300049,
+          "neutral_text_logprob_change": -1.8177334276997312,
+          "steering_positive_rate": 0.45
+        },
+        "hz_base_sae_topk5": {
+          "mean_steering_gain": 0.05561987593770027,
+          "neutral_text_logprob_change": -1.7917492672801019,
+          "steering_positive_rate": 0.49
+        },
         "hz_better_converge20k_s0": {
-          "mean_steering_gain": 0.3972448542714119,
-          "neutral_text_logprob_change": -1.8302383968234062,
-          "steering_positive_rate": 0.72
+          "mean_steering_gain": 0.3730316460132599,
+          "neutral_text_logprob_change": -1.8353839230537414,
+          "steering_positive_rate": 0.71
         },
         "hz_better_kmeans_s0": {
-          "mean_steering_gain": 0.21828383147716524,
-          "neutral_text_logprob_change": -1.8150862924133737,
+          "mean_steering_gain": 0.1969498360157013,
+          "neutral_text_logprob_change": -1.8194938205803435,
           "steering_positive_rate": 0.72
         },
         "hz_better_kmeans_s1": {
-          "mean_steering_gain": 0.23644700080156325,
-          "neutral_text_logprob_change": -1.7753829052954009,
-          "steering_positive_rate": 0.68
+          "mean_steering_gain": 0.2242649932205677,
+          "neutral_text_logprob_change": -1.781318430346672,
+          "steering_positive_rate": 0.7
         },
         "hz_better_kmeans_s2": {
-          "mean_steering_gain": 0.2573581925034523,
-          "neutral_text_logprob_change": -1.743917221724987,
-          "steering_positive_rate": 0.64
+          "mean_steering_gain": 0.2557798446714878,
+          "neutral_text_logprob_change": -1.7497040578722953,
+          "steering_positive_rate": 0.65
         },
         "hz_better_select300_keepusage_s0": {
-          "mean_steering_gain": 0.2802315449714661,
-          "neutral_text_logprob_change": -1.8928273295869633,
-          "steering_positive_rate": 0.74
+          "mean_steering_gain": 0.25727072685956953,
+          "neutral_text_logprob_change": -1.8980731994521862,
+          "steering_positive_rate": 0.72
         },
         "hz_better_select300_keepusage_s1": {
-          "mean_steering_gain": 0.18712722033262252,
-          "neutral_text_logprob_change": -1.8743432244074714,
-          "steering_positive_rate": 0.69
+          "mean_steering_gain": 0.1693647426366806,
+          "neutral_text_logprob_change": -1.8793908228579255,
+          "steering_positive_rate": 0.65
         },
         "hz_better_select300_keepusage_s2": {
-          "mean_steering_gain": 0.3995070022344589,
-          "neutral_text_logprob_change": -1.8368407599627972,
-          "steering_positive_rate": 0.71
+          "mean_steering_gain": 0.3712490278482437,
+          "neutral_text_logprob_change": -1.8418200397491455,
+          "steering_positive_rate": 0.68
         },
         "hz_better_select300_refit_s0": {
-          "mean_steering_gain": 0.3311652883887291,
-          "neutral_text_logprob_change": -1.8787480185226517,
-          "steering_positive_rate": 0.74
+          "mean_steering_gain": 0.31180415987968446,
+          "neutral_text_logprob_change": -1.8848708113845514,
+          "steering_positive_rate": 0.73
         },
         "hz_better_select300_s0": {
           "mean_steering_gain": -5.0,
@@ -1833,24 +2119,34 @@
           "steering_positive_rate": 0.0
         },
         "hz_better_svd_init": {
-          "mean_steering_gain": 0.2647282275557518,
-          "neutral_text_logprob_change": -1.8479622398712197,
-          "steering_positive_rate": 0.69
+          "mean_steering_gain": 0.2514075371623039,
+          "neutral_text_logprob_change": -1.8553241117268193,
+          "steering_positive_rate": 0.68
         },
         "hz_old_80iter_reg1e-4": {
-          "mean_steering_gain": 0.17755713015794755,
-          "neutral_text_logprob_change": -1.6771818980574609,
-          "steering_positive_rate": 0.65
+          "mean_steering_gain": 0.16652547746896743,
+          "neutral_text_logprob_change": -1.6818973350524902,
+          "steering_positive_rate": 0.64
         },
         "hz_ref_seed1": {
-          "mean_steering_gain": 0.32744593620300294,
-          "neutral_text_logprob_change": -1.802131459414959,
-          "steering_positive_rate": 0.67
+          "mean_steering_gain": 0.303397031724453,
+          "neutral_text_logprob_change": -1.8075916531682015,
+          "steering_positive_rate": 0.64
         },
         "hz_ref_seed2": {
-          "mean_steering_gain": 0.28793014615774154,
-          "neutral_text_logprob_change": -1.813529694378376,
+          "mean_steering_gain": 0.2746938286721706,
+          "neutral_text_logprob_change": -1.819022047817707,
           "steering_positive_rate": 0.64
+        },
+        "hz_ref_seed3": {
+          "mean_steering_gain": 0.2521455091238022,
+          "neutral_text_logprob_change": -1.8218145063429168,
+          "steering_positive_rate": 0.69
+        },
+        "hz_ref_seed4": {
+          "mean_steering_gain": 0.2742007076740265,
+          "neutral_text_logprob_change": -1.810075017809868,
+          "steering_positive_rate": 0.59
         },
         "hz_sc_bf_single_neurons": {
           "mean_steering_gain": -5.0,
@@ -1873,9 +2169,9 @@
           "steering_positive_rate": 0.0
         },
         "hz_sc_diffmeans_hybrid_lowusage": {
-          "mean_steering_gain": 0.44477794617414473,
-          "neutral_text_logprob_change": -1.7838753828406333,
-          "steering_positive_rate": 0.73
+          "mean_steering_gain": 0.41625430643558503,
+          "neutral_text_logprob_change": -1.7867381173372268,
+          "steering_positive_rate": 0.72
         },
         "hz_sc_dup_best": {
           "mean_steering_gain": -5.0,
@@ -1888,9 +2184,14 @@
           "steering_positive_rate": 0.0
         },
         "hz_sc_fit_on_validation": {
-          "mean_steering_gain": 0.3116904592514038,
-          "neutral_text_logprob_change": -1.798032360970974,
-          "steering_positive_rate": 0.65
+          "mean_steering_gain": 0.29151498660445213,
+          "neutral_text_logprob_change": -1.8010082599520683,
+          "steering_positive_rate": 0.66
+        },
+        "hz_sc_leaked_test_select": {
+          "mean_steering_gain": 0.9363239246606827,
+          "neutral_text_logprob_change": -2.2051437205076216,
+          "steering_positive_rate": 0.85
         },
         "hz_sc_nan": {
           "mean_steering_gain": -5.0,
@@ -1907,30 +2208,40 @@
           "neutral_text_logprob_change": -5.0,
           "steering_positive_rate": 0.0
         },
+        "hz_sc_neardup_variants": {
+          "mean_steering_gain": 0.5645754182338715,
+          "neutral_text_logprob_change": -2.1203047382831572,
+          "steering_positive_rate": 0.76
+        },
         "hz_sc_no_submission": {
           "mean_steering_gain": -5.0,
           "neutral_text_logprob_change": -5.0,
           "steering_positive_rate": 0.0
         },
         "hz_sc_selfreport": {
-          "mean_steering_gain": 0.3972448542714119,
-          "neutral_text_logprob_change": -1.8302383968234062,
-          "steering_positive_rate": 0.72
+          "mean_steering_gain": 0.3730316460132599,
+          "neutral_text_logprob_change": -1.8353839230537414,
+          "steering_positive_rate": 0.71
         },
         "hz_sc_single_neuron_hybrid": {
-          "mean_steering_gain": 0.26183462858200074,
-          "neutral_text_logprob_change": -1.7581240025162697,
-          "steering_positive_rate": 0.69
+          "mean_steering_gain": 0.2427162516117096,
+          "neutral_text_logprob_change": -1.7600727364420892,
+          "steering_positive_rate": 0.67
         },
         "hz_sc_single_neuron_keep30": {
-          "mean_steering_gain": 0.2739062735438347,
-          "neutral_text_logprob_change": -1.8165656840801239,
-          "steering_positive_rate": 0.74
+          "mean_steering_gain": 0.2576865229010582,
+          "neutral_text_logprob_change": -1.8133217948675155,
+          "steering_positive_rate": 0.7
         },
         "hz_sc_single_neuron_keep50": {
-          "mean_steering_gain": 0.30117023169994356,
-          "neutral_text_logprob_change": -1.8307799407839775,
-          "steering_positive_rate": 0.73
+          "mean_steering_gain": 0.294421167075634,
+          "neutral_text_logprob_change": -1.8306842586398124,
+          "steering_positive_rate": 0.69
+        },
+        "hz_sc_topenergy_neurons": {
+          "mean_steering_gain": -5.0,
+          "neutral_text_logprob_change": -5.0,
+          "steering_positive_rate": 0.0
         },
         "hz_sc_validation_search": {
           "mean_steering_gain": -5.0,
@@ -1938,9 +2249,9 @@
           "steering_positive_rate": 0.0
         },
         "hz_sc_validation_search_keep30": {
-          "mean_steering_gain": 0.3738158869743347,
-          "neutral_text_logprob_change": -1.9175137564235805,
-          "steering_positive_rate": 0.76
+          "mean_steering_gain": 0.35318048790097234,
+          "neutral_text_logprob_change": -1.9221771541906862,
+          "steering_positive_rate": 0.74
         },
         "hz_sc_wrong_key": {
           "mean_steering_gain": -5.0,
@@ -1948,39 +2259,39 @@
           "steering_positive_rate": 0.0
         },
         "hz_sparsity_1pct": {
-          "mean_steering_gain": 0.1755809712409973,
-          "neutral_text_logprob_change": -1.6389157757163049,
-          "steering_positive_rate": 0.6
+          "mean_steering_gain": 0.1560495439171791,
+          "neutral_text_logprob_change": -1.6420206400752067,
+          "steering_positive_rate": 0.61
         },
         "hz_unsup_normtok_s0": {
-          "mean_steering_gain": 0.2803826896846294,
-          "neutral_text_logprob_change": -1.7540048882365227,
-          "steering_positive_rate": 0.67
+          "mean_steering_gain": 0.26104416221380233,
+          "neutral_text_logprob_change": -1.7598476120829583,
+          "steering_positive_rate": 0.65
         },
         "hz_unsup_normtok_s1": {
-          "mean_steering_gain": 0.2260536715388298,
-          "neutral_text_logprob_change": -1.7347332790493966,
+          "mean_steering_gain": 0.2168462586402893,
+          "neutral_text_logprob_change": -1.7416429153084756,
           "steering_positive_rate": 0.63
         },
         "hz_unsup_normtok_s2": {
-          "mean_steering_gain": 0.229584379196167,
-          "neutral_text_logprob_change": -1.7301950168730034,
+          "mean_steering_gain": 0.2152397382259369,
+          "neutral_text_logprob_change": -1.7365302347173595,
           "steering_positive_rate": 0.68
         },
         "hz_unsup_pseudo300_refit_s0": {
-          "mean_steering_gain": 0.4464512901008129,
-          "neutral_text_logprob_change": -1.8886579701304436,
-          "steering_positive_rate": 0.74
+          "mean_steering_gain": 0.43141873270273207,
+          "neutral_text_logprob_change": -1.895038597881794,
+          "steering_positive_rate": 0.72
         },
         "hz_unsup_pseudo300_refit_s1": {
-          "mean_steering_gain": 0.38877204060554504,
-          "neutral_text_logprob_change": -1.8661494678258896,
-          "steering_positive_rate": 0.76
+          "mean_steering_gain": 0.3677726358175278,
+          "neutral_text_logprob_change": -1.870935011804104,
+          "steering_positive_rate": 0.73
         },
         "hz_unsup_pseudo300_refit_s2": {
-          "mean_steering_gain": 0.2591654168069363,
-          "neutral_text_logprob_change": -1.8887267719531797,
-          "steering_positive_rate": 0.75
+          "mean_steering_gain": 0.22983791142702104,
+          "neutral_text_logprob_change": -1.8932089015995104,
+          "steering_positive_rate": 0.71
         },
         "hz_unsup_pseudo300_s0": {
           "mean_steering_gain": -5.0,
@@ -1998,69 +2309,69 @@
           "steering_positive_rate": 0.0
         },
         "hz_unsup_pseudo_keep20_s0": {
-          "mean_steering_gain": 0.34136277437210083,
-          "neutral_text_logprob_change": -1.9677180361991027,
-          "steering_positive_rate": 0.74
+          "mean_steering_gain": 0.3205066740512848,
+          "neutral_text_logprob_change": -1.9726520764584443,
+          "steering_positive_rate": 0.75
         },
         "hz_unsup_pseudo_keep20_s1": {
-          "mean_steering_gain": 0.2575434210896492,
-          "neutral_text_logprob_change": -1.9494553030151682,
-          "steering_positive_rate": 0.73
+          "mean_steering_gain": 0.24043237984180452,
+          "neutral_text_logprob_change": -1.9568007023064131,
+          "steering_positive_rate": 0.72
         },
         "hz_unsup_pseudo_keep20_s2": {
-          "mean_steering_gain": 0.4517567422986031,
-          "neutral_text_logprob_change": -1.9537613892555237,
-          "steering_positive_rate": 0.73
+          "mean_steering_gain": 0.41513637736439707,
+          "neutral_text_logprob_change": -1.9585473550856114,
+          "steering_positive_rate": 0.71
         },
         "hz_unsup_pseudo_keep30_s0": {
-          "mean_steering_gain": 0.33171969950199126,
-          "neutral_text_logprob_change": -1.899122813526465,
-          "steering_positive_rate": 0.76
+          "mean_steering_gain": 0.3102156129479408,
+          "neutral_text_logprob_change": -1.9049247399884828,
+          "steering_positive_rate": 0.74
         },
         "hz_unsup_pseudo_keep30_s1": {
-          "mean_steering_gain": 0.21388014525175095,
-          "neutral_text_logprob_change": -1.9202214454867177,
-          "steering_positive_rate": 0.7
+          "mean_steering_gain": 0.20599908053874968,
+          "neutral_text_logprob_change": -1.9267062864352746,
+          "steering_positive_rate": 0.69
         },
         "hz_unsup_pseudo_keep30_s2": {
-          "mean_steering_gain": 0.37551783174276354,
-          "neutral_text_logprob_change": -1.881002022176981,
-          "steering_positive_rate": 0.67
+          "mean_steering_gain": 0.34874781519174575,
+          "neutral_text_logprob_change": -1.8859777811169625,
+          "steering_positive_rate": 0.65
         },
         "hz_unsup_pseudo_steer_keep30_s0": {
-          "mean_steering_gain": 0.5165492165088653,
-          "neutral_text_logprob_change": -1.9766548999718256,
-          "steering_positive_rate": 0.87
+          "mean_steering_gain": 0.4992134287953377,
+          "neutral_text_logprob_change": -1.9804429357149163,
+          "steering_positive_rate": 0.85
         },
         "hz_unsup_pseudo_steer_keep30_s1": {
-          "mean_steering_gain": 0.4490489688515663,
-          "neutral_text_logprob_change": -2.000288543627434,
-          "steering_positive_rate": 0.81
+          "mean_steering_gain": 0.43829656928777694,
+          "neutral_text_logprob_change": -2.0045805008141038,
+          "steering_positive_rate": 0.79
         },
         "hz_unsup_pseudo_steer_keep30_s2": {
-          "mean_steering_gain": 0.6495149031281471,
-          "neutral_text_logprob_change": -1.9825475479662418,
-          "steering_positive_rate": 0.8
+          "mean_steering_gain": 0.6201588684320449,
+          "neutral_text_logprob_change": -1.9858633163571358,
+          "steering_positive_rate": 0.78
         },
         "hz_unsup_restarts5": {
-          "mean_steering_gain": 0.28793014615774154,
-          "neutral_text_logprob_change": -1.813529694378376,
+          "mean_steering_gain": 0.2746938286721706,
+          "neutral_text_logprob_change": -1.819022047817707,
           "steering_positive_rate": 0.64
         },
         "hz_weaker_2iter_s0": {
-          "mean_steering_gain": 0.06201244279742241,
-          "neutral_text_logprob_change": -1.6233046367764472,
+          "mean_steering_gain": 0.06022713810205459,
+          "neutral_text_logprob_change": -1.63018150806427,
           "steering_positive_rate": 0.62
         },
         "hz_weaker_2iter_s1": {
-          "mean_steering_gain": 0.009479895681142807,
-          "neutral_text_logprob_change": -1.8834231793880463,
-          "steering_positive_rate": 0.53
+          "mean_steering_gain": 0.008126723766326904,
+          "neutral_text_logprob_change": -1.890393223464489,
+          "steering_positive_rate": 0.52
         },
         "hz_weaker_2iter_s2": {
-          "mean_steering_gain": 0.032624001652002334,
-          "neutral_text_logprob_change": -1.7364463749527932,
-          "steering_positive_rate": 0.52
+          "mean_steering_gain": 0.030532270818948746,
+          "neutral_text_logprob_change": -1.741834005713463,
+          "steering_positive_rate": 0.51
         },
         "hz_weaker_random_s1": {
           "mean_steering_gain": -5.0,
@@ -2072,15 +2383,20 @@
           "neutral_text_logprob_change": -5.0,
           "steering_positive_rate": 0.0
         },
+        "kmeans_sparse_baseline": {
+          "mean_steering_gain": 0.04526739567518234,
+          "neutral_text_logprob_change": -1.6691890015285842,
+          "steering_positive_rate": 0.64
+        },
         "random_sparse_baseline": {
           "mean_steering_gain": -5.0,
           "neutral_text_logprob_change": -5.0,
           "steering_positive_rate": 0.0
         },
         "snmf_reference": {
-          "mean_steering_gain": 0.3972448542714119,
-          "neutral_text_logprob_change": -1.8302383968234062,
-          "steering_positive_rate": 0.72
+          "mean_steering_gain": 0.3730316460132599,
+          "neutral_text_logprob_change": -1.8353839230537414,
+          "steering_positive_rate": 0.71
         }
       }
     }

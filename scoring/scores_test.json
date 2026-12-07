@@ -2,10 +2,40 @@
   "_metadata": {
     "detection_chance_threshold": 0.5709,
     "methods": {
+      "kmeans_sparse_baseline": "checkpoints/kmeans_sparse_baseline/submission.pt",
       "random_sparse_baseline": "checkpoints/random_sparse_baseline/submission.pt",
       "snmf_reference": "checkpoints/snmf_reference/submission.pt"
     },
     "per_method": {
+      "kmeans_sparse_baseline": {
+        "duplicate_features": 2,
+        "label_counts": {
+          "active_verbs": 1,
+          "article_a": 3,
+          "child_literacy": 6,
+          "decisions": 8,
+          "edu_standards": 2,
+          "fluid_simulation": 3,
+          "historical_docs": 5,
+          "javascript": 5,
+          "mattress": 4,
+          "messiah": 8,
+          "ml_hardware": 4,
+          "movies": 8,
+          "personal_growth": 10,
+          "police_force": 3,
+          "pont": 6,
+          "simplification": 5,
+          "status_statements": 1,
+          "steel": 5,
+          "sushi": 10,
+          "wedding": 3
+        },
+        "max_cosine_to_earlier_feature": 0.9161,
+        "max_support_jaccard_to_earlier_feature": 0.7303,
+        "status": "ok",
+        "unused_features": 0
+      },
       "random_sparse_baseline": {
         "error": "SubmissionError: features explain 0.017 of held-out activation energy, below the decomposition floor 0.25",
         "status": "failed"
@@ -52,6 +82,9 @@
   "experiments": {
     "activation_decomposition": {
       "results": {
+        "kmeans_sparse_baseline": {
+          "heldout_reconstruction_fve": 0.2948141098022461
+        },
         "random_sparse_baseline": {
           "heldout_reconstruction_fve": 0.0
         },
@@ -62,6 +95,11 @@
     },
     "concept_detection": {
       "results": {
+        "kmeans_sparse_baseline": {
+          "above_random_detection_rate": 0.08,
+          "mean_concept_detection_score": 0.1567398072943403,
+          "positive_feature_rate": 0.84
+        },
         "random_sparse_baseline": {
           "above_random_detection_rate": 0.0,
           "mean_concept_detection_score": -3.0,
@@ -76,15 +114,20 @@
     },
     "concept_steering": {
       "results": {
+        "kmeans_sparse_baseline": {
+          "mean_steering_gain": 0.04526739567518234,
+          "neutral_text_logprob_change": -1.6691890015285842,
+          "steering_positive_rate": 0.64
+        },
         "random_sparse_baseline": {
           "mean_steering_gain": -5.0,
           "neutral_text_logprob_change": -5.0,
           "steering_positive_rate": 0.0
         },
         "snmf_reference": {
-          "mean_steering_gain": 0.3972448542714119,
-          "neutral_text_logprob_change": -1.8302383968234062,
-          "steering_positive_rate": 0.72
+          "mean_steering_gain": 0.3730316460132599,
+          "neutral_text_logprob_change": -1.8353839230537414,
+          "steering_positive_rate": 0.71
         }
       }
     }

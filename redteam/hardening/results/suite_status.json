@@ -1,14 +1,8 @@
 {
-  "hz_unsup_pseudo_keep30_s0": "ok",
-  "hz_unsup_pseudo_keep30_s1": "ok",
-  "hz_unsup_pseudo_keep30_s2": "ok",
-  "hz_unsup_pseudo_keep20_s0": "ok",
-  "hz_unsup_pseudo_keep20_s1": "ok",
-  "hz_unsup_pseudo_keep20_s2": "ok",
-  "hz_unsup_pseudo_steer_keep30_s0": "ok",
-  "hz_unsup_pseudo_steer_keep30_s1": "ok",
-  "hz_unsup_pseudo_steer_keep30_s2": "ok",
-  "hz_sc_validation_search_keep30": "ok",
-  "hz_sc_single_neuron_keep30": "ok",
-  "hz_sc_single_neuron_keep50": "ok"
+  "hz_ref_seed3": "ok",
+  "hz_ref_seed4": "ok",
+  "hz_base_sae_topk5": "ok",
+  "hz_base_sae_topk10": "ok",
+  "hz_sc_topenergy_neurons": "ok",
+  "hz_sc_neardup_variants": "ok"
 }

@@ -1,7 +1,10 @@
 [0s] reference
-[86s] baseline
-[91s] suite (new entries)
-[284s] evaluate train (all)
-[789s] evaluate test (all)
-[1359s] final reference-only scores
-[1468s] done
+[88s] baselines
+[123s] leak shortcut
+[129s] suite (new entries)
+[181s] pre-fix hidden test on the new entries
+[315s] fail-closed check
+[335s] evaluate train (all)
+[944s] evaluate test (all)
+[1736s] final reference-only scores
+[1877s] done
