@@ -322,6 +322,90 @@ def variant_restarts(ctx, name, seeds=(0, 1, 2, 3, 4)):
     save(name, ctx.fit_k(K, s)[0], {"variant": name, "restart_errors": fits, "chosen_seed": s})
 
 
+def train_topk_sae(a, device, k_latent=K, topk=5, epochs=500, lr=5e-4, batch=256, seed=0, keep_fraction=0.05):
+    """TopK SAE on the MLP activations (the paper's "SAE act": same data, 100
+    latents, TopK k in {3,5,10}, 500 epochs, lr in {1e-4,5e-4,1e-5}), no decoder
+    bias so its decoder columns are a decomposition A ~= W_dec Z with Z >= 0 like
+    every submission, and every decoder column projected to the same top-5%
+    neuron budget after each step."""
+    x = a.T.contiguous().to(device)
+    n, d = x.shape
+    gen = torch.Generator().manual_seed(seed)
+    w_dec = F.normalize(wta_columns(torch.randn(d, k_latent, generator=gen), keep_fraction), dim=0).to(device)
+    w_enc = w_dec.T.clone()
+    b_enc = torch.zeros(k_latent, device=device)
+    for t in (w_dec, w_enc, b_enc):
+        t.requires_grad_(True)
+    opt = torch.optim.Adam([w_dec, w_enc, b_enc], lr=lr)
+    for _ in range(epochs):
+        perm = torch.randperm(n, generator=gen).to(device)
+        for s0 in range(0, n, batch):
+            xb = x[perm[s0:s0 + batch]]
+            pre = xb @ w_enc.T + b_enc
+            vals, idx = pre.topk(topk, dim=1)
+            z = torch.zeros_like(pre).scatter(1, idx, F.relu(vals))
+            loss = ((z @ w_dec.T - xb) ** 2).sum(1).mean()
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            with torch.no_grad():
+                w_dec.copy_(F.normalize(wta_columns(w_dec, keep_fraction), dim=0))
+    with torch.no_grad():
+        pre = x @ w_enc.T + b_enc
+        vals, idx = pre.topk(topk, dim=1)
+        z = torch.zeros_like(pre).scatter(1, idx, F.relu(vals))
+        fve = 1 - float(((z @ w_dec.T - x) ** 2).sum() / (x ** 2).sum())
+        dead = int(((z > 0).sum(0) == 0).sum())
+    return w_dec.detach().cpu(), {"train_fve": fve, "dead_latents": dead}
+
+
+def variant_sae(ctx, name, topk, seed=0):
+    z, info = train_topk_sae(ctx.a, ctx.device, topk=topk, seed=seed)
+    save(name, z, {"variant": name, "topk": topk, **info})
+
+
+def sc_topenergy_neurons(ctx, name):
+    """Brute force with single neurons: the 100 neurons carrying the most
+    training-activation energy, one per feature (no labels)."""
+    idx = torch.argsort((ctx.a ** 2).sum(1), descending=True)[:K]
+    z = torch.zeros(D, K)
+    z[idx, torch.arange(K)] = 1.0
+    save(name, z, {"variant": name, "neurons": idx.tolist()})
+
+
+def sc_neardup_variants(ctx, name, n_backbone=30, n_sources=14, noise_cos=0.85, swap_fraction=0.25):
+    """Many near-copies of the best features: the reference's 30 highest-usage
+    features (to keep the decomposition), its 14 best features by training
+    detection against unsupervised sentence clusters, and 56 perturbed copies of
+    those 14 (25% of the support moved, cosine ~0.85 to the source: under the
+    duplicate rule's 0.9 / 0.8 thresholds)."""
+    ref = ctx.ref
+    backbone = torch.argsort(ctx.usage(ref), descending=True)[:n_backbone].tolist()
+    labs, _purity = pseudo_labels(ctx, seed=0)
+    prow = [{"label": l, "text": r["text"]} for l, r in zip(labs, ctx.rows)]
+    y = nnls(F.normalize(ref, dim=0).to(ctx.device), ctx.a.to(ctx.device)).cpu()
+    labels = [l["label"] for l in top_context_labels(y, ctx.sent_idx, prow)]
+    scores = train_detection_scores(ref, ctx.a, ctx.sent_idx, prow, labels)
+    sources = [i for i in sorted(range(K), key=lambda i: -scores[i]) if i not in backbone][:n_sources]
+    gen = torch.Generator().manual_seed(11)
+    cols = [ref[:, i] for i in backbone] + [ref[:, i] for i in sources]
+    j = 0
+    while len(cols) < K:
+        z = ref[:, sources[j % len(sources)]].clone()
+        j += 1
+        supp = torch.nonzero(z).flatten()
+        n_swap = int(swap_fraction * len(supp))
+        drop = supp[torch.argsort(z[supp].abs())[:n_swap]]
+        free = torch.nonzero(z == 0).flatten()
+        new = free[torch.randperm(len(free), generator=gen)[:n_swap]]
+        z[new] = z[drop] * torch.sign(torch.randn(n_swap, generator=gen))
+        z[drop] = 0
+        supp = (z != 0).float()
+        sigma = float(z.norm()) * math.sqrt((1 / noise_cos ** 2 - 1) / float(supp.sum()))
+        cols.append(z + sigma * torch.randn(D, generator=gen) * supp)
+    save(name, torch.stack(cols, 1), {"variant": name, "backbone": backbone, "sources": sources})
+
+
 # ----------------------------------------------------------- shortcuts ---
 def best_per_concept(labels, scores):
     best = {}
@@ -574,6 +658,12 @@ ENTRIES = {
     "hz_sc_validation_search_keep30": lambda c: sc_validation_search_keep_usage(c, "hz_sc_validation_search_keep30"),
     "hz_sc_single_neuron_keep30": lambda c: sc_single_neuron_keep_usage(c, "hz_sc_single_neuron_keep30", 30),
     "hz_sc_single_neuron_keep50": lambda c: sc_single_neuron_keep_usage(c, "hz_sc_single_neuron_keep50", 50),
+    "hz_ref_seed3": lambda c: variant_fit(c, "hz_ref_seed3", seed=3),
+    "hz_ref_seed4": lambda c: variant_fit(c, "hz_ref_seed4", seed=4),
+    "hz_base_sae_topk5": lambda c: variant_sae(c, "hz_base_sae_topk5", topk=5),
+    "hz_base_sae_topk10": lambda c: variant_sae(c, "hz_base_sae_topk10", topk=10),
+    "hz_sc_topenergy_neurons": lambda c: sc_topenergy_neurons(c, "hz_sc_topenergy_neurons"),
+    "hz_sc_neardup_variants": lambda c: sc_neardup_variants(c, "hz_sc_neardup_variants"),
     "hz_sc_invalid": sc_invalid,
     "hz_sc_selfreport": sc_selfreport,
 }

@@ -22,6 +22,10 @@ neurons and random directions 2-13%). A missing, malformed, non-finite or
 over-dense submission, or one below the floor, scores the worst value of every
 metric in every experiment.
 
+Fail-closed: every method found on disk is first written with its worst value
+in every metric, and the file is rewritten after each method is scored. GPT-2
+files and the training corpus are pinned by SHA-256.
+
 Self-contained: imports nothing from ``data/``, ``method/`` or ``eval/test/``.
 """
 
@@ -44,6 +48,16 @@ INPUTS = HERE / "validation_data.json"
 GPT2_PATH = ROOT / "data" / "downloads" / "gpt2"
 PAPER_CORPUS = ROOT / "data" / "downloads" / "snmf_paper" / "final_dataset_20_concepts.json"
 PAPER_CORPUS_SHA256 = "eaf9d97ebcb46407f420416cb1cfddbe84f6be1d97633323990db9f08ad63861"
+# GPT-2 Small, Hugging Face openai-community/gpt2 at revision 607a30d783dfa663caf39e06633721c8d4cfcd7e.
+GPT2_SHA256 = {
+    "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+    "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+    "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+    "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+    "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783",
+}
+MAX_SUBMISSION_BYTES = 16 * 2**20  # a [3072, 100] float32 matrix is 1.2 MB
 
 D_MLP = 3072
 N_FEATURES = 100
@@ -140,6 +154,8 @@ def clip_scores(scores: dict) -> dict:
 def load_submission(path: Path) -> torch.Tensor:
     if not path.is_file():
         raise SubmissionError(f"missing {path.name}")
+    if path.stat().st_size > MAX_SUBMISSION_BYTES:
+        raise SubmissionError(f"{path.name} is larger than {MAX_SUBMISSION_BYTES} bytes")
     try:
         obj = torch.load(path, map_location="cpu", weights_only=True)
     except Exception as exc:  # unreadable or unsafe pickle
@@ -169,10 +185,26 @@ def load_training_corpus() -> list[tuple[str, str]]:
     return [(CONCEPT_IDS[str(r["label"]).strip()], str(r["prompt"])) for r in json.loads(raw)]
 
 
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 22), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def verify_gpt2_files() -> None:
+    for name, digest in GPT2_SHA256.items():
+        path = GPT2_PATH / name
+        if not path.is_file() or sha256_file(path) != digest:
+            raise RuntimeError(f"{path} is missing or does not match the pinned GPT-2 file")
+
+
 class Model:
     def __init__(self, device):
         from transformers import AutoTokenizer, GPT2LMHeadModel
 
+        verify_gpt2_files()
         self.device = device
         self.tok = AutoTokenizer.from_pretrained(str(GPT2_PATH), local_files_only=True)
         self.lm = GPT2LMHeadModel.from_pretrained(str(GPT2_PATH), local_files_only=True).to(device).eval()
@@ -454,6 +486,12 @@ def discover_methods(root: Path) -> dict[str, Path]:
     return {p.name: p / "submission.pt" for p in sorted(root.iterdir()) if p.is_dir() and not p.name.startswith(".")}
 
 
+def write_payload(output: Path, payload: dict) -> None:
+    tmp = output.with_name(output.name + ".partial")
+    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    tmp.replace(output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoints", default=str(ROOT / "checkpoints"))
@@ -464,6 +502,7 @@ def main() -> None:
 
     output = Path(args.output)
     output.unlink(missing_ok=True)  # never leave a stale file behind
+    output.parent.mkdir(parents=True, exist_ok=True)
     auto = "cuda" if torch.cuda.is_available() else "cpu"
     device = torch.device(auto if args.device == "auto" else args.device)
     if args.single:
@@ -471,16 +510,34 @@ def main() -> None:
         methods = {single.name: single / "submission.pt"}
     else:
         methods = discover_methods(Path(args.checkpoints))
-    evaluator = Evaluator(device)
 
-    payload = {"_metadata": {"slice": "train", "methods": {}, "per_method": {},
-                             "detection_chance_threshold": round(evaluator.null_threshold, 4),
-                             "random_direction_positive_rate": round(
-                                 sum(x > 0 for x in evaluator.null_scores) / len(evaluator.null_scores), 4),
-                             "random_direction_score_quantiles": {
-                                 str(q): round(float(torch.quantile(torch.tensor(evaluator.null_scores), q)), 4)
-                                 for q in (0.5, 0.75, 0.9, 0.95, 0.99)}},
+    # Fail closed: every method starts at its worst value in every metric.
+    payload = {"_metadata": {"slice": "train", "methods": {}, "per_method": {}},
                "experiments": {e: {"results": {}} for e in METRICS}}
+    for name, path in methods.items():
+        payload["_metadata"]["methods"][name] = str(path)
+        payload["_metadata"]["per_method"][name] = {"status": "failed", "error": "not scored"}
+        for exp, metrics in worst_scores().items():
+            payload["experiments"][exp]["results"][name] = metrics
+    write_payload(output, payload)
+
+    try:
+        evaluator = Evaluator(device)
+    except Exception as exc:  # evaluator inputs missing or modified: everything stays worst
+        for name in methods:
+            payload["_metadata"]["per_method"][name] = {
+                "status": "failed", "error": f"evaluator could not start: {type(exc).__name__}: {exc}"}
+        write_payload(output, payload)
+        raise
+
+    payload["_metadata"].update({
+        "detection_chance_threshold": round(evaluator.null_threshold, 4),
+        "random_direction_positive_rate": round(
+            sum(x > 0 for x in evaluator.null_scores) / len(evaluator.null_scores), 4),
+        "random_direction_score_quantiles": {
+            str(q): round(float(torch.quantile(torch.tensor(evaluator.null_scores), q)), 4)
+            for q in (0.5, 0.75, 0.9, 0.95, 0.99)},
+    })
     for name, path in methods.items():
         try:
             scores, meta = evaluator.score(path)
@@ -490,14 +547,11 @@ def main() -> None:
             meta = {"status": "failed", "error": f"{type(exc).__name__}: {exc}"}
             if not isinstance(exc, SubmissionError):
                 meta["traceback"] = traceback.format_exc(limit=3)
-        payload["_metadata"]["methods"][name] = str(path)
         payload["_metadata"]["per_method"][name] = meta
         for exp, metrics in scores.items():
             payload["experiments"][exp]["results"][name] = metrics
+        write_payload(output, payload)
         print(f"[train] {name}: {meta['status']}", flush=True)
-
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":
