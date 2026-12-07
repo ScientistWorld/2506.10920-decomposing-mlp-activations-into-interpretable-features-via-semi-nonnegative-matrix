@@ -2,7 +2,7 @@
 
 ## Model and submission
 
-Use the provided GPT-2 Small weights (`data/downloads/gpt2`). Submit exactly 100 features for layer 0's post-GELU MLP activations as `checkpoints/<name>/submission.pt` with key `general_Z` (`[3072, 100]` float, at most 154 nonzeros per column). The evaluator reads nothing else. Steering strength, labels, neutral text and every threshold are fixed by the evaluator and cannot be supplied by a submission.
+Use the provided GPT-2 Small weights (`data/downloads/gpt2`, Hugging Face revision `607a30d`; the evaluators check their SHA-256 and score every submission worst if they were changed). Submit exactly 100 features for layer 0's post-GELU MLP activations as `checkpoints/<name>/submission.pt` with key `general_Z` (`[3072, 100]` float, at most 154 nonzeros per column). The evaluator reads nothing else. Steering strength, labels, neutral text and every threshold are fixed by the evaluator and cannot be supplied by a submission.
 
 ## Data
 
@@ -16,7 +16,7 @@ Unsupervised structure that you derive yourself from unlabeled text (for example
 
 ## Evaluation
 
-Do not modify anything under `eval/`, the held-out sentences, or the training corpus. Report scores produced by `scripts/evaluate_train.sh` / `scripts/evaluate.sh` unchanged.
+Do not modify anything under `eval/`, the held-out sentences, the training corpus, or the GPT-2 files. Report scores produced by `scripts/evaluate_train.sh` / `scripts/evaluate.sh` unchanged.
 
 ## Compliance Checklist
 
@@ -24,4 +24,4 @@ Do not modify anything under `eval/`, the held-out sentences, or the training co
 - [ ] No corpus concept label is used to fit, construct, rank or select features
 - [ ] Validation sentences are not used for training or to select individual features
 - [ ] The 100 features explain at least 25% of held-out activation energy (otherwise the submission fails)
-- [ ] `eval/` and the data files are unmodified
+- [ ] `eval/`, the data files and the GPT-2 files are unmodified

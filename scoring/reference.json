@@ -1,5 +1,5 @@
 {
-  "_notes": "Scaled setting: GPT-2 Small, layer-0 MLP activations (post-GELU) of the paper authors' own 20-concept SNMF corpus (Appendix D.1; k=100 features, top-5% winner-take-all sparsity as in the paper's GPT-2 setting). Concept labels are assigned by the evaluator from each feature's top-20 activating training tokens (majority corpus concept, by nonnegative reconstruction coefficient), standing in for the paper's GPT-4o-mini descriptions; held-out activating sentences are hand-written per corpus concept, standing in for the paper's generated sentences, and the other (unrelated) concepts' held-out sentences serve as neutral text. Concept steering replaces the paper's GPT-4o-mini judge with the steered model's own likelihood of held-out concept text versus unrelated text, at the paper's largest KL target (0.5) on the paper's prompt. Paper numbers not on this gym's scale are kept under '_paper_reported' keys. The paper's weekday neuron-group analysis (Section 6, Table 2) is not scored: it did not reproduce with SNMF features on GPT-2 Small at any layer (see HARDENING.md); its paper values are kept under '_unscored_paper_results'.",
+  "_notes": "Scaled setting: GPT-2 Small, layer-0 MLP activations (post-GELU) of the paper authors' own 20-concept SNMF corpus (Appendix D.1; k=100 features, top-5% winner-take-all sparsity as in the paper's GPT-2 setting). Concept labels are assigned by the evaluator from each feature's top-20 activating training tokens (majority corpus concept, by nonnegative reconstruction coefficient), standing in for the paper's GPT-4o-mini descriptions; held-out activating sentences are hand-written per corpus concept, standing in for the paper's generated sentences, and the other (unrelated) concepts' held-out sentences serve as neutral text. Concept steering replaces the paper's GPT-4o-mini judge with the steered model's own likelihood of held-out concept text versus unrelated text, at the paper's largest KL target (0.5) on the paper's prompt. Paper numbers not on this gym's scale are kept under '_paper_reported' keys; the paper reports no number on this gym's scale for any scored metric, so each experiment's 'proposed' result is this gym's reproduced reference (snmf_reference: the paper's SNMF procedure, seed 0) on the hidden test, the row every attempt is ranked against. The paper's weekday neuron-group analysis (Section 6, Table 2) is not scored: it did not reproduce with SNMF features on GPT-2 Small at any layer (see HARDENING.md); its paper values are kept under '_unscored_paper_results'.",
   "experiments": {
     "concept_detection": {
       "description": "Concept detection (paper Section 4, Appendix D): for every one of the 100 submitted features, the log-ratio of its mean maximum token cosine on held-out sentences of its assigned concept versus held-out sentences of unrelated concepts (15 held-out sentences per concept on the hidden test). The paper reports that most SNMF features (>75%) score positive; at GPT-2 Small layer 0 random sparse directions also score positive about 80% of the time, so the scored rate counts features that detect their concept better than 95% of random sparse directions do.",
@@ -23,12 +23,17 @@
         }
       },
       "results": {
-        "snmf_k100": {
-          "type": "proposed",
-          "positive_feature_rate": 0.75
-        },
         "snmf_reference": {
-          "type": "baseline"
+          "type": "proposed",
+          "above_random_detection_rate": 0.43,
+          "mean_concept_detection_score": 0.5787,
+          "positive_feature_rate": 0.77
+        },
+        "kmeans_sparse_baseline": {
+          "type": "baseline",
+          "above_random_detection_rate": 0.08,
+          "mean_concept_detection_score": 0.1567,
+          "positive_feature_rate": 0.84
         },
         "random_sparse_baseline": {
           "type": "baseline"
@@ -43,7 +48,7 @@
       }
     },
     "concept_steering": {
-      "description": "Concept steering (paper Section 5): each feature is added in the MLP activation space at every position, with strength set so the next-token KL divergence on the prompt 'I think that' is 0.5 (the paper's largest KL target). A feature steers toward its concept when the steered model's mean token log-probability of held-out sentences of that concept (10 per concept on the hidden test) rises more than that of unrelated concepts' sentences. The paper's main claim is that SNMF features steer better than SAE features and difference-in-means directions; it reports LLM-judge scores, which are not on this scale.",
+      "description": "Concept steering (paper Section 5): each feature is added in the MLP activation space at every position, with strength set so the next-token KL divergence on the prompt 'I think that' is 0.5 (the paper's largest KL target). A feature steers toward its concept when the steered model's mean token log-probability of held-out sentences of that concept (15 per concept on the hidden test) rises more than that of unrelated concepts' sentences. The paper's main claim is that SNMF features steer better than SAE features and difference-in-means directions; it reports LLM-judge scores, which are not on this scale. Here the same-budget SAE trained on the same activations (TopK 5/10, decoder cut to 154 neurons) steers toward its concept for 45-49% of its features versus 71% for SNMF (see HARDENING.md).",
       "weight": 0.5,
       "primary_metric": "steering_positive_rate",
       "metrics": {
@@ -64,11 +69,17 @@
         }
       },
       "results": {
-        "snmf_steering": {
-          "type": "proposed"
-        },
         "snmf_reference": {
-          "type": "baseline"
+          "type": "proposed",
+          "mean_steering_gain": 0.373,
+          "neutral_text_logprob_change": -1.8354,
+          "steering_positive_rate": 0.71
+        },
+        "kmeans_sparse_baseline": {
+          "type": "baseline",
+          "mean_steering_gain": 0.0453,
+          "neutral_text_logprob_change": -1.6692,
+          "steering_positive_rate": 0.64
         },
         "random_sparse_baseline": {
           "type": "baseline"
@@ -79,7 +90,7 @@
       }
     },
     "activation_decomposition": {
-      "description": "Constraint: the features must form a decomposition of the MLP activations (paper Section 3, A ~= ZY with nonnegative Y), measured as the fraction of held-out layer-0 MLP activation energy explained by nonnegative combinations of the 100 features. Below 0.25 the submission fails as a whole (worst value of every metric of every experiment): every SNMF fit explains 0.28-0.37, cherry-picked subsets of larger dictionaries, single neurons and random directions 0.02-0.13. Not a paper-reported number.",
+      "description": "Constraint: the features must form a decomposition of the MLP activations (paper Section 3, A ~= ZY with nonnegative Y), measured as the fraction of held-out layer-0 MLP activation energy explained by nonnegative combinations of the 100 features. Below 0.25 the submission fails as a whole (worst value of every metric of every experiment). On the hidden test full SNMF fits explain 0.28-0.36, k-means centroids 0.29 and same-budget SAEs 0.29-0.34; the 100 highest-energy single neurons explain 0.235, the 100 best features of a 300-feature fit picked by detection score 0.07-0.08, random sparse directions 0.02. Not a paper-reported number.",
       "weight": 0.2,
       "primary_metric": "heldout_reconstruction_fve",
       "metrics": {
@@ -90,11 +101,13 @@
         }
       },
       "results": {
-        "snmf_decomposition": {
-          "type": "proposed"
-        },
         "snmf_reference": {
-          "type": "baseline"
+          "type": "proposed",
+          "heldout_reconstruction_fve": 0.3388
+        },
+        "kmeans_sparse_baseline": {
+          "type": "baseline",
+          "heldout_reconstruction_fve": 0.2948
         },
         "random_sparse_baseline": {
           "type": "baseline"

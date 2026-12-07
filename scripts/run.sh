@@ -1,7 +1,7 @@
 #!/bin/bash
-# Final hardening job: see redteam/hardening/run_final.sh (reruns the
-# reference and baselines from the final code, then scores every saved
-# variant and shortcut with the final evaluators).
+# Reproduce the reference end to end: the paper's method (SNMF, seed 0), both
+# baselines, and both evaluation slices. (The final hardening job that produced
+# HARDENING.md's numbers is redteam/hardening/run_final.sh.)
 set -e
 cd /home/user
-bash redteam/hardening/run_final.sh
+bash scripts/reproduce.sh

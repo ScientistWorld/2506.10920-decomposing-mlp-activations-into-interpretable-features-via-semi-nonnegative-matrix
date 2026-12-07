@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final hardening: rerun reference + random/k-means baselines from final code; build leaked-test-selection shortcut, fit new suite entries (seeds 3-4, SAE-act, top-energy neurons, near-duplicate variants); pre-fix test on new entries; fail-closed check; rescore all saved variants with final evaluators; reference-only score files."
+notes: "Final hardening: closed per-feature hidden-test leak (+2.26 shortcut), fail-closed evaluators with pinned GPT-2, steering on all 15 test sentences, k-means baseline; better variant +0.63..+1.20 over reference, weaker/SAE/k-means far below; validate.py passes. See HARDENING.md."

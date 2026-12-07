@@ -53,3 +53,9 @@
 - Final verification found a scoring-completeness gap in the default artifact evaluator: several nonzero-coefficient metrics were computable from saved outputs but omitted from `scores.json`.
 - Updated `eval/evaluate_outputs.py` and regenerated `scoring/scores.json` so concept margins, label coverage, and weekday selectivity gap are scored.
 - Re-ran `python3 validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.
+
+### [2026-12-07] - core_claim_plus
+- Final hardening round (`HARDENING.md`). The reproduction holds in the paper's direction on the redesigned gym:
+  - concept detection: 77% of features positive (paper >75%), 43% above the random-direction chance level;
+  - concept steering beats a same-budget SAE trained on the same activations: 0.71 vs 0.45–0.49 positive, 0.37 vs −0.10 to 0.06 nats/token.
+- The weekday neuron-group claim remains unreproduced and unscored.

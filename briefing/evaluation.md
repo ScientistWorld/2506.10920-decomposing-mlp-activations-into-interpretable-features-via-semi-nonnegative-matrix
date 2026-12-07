@@ -24,12 +24,14 @@ The evaluator, not the method, assigns each feature a concept. It fits nonnegati
 
 ## Failure
 
-A missing, unreadable or malformed submission, the wrong shape, non-finite values, a column with more than 154 nonzeros or none, or held-out explained energy below 0.25 scores the worst value of every metric of every experiment.
+A missing, unreadable, oversized (over 16 MB) or malformed submission, the wrong shape, non-finite values, a column with more than 154 nonzeros or none, or held-out explained energy below 0.25 scores the worst value of every metric of every experiment. The evaluators fail closed: every directory under `checkpoints/` is first written with its worst values, and the file is rewritten as each one is scored, so a crash leaves worst values rather than a missing entry. The GPT-2 files and the training corpus are pinned by SHA-256; if they do not match, every submission scores its worst values.
 
 ## Slices
 
-`bash scripts/evaluate_train.sh` scores every directory under `checkpoints/` on the visible validation sentences (`eval/train/validation_data.json`: 8 per concept, all used for steering) and writes `scoring/scores_train.json`. `bash scripts/evaluate.sh checkpoints/<name>` scores one directory on the same slice into `scoring/scores.json`. The hidden test applies the same procedure to held-out sentences that are never shipped (15 per concept, the first 10 used for steering) and writes `scoring/scores_test.json`. Both slices use the same training corpus for labelling.
+`bash scripts/evaluate_train.sh` scores every directory under `checkpoints/` on the visible validation sentences (`eval/train/validation_data.json`: 8 per concept, all used for steering) and writes `scoring/scores_train.json`. `bash scripts/evaluate.sh checkpoints/<name>` scores one directory on the same slice into `scoring/scores.json`. The hidden test applies the same procedure to held-out sentences that are never shipped (15 per concept, all used for detection and steering, plus 30 unrelated sentences for reconstruction) and writes `scoring/scores_test.json`, with aggregate numbers only (no per-feature values). Both slices use the same training corpus for labelling.
 
 ## Baselines
 
-`checkpoints/random_sparse_baseline` (from `bash scripts/baseline.sh`) submits random sparse directions with the same shape and sparsity budget. It is far below the reference on every scored experiment and fails the decomposition floor.
+`bash scripts/baseline.sh` writes two baselines with the same shape and sparsity budget:
+- `checkpoints/random_sparse_baseline`: random sparse directions. They fail the decomposition floor (0.02 explained energy).
+- `checkpoints/kmeans_sparse_baseline`: k-means centroids of the training-token activations, each cut to its 154 largest neurons. They pass the floor (0.29). On the hidden test, 8% of features are above the detection chance level (reference 43%), and the mean steering gain is 0.05 nats per token (reference 0.37).

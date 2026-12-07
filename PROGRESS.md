@@ -1,5 +1,23 @@
 # Progress
 
+## Current state (final hardening, 2026-12-07)
+
+The gym was redesigned in iteration 11 and hardened again in the final round. See `HARDENING.md`. The log below this section records the earlier reproduction iterations and describes an evaluation design that no longer exists: self-reported artifact scores, scored weekday interventions, and a public test slice.
+- **What a submission is.** A `[3072, 100]` feature matrix for GPT-2 Small layer 0. The evaluators recompute every scored number with GPT-2.
+- **What is scored:**
+  - concept detection on hidden held-out sentences, against a random-direction chance level;
+  - KL-calibrated concept steering;
+  - held-out activation decomposition, with a 0.25 floor.
+- **Hidden-test reference (SNMF, seed 0):**
+  - above-chance detection 0.43;
+  - steering positive rate 0.71, mean gain 0.373;
+  - explained energy 0.339.
+- **Baselines:**
+  - k-means: 0.08 / 0.64 / 0.045 / 0.295;
+  - random sparse directions: fail the floor.
+- **A better unsupervised selection variant** scores +0.63 to +1.20 rank-proxy units above the reference. Reference seeds 1–4 score −0.24 to −0.81.
+- **Not reproduced:** the weekday neuron-group claim (paper Section 6).
+
 ## What Works
 
 - Paper analysis is complete for the core method and appendix SNMF update rules.
