@@ -1,30 +1,118 @@
 {
+  "_metadata": {
+    "methods": {
+      "snmf_reference": "checkpoints/snmf_reference/submission.pt"
+    },
+    "per_method": {
+      "snmf_reference": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 2,
+            "child_literacy": 8,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 5,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 5,
+            "ml_hardware": 4,
+            "movies": 6,
+            "personal_growth": 9,
+            "police_force": 2,
+            "pont": 5,
+            "simplification": 6,
+            "steel": 6,
+            "sushi": 8,
+            "wedding": 3
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 1,
+            "child_literacy": 5,
+            "decisions": 5,
+            "edu_standards": 3,
+            "fluid_simulation": 3,
+            "historical_docs": 3,
+            "javascript": 4,
+            "mattress": 5,
+            "messiah": 3,
+            "ml_hardware": 4,
+            "movies": 5,
+            "personal_growth": 9,
+            "police_force": 2,
+            "pont": 4,
+            "simplification": 2,
+            "status_statements": 0,
+            "steel": 4,
+            "sushi": 7,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.27671194076538086,
+          "selected_weekday_features": {
+            "friday": 2,
+            "monday": 71,
+            "saturday": 66,
+            "sunday": 71,
+            "thursday": 41,
+            "tuesday": 25,
+            "wednesday": 8
+          },
+          "weekday_detection_scores": {
+            "friday": 0.821,
+            "monday": 5.1044,
+            "saturday": 5.9772,
+            "sunday": 5.3764,
+            "thursday": 7.3215,
+            "tuesday": 1.9381,
+            "wednesday": 0.8527
+          }
+        }
+      }
+    },
+    "slice": "train"
+  },
   "experiments": {
-    "concept_detection_positive_rate": {
+    "concept_detection": {
       "results": {
-        "snmf_k100": {
-          "feature_count": 100,
-          "mean_activation_neutral_gap": 0.03343656668503758,
-          "mean_concept_detection_score": 0.2431559696157031,
-          "positive_feature_rate": 0.65,
-          "slice_label_coverage": 1.0
+        "snmf_reference": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.3405177593231201,
+          "mean_concept_detection_score": 0.7428350923769176,
+          "positive_feature_rate": 0.75
         }
       }
     },
-    "weekday_core_neuron_intervention": {
+    "weekday_core_intervention": {
       "results": {
-        "snmf_weekday_core": {
-          "mean_weekday_logit_delta": 5.178418477376302,
-          "num_weekday_tokens": 7
+        "snmf_reference": {
+          "core_weekday_logprob_gain": 0.27671194076538086
         }
       }
     },
-    "weekday_exclusive_neuron_intervention": {
+    "weekday_exclusive_intervention": {
       "results": {
-        "snmf_weekday_exclusive": {
-          "mean_other_token_logit_delta": 1.138145022922092,
-          "mean_own_token_logit_delta": 1.1533362978980655,
-          "selectivity_gap": 0.015191274975973574
+        "snmf_reference": {
+          "exclusive_other_logprob_gain": 0.09258546768909409,
+          "exclusive_own_logprob_gain": 0.18303314844767252,
+          "exclusive_selectivity": 0.09044768075857844
         }
       }
     }

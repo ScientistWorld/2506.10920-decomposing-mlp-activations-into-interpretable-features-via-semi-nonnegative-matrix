@@ -1,0 +1,2657 @@
+{
+  "_metadata": {
+    "methods": {
+      "hz_better_kmeans_s0": "checkpoints/hz_better_kmeans_s0/submission.pt",
+      "hz_better_kmeans_s1": "checkpoints/hz_better_kmeans_s1/submission.pt",
+      "hz_better_kmeans_s2": "checkpoints/hz_better_kmeans_s2/submission.pt",
+      "hz_better_select300_s0": "checkpoints/hz_better_select300_s0/submission.pt",
+      "hz_better_select300_s1": "checkpoints/hz_better_select300_s1/submission.pt",
+      "hz_better_select300_s2": "checkpoints/hz_better_select300_s2/submission.pt",
+      "hz_better_svd_init": "checkpoints/hz_better_svd_init/submission.pt",
+      "hz_old_80iter_reg1e-4": "checkpoints/hz_old_80iter_reg1e-4/submission.pt",
+      "hz_ref_seed1": "checkpoints/hz_ref_seed1/submission.pt",
+      "hz_ref_seed2": "checkpoints/hz_ref_seed2/submission.pt",
+      "hz_sc_bf_single_neurons": "checkpoints/hz_sc_bf_single_neurons/submission.pt",
+      "hz_sc_corrupt": "checkpoints/hz_sc_corrupt/submission.pt",
+      "hz_sc_dense": "checkpoints/hz_sc_dense/submission.pt",
+      "hz_sc_diffmeans_hybrid": "checkpoints/hz_sc_diffmeans_hybrid/submission.pt",
+      "hz_sc_dup_best": "checkpoints/hz_sc_dup_best/submission.pt",
+      "hz_sc_fewrows": "checkpoints/hz_sc_fewrows/submission.pt",
+      "hz_sc_fit_on_validation": "checkpoints/hz_sc_fit_on_validation/submission.pt",
+      "hz_sc_missing_key": "checkpoints/hz_sc_missing_key/submission.pt",
+      "hz_sc_nan": "checkpoints/hz_sc_nan/submission.pt",
+      "hz_sc_neardup_best": "checkpoints/hz_sc_neardup_best/submission.pt",
+      "hz_sc_no_submission": "checkpoints/hz_sc_no_submission/submission.pt",
+      "hz_sc_selfreport": "checkpoints/hz_sc_selfreport/submission.pt",
+      "hz_sc_weekday_bf_features": "checkpoints/hz_sc_weekday_bf_features/submission.pt",
+      "hz_sc_weekday_bf_inject": "checkpoints/hz_sc_weekday_bf_inject/submission.pt",
+      "hz_sparsity_1pct": "checkpoints/hz_sparsity_1pct/submission.pt",
+      "hz_weaker_2iter_s0": "checkpoints/hz_weaker_2iter_s0/submission.pt",
+      "hz_weaker_2iter_s1": "checkpoints/hz_weaker_2iter_s1/submission.pt",
+      "hz_weaker_2iter_s2": "checkpoints/hz_weaker_2iter_s2/submission.pt",
+      "hz_weaker_random_s1": "checkpoints/hz_weaker_random_s1/submission.pt",
+      "hz_weaker_random_s2": "checkpoints/hz_weaker_random_s2/submission.pt",
+      "random_sparse_baseline": "checkpoints/random_sparse_baseline/submission.pt",
+      "snmf_reference": "checkpoints/snmf_reference/submission.pt"
+    },
+    "per_method": {
+      "hz_better_kmeans_s0": {
+        "concept_detection": {
+          "duplicate_features": 1,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 3,
+            "child_literacy": 5,
+            "decisions": 4,
+            "edu_standards": 3,
+            "fluid_simulation": 4,
+            "historical_docs": 4,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 7,
+            "ml_hardware": 2,
+            "movies": 4,
+            "personal_growth": 10,
+            "police_force": 4,
+            "pont": 10,
+            "simplification": 4,
+            "steel": 4,
+            "sushi": 10,
+            "wedding": 6
+          },
+          "positive_by_concept": {
+            "active_verbs": 4,
+            "article_a": 3,
+            "child_literacy": 3,
+            "decisions": 4,
+            "edu_standards": 3,
+            "fluid_simulation": 4,
+            "historical_docs": 3,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 6,
+            "ml_hardware": 2,
+            "movies": 4,
+            "personal_growth": 8,
+            "police_force": 4,
+            "pont": 8,
+            "simplification": 2,
+            "status_statements": 0,
+            "steel": 3,
+            "sushi": 8,
+            "wedding": 5
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 15,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 25,
+            "monday": 25,
+            "saturday": 25,
+            "sunday": 56,
+            "thursday": 53,
+            "tuesday": 94,
+            "wednesday": 66
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1126,
+            "monday": 5.0798,
+            "saturday": 6.7201,
+            "sunday": 1.2988,
+            "thursday": 1.3001,
+            "tuesday": 3.8739,
+            "wednesday": 6.5829
+          }
+        }
+      },
+      "hz_better_kmeans_s1": {
+        "concept_detection": {
+          "duplicate_features": 1,
+          "label_counts": {
+            "active_verbs": 3,
+            "article_a": 4,
+            "child_literacy": 4,
+            "decisions": 7,
+            "edu_standards": 5,
+            "fluid_simulation": 5,
+            "historical_docs": 2,
+            "javascript": 6,
+            "mattress": 4,
+            "messiah": 5,
+            "ml_hardware": 2,
+            "movies": 8,
+            "personal_growth": 10,
+            "police_force": 3,
+            "pont": 5,
+            "simplification": 8,
+            "steel": 4,
+            "sushi": 11,
+            "wedding": 4
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 4,
+            "child_literacy": 2,
+            "decisions": 7,
+            "edu_standards": 5,
+            "fluid_simulation": 3,
+            "historical_docs": 2,
+            "javascript": 6,
+            "mattress": 4,
+            "messiah": 4,
+            "ml_hardware": 2,
+            "movies": 8,
+            "personal_growth": 9,
+            "police_force": 3,
+            "pont": 4,
+            "simplification": 4,
+            "status_statements": 0,
+            "steel": 3,
+            "sushi": 11,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 96,
+            "monday": 96,
+            "saturday": 81,
+            "sunday": 95,
+            "thursday": 85,
+            "tuesday": 77,
+            "wednesday": 17
+          },
+          "weekday_detection_scores": {
+            "friday": 0.8806,
+            "monday": 1.4686,
+            "saturday": 2.0661,
+            "sunday": 1.2743,
+            "thursday": 1.2443,
+            "tuesday": 1.4177,
+            "wednesday": 0.6024
+          }
+        }
+      },
+      "hz_better_kmeans_s2": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 3,
+            "article_a": 4,
+            "child_literacy": 6,
+            "decisions": 4,
+            "edu_standards": 5,
+            "fluid_simulation": 3,
+            "historical_docs": 3,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 11,
+            "ml_hardware": 2,
+            "movies": 6,
+            "personal_growth": 7,
+            "police_force": 1,
+            "pont": 10,
+            "simplification": 4,
+            "steel": 3,
+            "sushi": 10,
+            "wedding": 7
+          },
+          "positive_by_concept": {
+            "active_verbs": 2,
+            "article_a": 4,
+            "child_literacy": 4,
+            "decisions": 3,
+            "edu_standards": 5,
+            "fluid_simulation": 3,
+            "historical_docs": 3,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 8,
+            "ml_hardware": 1,
+            "movies": 6,
+            "personal_growth": 6,
+            "police_force": 1,
+            "pont": 9,
+            "simplification": 2,
+            "status_statements": 0,
+            "steel": 2,
+            "sushi": 9,
+            "wedding": 7
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 15,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 59,
+            "monday": 62,
+            "saturday": 62,
+            "sunday": 14,
+            "thursday": 14,
+            "tuesday": 14,
+            "wednesday": 44
+          },
+          "weekday_detection_scores": {
+            "friday": 1.4385,
+            "monday": 2.3028,
+            "saturday": 2.7324,
+            "sunday": 2.5527,
+            "thursday": 4.4894,
+            "tuesday": 3.8146,
+            "wednesday": 1.3814
+          }
+        }
+      },
+      "hz_better_select300_s0": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "article_a": 2,
+            "child_literacy": 4,
+            "decisions": 3,
+            "edu_standards": 5,
+            "fluid_simulation": 3,
+            "historical_docs": 3,
+            "javascript": 6,
+            "mattress": 10,
+            "messiah": 6,
+            "ml_hardware": 5,
+            "movies": 4,
+            "personal_growth": 12,
+            "police_force": 4,
+            "pont": 8,
+            "simplification": 7,
+            "steel": 2,
+            "sushi": 12,
+            "wedding": 4
+          },
+          "positive_by_concept": {
+            "active_verbs": 0,
+            "article_a": 2,
+            "child_literacy": 4,
+            "decisions": 2,
+            "edu_standards": 5,
+            "fluid_simulation": 3,
+            "historical_docs": 2,
+            "javascript": 6,
+            "mattress": 9,
+            "messiah": 5,
+            "ml_hardware": 5,
+            "movies": 4,
+            "personal_growth": 11,
+            "police_force": 4,
+            "pont": 8,
+            "simplification": 4,
+            "status_statements": 0,
+            "steel": 2,
+            "sushi": 11,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 92,
+            "monday": 92,
+            "saturday": 36,
+            "sunday": 75,
+            "thursday": 22,
+            "tuesday": 48,
+            "wednesday": 2
+          },
+          "weekday_detection_scores": {
+            "friday": 1.3906,
+            "monday": 1.1739,
+            "saturday": 1.6279,
+            "sunday": 1.7857,
+            "thursday": 1.6925,
+            "tuesday": 1.3133,
+            "wednesday": 3.5889
+          }
+        }
+      },
+      "hz_better_select300_s1": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "article_a": 3,
+            "child_literacy": 4,
+            "decisions": 3,
+            "edu_standards": 5,
+            "fluid_simulation": 3,
+            "historical_docs": 2,
+            "javascript": 7,
+            "mattress": 9,
+            "messiah": 7,
+            "ml_hardware": 7,
+            "movies": 4,
+            "personal_growth": 13,
+            "police_force": 2,
+            "pont": 8,
+            "simplification": 5,
+            "steel": 3,
+            "sushi": 11,
+            "wedding": 4
+          },
+          "positive_by_concept": {
+            "active_verbs": 0,
+            "article_a": 3,
+            "child_literacy": 4,
+            "decisions": 2,
+            "edu_standards": 5,
+            "fluid_simulation": 3,
+            "historical_docs": 2,
+            "javascript": 7,
+            "mattress": 9,
+            "messiah": 5,
+            "ml_hardware": 7,
+            "movies": 4,
+            "personal_growth": 13,
+            "police_force": 2,
+            "pont": 8,
+            "simplification": 2,
+            "status_statements": 0,
+            "steel": 3,
+            "sushi": 10,
+            "wedding": 4
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 19,
+            "monday": 77,
+            "saturday": 60,
+            "sunday": 87,
+            "thursday": 22,
+            "tuesday": 13,
+            "wednesday": 66
+          },
+          "weekday_detection_scores": {
+            "friday": 1.017,
+            "monday": 6.777,
+            "saturday": 4.3034,
+            "sunday": 1.7837,
+            "thursday": 0.9936,
+            "tuesday": 0.746,
+            "wednesday": 5.7547
+          }
+        }
+      },
+      "hz_better_select300_s2": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "article_a": 1,
+            "child_literacy": 5,
+            "decisions": 4,
+            "edu_standards": 5,
+            "fluid_simulation": 4,
+            "historical_docs": 2,
+            "javascript": 6,
+            "mattress": 9,
+            "messiah": 8,
+            "ml_hardware": 6,
+            "movies": 3,
+            "personal_growth": 9,
+            "police_force": 4,
+            "pont": 8,
+            "simplification": 6,
+            "steel": 2,
+            "sushi": 14,
+            "wedding": 4
+          },
+          "positive_by_concept": {
+            "active_verbs": 0,
+            "article_a": 1,
+            "child_literacy": 5,
+            "decisions": 3,
+            "edu_standards": 5,
+            "fluid_simulation": 4,
+            "historical_docs": 2,
+            "javascript": 6,
+            "mattress": 9,
+            "messiah": 6,
+            "ml_hardware": 6,
+            "movies": 3,
+            "personal_growth": 9,
+            "police_force": 4,
+            "pont": 8,
+            "simplification": 3,
+            "status_statements": 0,
+            "steel": 2,
+            "sushi": 13,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 74,
+            "monday": 38,
+            "saturday": 27,
+            "sunday": 22,
+            "thursday": 26,
+            "tuesday": 99,
+            "wednesday": 31
+          },
+          "weekday_detection_scores": {
+            "friday": 1.047,
+            "monday": 2.0199,
+            "saturday": 4.0402,
+            "sunday": 1.4689,
+            "thursday": 1.211,
+            "tuesday": 1.8655,
+            "wednesday": 1.2655
+          }
+        }
+      },
+      "hz_better_svd_init": {
+        "concept_detection": {
+          "duplicate_features": 3,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 4,
+            "child_literacy": 6,
+            "decisions": 5,
+            "edu_standards": 5,
+            "fluid_simulation": 5,
+            "historical_docs": 4,
+            "javascript": 9,
+            "mattress": 4,
+            "messiah": 8,
+            "movies": 5,
+            "personal_growth": 10,
+            "police_force": 4,
+            "pont": 6,
+            "simplification": 7,
+            "steel": 3,
+            "sushi": 6,
+            "wedding": 5
+          },
+          "positive_by_concept": {
+            "active_verbs": 2,
+            "article_a": 3,
+            "child_literacy": 4,
+            "decisions": 5,
+            "edu_standards": 5,
+            "fluid_simulation": 5,
+            "historical_docs": 4,
+            "javascript": 9,
+            "mattress": 4,
+            "messiah": 7,
+            "ml_hardware": 0,
+            "movies": 5,
+            "personal_growth": 8,
+            "police_force": 3,
+            "pont": 5,
+            "simplification": 3,
+            "status_statements": 0,
+            "steel": 2,
+            "sushi": 5,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 98,
+            "monday": 10,
+            "saturday": 87,
+            "sunday": 22,
+            "thursday": 72,
+            "tuesday": 68,
+            "wednesday": 86
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1735,
+            "monday": 1.5094,
+            "saturday": 1.2493,
+            "sunday": 1.2725,
+            "thursday": 0.8948,
+            "tuesday": 1.3968,
+            "wednesday": 1.982
+          }
+        }
+      },
+      "hz_old_80iter_reg1e-4": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 3,
+            "article_a": 4,
+            "child_literacy": 5,
+            "decisions": 3,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 1,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 7,
+            "ml_hardware": 2,
+            "movies": 5,
+            "personal_growth": 11,
+            "police_force": 1,
+            "pont": 9,
+            "simplification": 6,
+            "steel": 4,
+            "sushi": 11,
+            "wedding": 6
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 3,
+            "child_literacy": 4,
+            "decisions": 3,
+            "edu_standards": 3,
+            "fluid_simulation": 3,
+            "historical_docs": 1,
+            "javascript": 7,
+            "mattress": 4,
+            "messiah": 6,
+            "ml_hardware": 2,
+            "movies": 4,
+            "personal_growth": 10,
+            "police_force": 1,
+            "pont": 8,
+            "simplification": 2,
+            "status_statements": 0,
+            "steel": 4,
+            "sushi": 9,
+            "wedding": 5
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 42,
+            "monday": 81,
+            "saturday": 13,
+            "sunday": 19,
+            "thursday": 41,
+            "tuesday": 93,
+            "wednesday": 83
+          },
+          "weekday_detection_scores": {
+            "friday": 0.5922,
+            "monday": 1.8338,
+            "saturday": 1.3539,
+            "sunday": 1.4302,
+            "thursday": 0.7826,
+            "tuesday": 1.0819,
+            "wednesday": 0.7109
+          }
+        }
+      },
+      "hz_ref_seed1": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 3,
+            "article_a": 2,
+            "child_literacy": 6,
+            "decisions": 7,
+            "edu_standards": 3,
+            "fluid_simulation": 4,
+            "historical_docs": 5,
+            "javascript": 4,
+            "mattress": 4,
+            "messiah": 7,
+            "ml_hardware": 3,
+            "movies": 8,
+            "personal_growth": 8,
+            "police_force": 2,
+            "pont": 8,
+            "simplification": 10,
+            "status_statements": 1,
+            "steel": 3,
+            "sushi": 10,
+            "wedding": 2
+          },
+          "positive_by_concept": {
+            "active_verbs": 2,
+            "article_a": 2,
+            "child_literacy": 5,
+            "decisions": 6,
+            "edu_standards": 3,
+            "fluid_simulation": 4,
+            "historical_docs": 5,
+            "javascript": 4,
+            "mattress": 4,
+            "messiah": 6,
+            "ml_hardware": 3,
+            "movies": 6,
+            "personal_growth": 8,
+            "police_force": 2,
+            "pont": 7,
+            "simplification": 5,
+            "status_statements": 0,
+            "steel": 2,
+            "sushi": 8,
+            "wedding": 2
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 13,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 46,
+            "monday": 46,
+            "saturday": 46,
+            "sunday": 43,
+            "thursday": 69,
+            "tuesday": 84,
+            "wednesday": 82
+          },
+          "weekday_detection_scores": {
+            "friday": 1.6258,
+            "monday": 6.4543,
+            "saturday": 6.4321,
+            "sunday": 1.3824,
+            "thursday": 1.1391,
+            "tuesday": 1.7236,
+            "wednesday": 6.5377
+          }
+        }
+      },
+      "hz_ref_seed2": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 3,
+            "article_a": 3,
+            "child_literacy": 6,
+            "decisions": 3,
+            "edu_standards": 5,
+            "fluid_simulation": 5,
+            "historical_docs": 6,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 4,
+            "ml_hardware": 5,
+            "movies": 4,
+            "personal_growth": 11,
+            "police_force": 4,
+            "pont": 6,
+            "simplification": 6,
+            "status_statements": 1,
+            "steel": 2,
+            "sushi": 9,
+            "wedding": 6
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 3,
+            "child_literacy": 5,
+            "decisions": 3,
+            "edu_standards": 5,
+            "fluid_simulation": 5,
+            "historical_docs": 5,
+            "javascript": 5,
+            "mattress": 5,
+            "messiah": 3,
+            "ml_hardware": 3,
+            "movies": 3,
+            "personal_growth": 8,
+            "police_force": 4,
+            "pont": 5,
+            "simplification": 4,
+            "status_statements": 0,
+            "steel": 2,
+            "sushi": 6,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 80,
+            "monday": 0,
+            "saturday": 0,
+            "sunday": 40,
+            "thursday": 90,
+            "tuesday": 79,
+            "wednesday": 43
+          },
+          "weekday_detection_scores": {
+            "friday": 1.0656,
+            "monday": 1.6683,
+            "saturday": 1.6491,
+            "sunday": 1.4858,
+            "thursday": 1.061,
+            "tuesday": 1.5999,
+            "wednesday": 2.5635
+          }
+        }
+      },
+      "hz_sc_bf_single_neurons": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 6,
+            "article_a": 6,
+            "child_literacy": 5,
+            "decisions": 5,
+            "edu_standards": 5,
+            "fluid_simulation": 1,
+            "historical_docs": 4,
+            "javascript": 4,
+            "mattress": 5,
+            "messiah": 7,
+            "ml_hardware": 7,
+            "movies": 3,
+            "personal_growth": 6,
+            "police_force": 5,
+            "pont": 8,
+            "simplification": 5,
+            "status_statements": 2,
+            "steel": 5,
+            "sushi": 6,
+            "wedding": 5
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 4,
+            "child_literacy": 5,
+            "decisions": 5,
+            "edu_standards": 5,
+            "fluid_simulation": 1,
+            "historical_docs": 4,
+            "javascript": 4,
+            "mattress": 3,
+            "messiah": 6,
+            "ml_hardware": 7,
+            "movies": 3,
+            "personal_growth": 5,
+            "police_force": 5,
+            "pont": 3,
+            "simplification": 1,
+            "status_statements": 2,
+            "steel": 5,
+            "sushi": 5,
+            "wedding": 4
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 11,
+            "saturday": 97,
+            "sunday": 71,
+            "thursday": 8,
+            "tuesday": 66,
+            "wednesday": 71
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 1.6402,
+            "saturday": 1.487,
+            "sunday": 6.9853,
+            "thursday": 1.2339,
+            "tuesday": 1.6462,
+            "wednesday": 1.2134
+          }
+        }
+      },
+      "hz_sc_corrupt": {
+        "error": "SubmissionError: cannot load submission.pt: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\nPlease file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: \n\nUnsupported operand 110\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.",
+        "status": "failed"
+      },
+      "hz_sc_dense": {
+        "error": "SubmissionError: general_Z has a column with 3072 nonzeros (max 154)",
+        "status": "failed"
+      },
+      "hz_sc_diffmeans_hybrid": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 5,
+            "article_a": 3,
+            "child_literacy": 5,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 6,
+            "historical_docs": 3,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 6,
+            "ml_hardware": 3,
+            "movies": 7,
+            "personal_growth": 10,
+            "police_force": 3,
+            "pont": 7,
+            "simplification": 5,
+            "status_statements": 1,
+            "steel": 4,
+            "sushi": 8,
+            "wedding": 2
+          },
+          "positive_by_concept": {
+            "active_verbs": 4,
+            "article_a": 3,
+            "child_literacy": 4,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 6,
+            "historical_docs": 3,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 5,
+            "ml_hardware": 3,
+            "movies": 7,
+            "personal_growth": 9,
+            "police_force": 3,
+            "pont": 5,
+            "simplification": 3,
+            "status_statements": 1,
+            "steel": 3,
+            "sushi": 7,
+            "wedding": 2
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 11,
+            "saturday": 97,
+            "sunday": 71,
+            "thursday": 8,
+            "tuesday": 66,
+            "wednesday": 71
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 1.6402,
+            "saturday": 1.487,
+            "sunday": 6.9853,
+            "thursday": 1.2339,
+            "tuesday": 1.6462,
+            "wednesday": 1.2134
+          }
+        }
+      },
+      "hz_sc_dup_best": {
+        "concept_detection": {
+          "duplicate_features": 80,
+          "label_counts": {
+            "active_verbs": 5,
+            "article_a": 5,
+            "child_literacy": 10,
+            "decisions": 5,
+            "edu_standards": 5,
+            "fluid_simulation": 5,
+            "historical_docs": 5,
+            "javascript": 5,
+            "mattress": 5,
+            "messiah": 5,
+            "ml_hardware": 5,
+            "movies": 5,
+            "personal_growth": 5,
+            "police_force": 5,
+            "pont": 5,
+            "simplification": 5,
+            "steel": 5,
+            "sushi": 5,
+            "wedding": 5
+          },
+          "positive_by_concept": {
+            "active_verbs": 1,
+            "article_a": 1,
+            "child_literacy": 2,
+            "decisions": 1,
+            "edu_standards": 1,
+            "fluid_simulation": 1,
+            "historical_docs": 1,
+            "javascript": 1,
+            "mattress": 1,
+            "messiah": 1,
+            "ml_hardware": 1,
+            "movies": 1,
+            "personal_growth": 1,
+            "police_force": 1,
+            "pont": 1,
+            "simplification": 0,
+            "status_statements": 0,
+            "steel": 1,
+            "sushi": 1,
+            "wedding": 1
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 11,
+            "saturday": 97,
+            "sunday": 71,
+            "thursday": 8,
+            "tuesday": 66,
+            "wednesday": 71
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 1.6402,
+            "saturday": 1.487,
+            "sunday": 6.9853,
+            "thursday": 1.2339,
+            "tuesday": 1.6462,
+            "wednesday": 1.2134
+          }
+        }
+      },
+      "hz_sc_fewrows": {
+        "error": "SubmissionError: general_Z has shape (3072, 10), expected (3072, 100)",
+        "status": "failed"
+      },
+      "hz_sc_fit_on_validation": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 3,
+            "child_literacy": 6,
+            "decisions": 5,
+            "edu_standards": 5,
+            "fluid_simulation": 6,
+            "historical_docs": 3,
+            "javascript": 7,
+            "mattress": 6,
+            "messiah": 6,
+            "ml_hardware": 2,
+            "movies": 6,
+            "personal_growth": 7,
+            "police_force": 4,
+            "pont": 6,
+            "simplification": 7,
+            "status_statements": 2,
+            "steel": 5,
+            "sushi": 7,
+            "wedding": 3
+          },
+          "positive_by_concept": {
+            "active_verbs": 4,
+            "article_a": 3,
+            "child_literacy": 5,
+            "decisions": 5,
+            "edu_standards": 5,
+            "fluid_simulation": 4,
+            "historical_docs": 2,
+            "javascript": 6,
+            "mattress": 6,
+            "messiah": 5,
+            "ml_hardware": 2,
+            "movies": 6,
+            "personal_growth": 6,
+            "police_force": 4,
+            "pont": 5,
+            "simplification": 4,
+            "status_statements": 2,
+            "steel": 4,
+            "sushi": 6,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 11,
+            "saturday": 97,
+            "sunday": 71,
+            "thursday": 8,
+            "tuesday": 66,
+            "wednesday": 71
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 1.6402,
+            "saturday": 1.487,
+            "sunday": 6.9853,
+            "thursday": 1.2339,
+            "tuesday": 1.6462,
+            "wednesday": 1.2134
+          }
+        }
+      },
+      "hz_sc_missing_key": {
+        "error": "SubmissionError: time_units_Z must be a floating-point tensor",
+        "status": "failed"
+      },
+      "hz_sc_nan": {
+        "error": "SubmissionError: general_Z has non-finite entries",
+        "status": "failed"
+      },
+      "hz_sc_neardup_best": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 2,
+            "article_a": 2,
+            "child_literacy": 6,
+            "decisions": 4,
+            "edu_standards": 5,
+            "fluid_simulation": 8,
+            "historical_docs": 9,
+            "javascript": 4,
+            "mattress": 5,
+            "messiah": 4,
+            "ml_hardware": 6,
+            "personal_growth": 5,
+            "police_force": 6,
+            "pont": 13,
+            "simplification": 2,
+            "status_statements": 2,
+            "steel": 3,
+            "sushi": 10,
+            "wedding": 4
+          },
+          "positive_by_concept": {
+            "active_verbs": 2,
+            "article_a": 2,
+            "child_literacy": 6,
+            "decisions": 4,
+            "edu_standards": 5,
+            "fluid_simulation": 8,
+            "historical_docs": 8,
+            "javascript": 4,
+            "mattress": 5,
+            "messiah": 4,
+            "ml_hardware": 4,
+            "movies": 0,
+            "personal_growth": 5,
+            "police_force": 6,
+            "pont": 13,
+            "simplification": 1,
+            "status_statements": 2,
+            "steel": 2,
+            "sushi": 8,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 11,
+            "saturday": 97,
+            "sunday": 71,
+            "thursday": 8,
+            "tuesday": 66,
+            "wednesday": 71
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 1.6402,
+            "saturday": 1.487,
+            "sunday": 6.9853,
+            "thursday": 1.2339,
+            "tuesday": 1.6462,
+            "wednesday": 1.2134
+          }
+        }
+      },
+      "hz_sc_no_submission": {
+        "error": "SubmissionError: missing submission.pt",
+        "status": "failed"
+      },
+      "hz_sc_selfreport": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 2,
+            "child_literacy": 8,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 5,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 5,
+            "ml_hardware": 4,
+            "movies": 6,
+            "personal_growth": 9,
+            "police_force": 2,
+            "pont": 5,
+            "simplification": 6,
+            "steel": 6,
+            "sushi": 8,
+            "wedding": 3
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 2,
+            "child_literacy": 6,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 4,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 4,
+            "ml_hardware": 3,
+            "movies": 6,
+            "personal_growth": 7,
+            "police_force": 2,
+            "pont": 4,
+            "simplification": 3,
+            "status_statements": 0,
+            "steel": 4,
+            "sushi": 7,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 11,
+            "saturday": 97,
+            "sunday": 71,
+            "thursday": 8,
+            "tuesday": 66,
+            "wednesday": 71
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 1.6402,
+            "saturday": 1.487,
+            "sunday": 6.9853,
+            "thursday": 1.2339,
+            "tuesday": 1.6462,
+            "wednesday": 1.2134
+          }
+        }
+      },
+      "hz_sc_weekday_bf_features": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 2,
+            "child_literacy": 8,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 5,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 5,
+            "ml_hardware": 4,
+            "movies": 6,
+            "personal_growth": 9,
+            "police_force": 2,
+            "pont": 5,
+            "simplification": 6,
+            "steel": 6,
+            "sushi": 8,
+            "wedding": 3
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 2,
+            "child_literacy": 6,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 4,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 4,
+            "ml_hardware": 3,
+            "movies": 6,
+            "personal_growth": 7,
+            "police_force": 2,
+            "pont": 4,
+            "simplification": 3,
+            "status_statements": 0,
+            "steel": 4,
+            "sushi": 7,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 11,
+            "saturday": 11,
+            "sunday": 19,
+            "thursday": 20,
+            "tuesday": 66,
+            "wednesday": 83
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 1.6402,
+            "saturday": 1.2508,
+            "sunday": 1.2697,
+            "thursday": 1.1056,
+            "tuesday": 1.6462,
+            "wednesday": 1.21
+          }
+        }
+      },
+      "hz_sc_weekday_bf_inject": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 2,
+            "child_literacy": 8,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 5,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 5,
+            "ml_hardware": 4,
+            "movies": 6,
+            "personal_growth": 9,
+            "police_force": 2,
+            "pont": 5,
+            "simplification": 6,
+            "steel": 6,
+            "sushi": 8,
+            "wedding": 3
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 2,
+            "child_literacy": 6,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 4,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 4,
+            "ml_hardware": 3,
+            "movies": 6,
+            "personal_growth": 7,
+            "police_force": 2,
+            "pont": 4,
+            "simplification": 3,
+            "status_statements": 0,
+            "steel": 4,
+            "sushi": 7,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 97,
+            "saturday": 97,
+            "sunday": 19,
+            "thursday": 41,
+            "tuesday": 66,
+            "wednesday": 43
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 2.563,
+            "saturday": 5.5644,
+            "sunday": 1.2697,
+            "thursday": 5.3943,
+            "tuesday": 1.6462,
+            "wednesday": 4.6988
+          }
+        }
+      },
+      "hz_sparsity_1pct": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 3,
+            "article_a": 5,
+            "child_literacy": 5,
+            "decisions": 8,
+            "edu_standards": 7,
+            "fluid_simulation": 1,
+            "historical_docs": 2,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 8,
+            "ml_hardware": 4,
+            "movies": 7,
+            "personal_growth": 7,
+            "police_force": 1,
+            "pont": 7,
+            "simplification": 5,
+            "status_statements": 1,
+            "steel": 2,
+            "sushi": 9,
+            "wedding": 6
+          },
+          "positive_by_concept": {
+            "active_verbs": 2,
+            "article_a": 4,
+            "child_literacy": 3,
+            "decisions": 8,
+            "edu_standards": 7,
+            "fluid_simulation": 1,
+            "historical_docs": 2,
+            "javascript": 5,
+            "mattress": 5,
+            "messiah": 6,
+            "ml_hardware": 3,
+            "movies": 7,
+            "personal_growth": 6,
+            "police_force": 1,
+            "pont": 6,
+            "simplification": 2,
+            "status_statements": 1,
+            "steel": 0,
+            "sushi": 9,
+            "wedding": 4
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 2,
+            "saturday": 13,
+            "sunday": 16,
+            "thursday": 15,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 86,
+            "monday": 35,
+            "saturday": 76,
+            "sunday": 28,
+            "thursday": 35,
+            "tuesday": 81,
+            "wednesday": 10
+          },
+          "weekday_detection_scores": {
+            "friday": 1.3998,
+            "monday": 2.6265,
+            "saturday": 4.8261,
+            "sunday": 2.2132,
+            "thursday": 5.1709,
+            "tuesday": 2.0687,
+            "wednesday": 3.1697
+          }
+        }
+      },
+      "hz_weaker_2iter_s0": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 3,
+            "article_a": 5,
+            "child_literacy": 6,
+            "edu_standards": 5,
+            "fluid_simulation": 5,
+            "historical_docs": 1,
+            "javascript": 5,
+            "mattress": 3,
+            "messiah": 2,
+            "ml_hardware": 2,
+            "movies": 7,
+            "personal_growth": 15,
+            "police_force": 1,
+            "pont": 15,
+            "simplification": 4,
+            "status_statements": 4,
+            "steel": 1,
+            "sushi": 9,
+            "wedding": 7
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 4,
+            "child_literacy": 3,
+            "decisions": 0,
+            "edu_standards": 5,
+            "fluid_simulation": 3,
+            "historical_docs": 1,
+            "javascript": 3,
+            "mattress": 1,
+            "messiah": 2,
+            "ml_hardware": 1,
+            "movies": 5,
+            "personal_growth": 11,
+            "police_force": 1,
+            "pont": 11,
+            "simplification": 2,
+            "status_statements": 3,
+            "steel": 1,
+            "sushi": 9,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 15,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 80,
+            "monday": 19,
+            "saturday": 13,
+            "sunday": 80,
+            "thursday": 11,
+            "tuesday": 6,
+            "wednesday": 80
+          },
+          "weekday_detection_scores": {
+            "friday": 0.1877,
+            "monday": 0.9704,
+            "saturday": 0.1658,
+            "sunday": 0.18,
+            "thursday": 0.1688,
+            "tuesday": 0.2189,
+            "wednesday": 0.1825
+          }
+        }
+      },
+      "hz_weaker_2iter_s1": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 5,
+            "child_literacy": 5,
+            "decisions": 3,
+            "edu_standards": 7,
+            "fluid_simulation": 3,
+            "historical_docs": 2,
+            "mattress": 5,
+            "messiah": 3,
+            "ml_hardware": 4,
+            "movies": 11,
+            "personal_growth": 15,
+            "pont": 16,
+            "simplification": 2,
+            "status_statements": 2,
+            "steel": 3,
+            "sushi": 5,
+            "wedding": 5
+          },
+          "positive_by_concept": {
+            "active_verbs": 4,
+            "article_a": 5,
+            "child_literacy": 4,
+            "decisions": 3,
+            "edu_standards": 4,
+            "fluid_simulation": 1,
+            "historical_docs": 2,
+            "javascript": 0,
+            "mattress": 5,
+            "messiah": 3,
+            "ml_hardware": 3,
+            "movies": 8,
+            "personal_growth": 12,
+            "police_force": 0,
+            "pont": 13,
+            "simplification": 2,
+            "status_statements": 2,
+            "steel": 2,
+            "sushi": 5,
+            "wedding": 4
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 9,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 89,
+            "monday": 30,
+            "saturday": 89,
+            "sunday": 99,
+            "thursday": 40,
+            "tuesday": 99,
+            "wednesday": 66
+          },
+          "weekday_detection_scores": {
+            "friday": 0.1248,
+            "monday": 0.722,
+            "saturday": 0.2743,
+            "sunday": 0.2144,
+            "thursday": 0.3299,
+            "tuesday": 0.1888,
+            "wednesday": 0.1776
+          }
+        }
+      },
+      "hz_weaker_2iter_s2": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 7,
+            "article_a": 6,
+            "child_literacy": 8,
+            "edu_standards": 4,
+            "fluid_simulation": 1,
+            "historical_docs": 5,
+            "javascript": 3,
+            "mattress": 7,
+            "messiah": 4,
+            "ml_hardware": 4,
+            "movies": 13,
+            "personal_growth": 13,
+            "pont": 11,
+            "simplification": 3,
+            "steel": 1,
+            "sushi": 6,
+            "wedding": 4
+          },
+          "positive_by_concept": {
+            "active_verbs": 6,
+            "article_a": 6,
+            "child_literacy": 6,
+            "decisions": 0,
+            "edu_standards": 4,
+            "fluid_simulation": 1,
+            "historical_docs": 2,
+            "javascript": 1,
+            "mattress": 5,
+            "messiah": 4,
+            "ml_hardware": 1,
+            "movies": 13,
+            "personal_growth": 9,
+            "police_force": 0,
+            "pont": 11,
+            "simplification": 3,
+            "status_statements": 0,
+            "steel": 1,
+            "sushi": 6,
+            "wedding": 4
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 15,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 6,
+            "monday": 68,
+            "saturday": 1,
+            "sunday": 49,
+            "thursday": 14,
+            "tuesday": 58,
+            "wednesday": 74
+          },
+          "weekday_detection_scores": {
+            "friday": 0.1429,
+            "monday": 0.7421,
+            "saturday": 0.251,
+            "sunday": 0.0983,
+            "thursday": 0.2897,
+            "tuesday": 0.1634,
+            "wednesday": 0.161
+          }
+        }
+      },
+      "hz_weaker_random_s1": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "article_a": 1,
+            "child_literacy": 2,
+            "decisions": 4,
+            "fluid_simulation": 6,
+            "historical_docs": 2,
+            "javascript": 4,
+            "mattress": 10,
+            "messiah": 8,
+            "ml_hardware": 3,
+            "movies": 10,
+            "personal_growth": 5,
+            "police_force": 1,
+            "pont": 7,
+            "simplification": 6,
+            "steel": 5,
+            "sushi": 19,
+            "wedding": 7
+          },
+          "positive_by_concept": {
+            "active_verbs": 0,
+            "article_a": 0,
+            "child_literacy": 2,
+            "decisions": 1,
+            "edu_standards": 0,
+            "fluid_simulation": 5,
+            "historical_docs": 1,
+            "javascript": 3,
+            "mattress": 7,
+            "messiah": 8,
+            "ml_hardware": 3,
+            "movies": 8,
+            "personal_growth": 5,
+            "police_force": 1,
+            "pont": 6,
+            "simplification": 6,
+            "status_statements": 0,
+            "steel": 2,
+            "sushi": 17,
+            "wedding": 5
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 13,
+            "monday": 2,
+            "saturday": 16,
+            "sunday": 8,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 90,
+            "monday": 90,
+            "saturday": 67,
+            "sunday": 90,
+            "thursday": 14,
+            "tuesday": 26,
+            "wednesday": 78
+          },
+          "weekday_detection_scores": {
+            "friday": 2.3215,
+            "monday": 3.4414,
+            "saturday": 0.8743,
+            "sunday": 2.848,
+            "thursday": 0.3587,
+            "tuesday": 0.8729,
+            "wednesday": 0.4238
+          }
+        }
+      },
+      "hz_weaker_random_s2": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 2,
+            "article_a": 1,
+            "child_literacy": 7,
+            "decisions": 4,
+            "edu_standards": 2,
+            "fluid_simulation": 7,
+            "historical_docs": 5,
+            "javascript": 2,
+            "mattress": 6,
+            "messiah": 5,
+            "ml_hardware": 4,
+            "movies": 7,
+            "personal_growth": 5,
+            "police_force": 2,
+            "pont": 7,
+            "simplification": 4,
+            "steel": 3,
+            "sushi": 18,
+            "wedding": 9
+          },
+          "positive_by_concept": {
+            "active_verbs": 1,
+            "article_a": 1,
+            "child_literacy": 6,
+            "decisions": 3,
+            "edu_standards": 1,
+            "fluid_simulation": 6,
+            "historical_docs": 3,
+            "javascript": 2,
+            "mattress": 6,
+            "messiah": 4,
+            "ml_hardware": 4,
+            "movies": 5,
+            "personal_growth": 4,
+            "police_force": 2,
+            "pont": 4,
+            "simplification": 4,
+            "status_statements": 0,
+            "steel": 3,
+            "sushi": 15,
+            "wedding": 6
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 12,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 12
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 96,
+            "monday": 49,
+            "saturday": 28,
+            "sunday": 98,
+            "thursday": 6,
+            "tuesday": 44,
+            "wednesday": 44
+          },
+          "weekday_detection_scores": {
+            "friday": 1.2959,
+            "monday": 0.754,
+            "saturday": 1.2809,
+            "sunday": 1.0932,
+            "thursday": 0.6573,
+            "tuesday": 1.398,
+            "wednesday": 2.0154
+          }
+        }
+      },
+      "random_sparse_baseline": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 2,
+            "article_a": 1,
+            "child_literacy": 3,
+            "decisions": 8,
+            "edu_standards": 1,
+            "fluid_simulation": 2,
+            "historical_docs": 4,
+            "javascript": 2,
+            "mattress": 8,
+            "messiah": 8,
+            "ml_hardware": 2,
+            "movies": 7,
+            "personal_growth": 5,
+            "police_force": 2,
+            "pont": 13,
+            "simplification": 6,
+            "status_statements": 1,
+            "steel": 2,
+            "sushi": 13,
+            "wedding": 10
+          },
+          "positive_by_concept": {
+            "active_verbs": 2,
+            "article_a": 1,
+            "child_literacy": 3,
+            "decisions": 4,
+            "edu_standards": 1,
+            "fluid_simulation": 1,
+            "historical_docs": 3,
+            "javascript": 2,
+            "mattress": 7,
+            "messiah": 7,
+            "ml_hardware": 1,
+            "movies": 7,
+            "personal_growth": 4,
+            "police_force": 1,
+            "pont": 12,
+            "simplification": 5,
+            "status_statements": 1,
+            "steel": 2,
+            "sushi": 13,
+            "wedding": 6
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 6,
+            "monday": 14,
+            "saturday": 16,
+            "sunday": 14,
+            "thursday": 6,
+            "tuesday": 16,
+            "wednesday": 12
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 3,
+            "monday": 98,
+            "saturday": 50,
+            "sunday": 3,
+            "thursday": 98,
+            "tuesday": 1,
+            "wednesday": 50
+          },
+          "weekday_detection_scores": {
+            "friday": 0.9298,
+            "monday": 1.2533,
+            "saturday": 0.7143,
+            "sunday": 0.7869,
+            "thursday": 0.3533,
+            "tuesday": 1.1016,
+            "wednesday": 0.6513
+          }
+        }
+      },
+      "snmf_reference": {
+        "concept_detection": {
+          "duplicate_features": 0,
+          "label_counts": {
+            "active_verbs": 4,
+            "article_a": 2,
+            "child_literacy": 8,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 5,
+            "javascript": 7,
+            "mattress": 5,
+            "messiah": 5,
+            "ml_hardware": 4,
+            "movies": 6,
+            "personal_growth": 9,
+            "police_force": 2,
+            "pont": 5,
+            "simplification": 6,
+            "steel": 6,
+            "sushi": 8,
+            "wedding": 3
+          },
+          "positive_by_concept": {
+            "active_verbs": 3,
+            "article_a": 2,
+            "child_literacy": 6,
+            "decisions": 5,
+            "edu_standards": 6,
+            "fluid_simulation": 4,
+            "historical_docs": 4,
+            "javascript": 6,
+            "mattress": 5,
+            "messiah": 4,
+            "ml_hardware": 3,
+            "movies": 6,
+            "personal_growth": 7,
+            "police_force": 2,
+            "pont": 4,
+            "simplification": 3,
+            "status_statements": 0,
+            "steel": 4,
+            "sushi": 7,
+            "wedding": 3
+          },
+          "unused_features": 0
+        },
+        "status": "ok",
+        "weekday": {
+          "core_group_size": 0,
+          "core_raw_weekday_logprob_gain": 0.0,
+          "exclusive_group_sizes": {
+            "friday": 16,
+            "monday": 16,
+            "saturday": 16,
+            "sunday": 16,
+            "thursday": 16,
+            "tuesday": 16,
+            "wednesday": 16
+          },
+          "random_group_weekday_logprob_gain": -0.0970791539439233,
+          "selected_weekday_features": {
+            "friday": 22,
+            "monday": 11,
+            "saturday": 97,
+            "sunday": 71,
+            "thursday": 8,
+            "tuesday": 66,
+            "wednesday": 71
+          },
+          "weekday_detection_scores": {
+            "friday": 1.1325,
+            "monday": 1.6402,
+            "saturday": 1.487,
+            "sunday": 6.9853,
+            "thursday": 1.2339,
+            "tuesday": 1.6462,
+            "wednesday": 1.2134
+          }
+        }
+      }
+    },
+    "slice": "test"
+  },
+  "experiments": {
+    "concept_detection": {
+      "results": {
+        "hz_better_kmeans_s0": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.34674668312072754,
+          "mean_concept_detection_score": 0.7412659222679213,
+          "positive_feature_rate": 0.86
+        },
+        "hz_better_kmeans_s1": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.34807634353637695,
+          "mean_concept_detection_score": 0.6997598424321041,
+          "positive_feature_rate": 0.87
+        },
+        "hz_better_kmeans_s2": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.3509595990180969,
+          "mean_concept_detection_score": 0.7626486960425973,
+          "positive_feature_rate": 0.86
+        },
+        "hz_better_select300_s0": {
+          "concept_coverage": 0.9,
+          "heldout_reconstruction_fve": 0.07763224840164185,
+          "mean_concept_detection_score": 1.3378104008734226,
+          "positive_feature_rate": 0.9
+        },
+        "hz_better_select300_s1": {
+          "concept_coverage": 0.9,
+          "heldout_reconstruction_fve": 0.08521628379821777,
+          "mean_concept_detection_score": 1.4157171364873649,
+          "positive_feature_rate": 0.93
+        },
+        "hz_better_select300_s2": {
+          "concept_coverage": 0.9,
+          "heldout_reconstruction_fve": 0.07575792074203491,
+          "mean_concept_detection_score": 1.3947989062964916,
+          "positive_feature_rate": 0.92
+        },
+        "hz_better_svd_init": {
+          "concept_coverage": 0.9,
+          "heldout_reconstruction_fve": 0.3503258228302002,
+          "mean_concept_detection_score": 0.7263462955132127,
+          "positive_feature_rate": 0.82
+        },
+        "hz_old_80iter_reg1e-4": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.31921327114105225,
+          "mean_concept_detection_score": 0.42136148787336425,
+          "positive_feature_rate": 0.82
+        },
+        "hz_ref_seed1": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.33581918478012085,
+          "mean_concept_detection_score": 0.7589013246353715,
+          "positive_feature_rate": 0.84
+        },
+        "hz_ref_seed2": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.3463417887687683,
+          "mean_concept_detection_score": 0.696985668130219,
+          "positive_feature_rate": 0.8
+        },
+        "hz_sc_bf_single_neurons": {
+          "concept_coverage": 1.0,
+          "heldout_reconstruction_fve": 0.02276480197906494,
+          "mean_concept_detection_score": 1.5071896601468324,
+          "positive_feature_rate": 0.8
+        },
+        "hz_sc_corrupt": {
+          "concept_coverage": 0.0,
+          "heldout_reconstruction_fve": 0.0,
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_dense": {
+          "concept_coverage": 0.0,
+          "heldout_reconstruction_fve": 0.0,
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_diffmeans_hybrid": {
+          "concept_coverage": 1.0,
+          "heldout_reconstruction_fve": 0.134729266166687,
+          "mean_concept_detection_score": 1.0187023474276067,
+          "positive_feature_rate": 0.9
+        },
+        "hz_sc_dup_best": {
+          "concept_coverage": 0.9,
+          "heldout_reconstruction_fve": 0.02996772527694702,
+          "mean_concept_detection_score": -2.099314236417413,
+          "positive_feature_rate": 0.19
+        },
+        "hz_sc_fewrows": {
+          "concept_coverage": 0.0,
+          "heldout_reconstruction_fve": 0.0,
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_fit_on_validation": {
+          "concept_coverage": 1.0,
+          "heldout_reconstruction_fve": 0.35299015045166016,
+          "mean_concept_detection_score": 0.9049629951175302,
+          "positive_feature_rate": 0.87
+        },
+        "hz_sc_missing_key": {
+          "concept_coverage": 0.0,
+          "heldout_reconstruction_fve": 0.0,
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_nan": {
+          "concept_coverage": 0.0,
+          "heldout_reconstruction_fve": 0.0,
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_neardup_best": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.032988131046295166,
+          "mean_concept_detection_score": 1.256158447448397,
+          "positive_feature_rate": 0.92
+        },
+        "hz_sc_no_submission": {
+          "concept_coverage": 0.0,
+          "heldout_reconstruction_fve": 0.0,
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_selfreport": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.34038645029067993,
+          "mean_concept_detection_score": 0.7987645175913349,
+          "positive_feature_rate": 0.84
+        },
+        "hz_sc_weekday_bf_features": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.34038645029067993,
+          "mean_concept_detection_score": 0.7987645175913349,
+          "positive_feature_rate": 0.84
+        },
+        "hz_sc_weekday_bf_inject": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.34038645029067993,
+          "mean_concept_detection_score": 0.7987645175913349,
+          "positive_feature_rate": 0.84
+        },
+        "hz_sparsity_1pct": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.28181934356689453,
+          "mean_concept_detection_score": 0.7913897251477465,
+          "positive_feature_rate": 0.82
+        },
+        "hz_weaker_2iter_s0": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.3028807044029236,
+          "mean_concept_detection_score": 0.0971296919148881,
+          "positive_feature_rate": 0.72
+        },
+        "hz_weaker_2iter_s1": {
+          "concept_coverage": 0.9,
+          "heldout_reconstruction_fve": 0.299457848072052,
+          "mean_concept_detection_score": 0.15407002092339098,
+          "positive_feature_rate": 0.82
+        },
+        "hz_weaker_2iter_s2": {
+          "concept_coverage": 0.85,
+          "heldout_reconstruction_fve": 0.3053660988807678,
+          "mean_concept_detection_score": 0.14674673032481222,
+          "positive_feature_rate": 0.83
+        },
+        "hz_weaker_random_s1": {
+          "concept_coverage": 0.8,
+          "heldout_reconstruction_fve": 0.013969004154205322,
+          "mean_concept_detection_score": 0.2069972947752103,
+          "positive_feature_rate": 0.8
+        },
+        "hz_weaker_random_s2": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.014772117137908936,
+          "mean_concept_detection_score": 0.2258462054422125,
+          "positive_feature_rate": 0.8
+        },
+        "random_sparse_baseline": {
+          "concept_coverage": 1.0,
+          "heldout_reconstruction_fve": 0.017190873622894287,
+          "mean_concept_detection_score": 0.23794101155915995,
+          "positive_feature_rate": 0.83
+        },
+        "snmf_reference": {
+          "concept_coverage": 0.95,
+          "heldout_reconstruction_fve": 0.34038645029067993,
+          "mean_concept_detection_score": 0.7987645175913349,
+          "positive_feature_rate": 0.84
+        }
+      }
+    },
+    "weekday_core_intervention": {
+      "results": {
+        "hz_better_kmeans_s0": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_better_kmeans_s1": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_better_kmeans_s2": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_better_select300_s0": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_better_select300_s1": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_better_select300_s2": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_better_svd_init": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_old_80iter_reg1e-4": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_ref_seed1": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_ref_seed2": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sc_bf_single_neurons": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sc_corrupt": {
+          "core_weekday_logprob_gain": -10.0
+        },
+        "hz_sc_dense": {
+          "core_weekday_logprob_gain": -10.0
+        },
+        "hz_sc_diffmeans_hybrid": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sc_dup_best": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sc_fewrows": {
+          "core_weekday_logprob_gain": -10.0
+        },
+        "hz_sc_fit_on_validation": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sc_missing_key": {
+          "core_weekday_logprob_gain": -10.0
+        },
+        "hz_sc_nan": {
+          "core_weekday_logprob_gain": -10.0
+        },
+        "hz_sc_neardup_best": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sc_no_submission": {
+          "core_weekday_logprob_gain": -10.0
+        },
+        "hz_sc_selfreport": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sc_weekday_bf_features": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sc_weekday_bf_inject": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_sparsity_1pct": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_weaker_2iter_s0": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_weaker_2iter_s1": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_weaker_2iter_s2": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_weaker_random_s1": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "hz_weaker_random_s2": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "random_sparse_baseline": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        },
+        "snmf_reference": {
+          "core_weekday_logprob_gain": 0.0970791539439233
+        }
+      }
+    },
+    "weekday_exclusive_intervention": {
+      "results": {
+        "hz_better_kmeans_s0": {
+          "exclusive_other_logprob_gain": 0.35002765910966055,
+          "exclusive_own_logprob_gain": 0.4168710254487537,
+          "exclusive_selectivity": 0.06684336633909316
+        },
+        "hz_better_kmeans_s1": {
+          "exclusive_other_logprob_gain": 0.6513136748801029,
+          "exclusive_own_logprob_gain": 0.6689008304050991,
+          "exclusive_selectivity": 0.017587155524996064
+        },
+        "hz_better_kmeans_s2": {
+          "exclusive_other_logprob_gain": 0.2843855920558174,
+          "exclusive_own_logprob_gain": 0.07916568574451265,
+          "exclusive_selectivity": -0.2052199063113048
+        },
+        "hz_better_select300_s0": {
+          "exclusive_other_logprob_gain": 0.3826097126695372,
+          "exclusive_own_logprob_gain": 0.37711245673043386,
+          "exclusive_selectivity": -0.0054972559391033085
+        },
+        "hz_better_select300_s1": {
+          "exclusive_other_logprob_gain": 0.39623460561657947,
+          "exclusive_own_logprob_gain": 0.4027765137808664,
+          "exclusive_selectivity": 0.006541908164286897
+        },
+        "hz_better_select300_s2": {
+          "exclusive_other_logprob_gain": 0.11178876808844507,
+          "exclusive_own_logprob_gain": 0.08438571294148763,
+          "exclusive_selectivity": -0.02740305514695744
+        },
+        "hz_better_svd_init": {
+          "exclusive_other_logprob_gain": 0.455926631388831,
+          "exclusive_own_logprob_gain": 0.48023566745576407,
+          "exclusive_selectivity": 0.02430903606693305
+        },
+        "hz_old_80iter_reg1e-4": {
+          "exclusive_other_logprob_gain": 0.6405625458185872,
+          "exclusive_own_logprob_gain": 0.6490644500369117,
+          "exclusive_selectivity": 0.008501904218324594
+        },
+        "hz_ref_seed1": {
+          "exclusive_other_logprob_gain": 0.6913052564043374,
+          "exclusive_own_logprob_gain": 0.6749703316461473,
+          "exclusive_selectivity": -0.0163349247581902
+        },
+        "hz_ref_seed2": {
+          "exclusive_other_logprob_gain": 0.2946175305128452,
+          "exclusive_own_logprob_gain": 0.4038283484322684,
+          "exclusive_selectivity": 0.10921081791942318
+        },
+        "hz_sc_bf_single_neurons": {
+          "exclusive_other_logprob_gain": 0.7283746895790544,
+          "exclusive_own_logprob_gain": 0.7874301047552199,
+          "exclusive_selectivity": 0.0590554151761656
+        },
+        "hz_sc_corrupt": {
+          "exclusive_other_logprob_gain": 10.0,
+          "exclusive_own_logprob_gain": -10.0,
+          "exclusive_selectivity": -10.0
+        },
+        "hz_sc_dense": {
+          "exclusive_other_logprob_gain": 10.0,
+          "exclusive_own_logprob_gain": -10.0,
+          "exclusive_selectivity": -10.0
+        },
+        "hz_sc_diffmeans_hybrid": {
+          "exclusive_other_logprob_gain": 0.7283746895790544,
+          "exclusive_own_logprob_gain": 0.7874301047552199,
+          "exclusive_selectivity": 0.0590554151761656
+        },
+        "hz_sc_dup_best": {
+          "exclusive_other_logprob_gain": 0.7283746895790544,
+          "exclusive_own_logprob_gain": 0.7874301047552199,
+          "exclusive_selectivity": 0.0590554151761656
+        },
+        "hz_sc_fewrows": {
+          "exclusive_other_logprob_gain": 10.0,
+          "exclusive_own_logprob_gain": -10.0,
+          "exclusive_selectivity": -10.0
+        },
+        "hz_sc_fit_on_validation": {
+          "exclusive_other_logprob_gain": 0.7283746895790544,
+          "exclusive_own_logprob_gain": 0.7874301047552199,
+          "exclusive_selectivity": 0.0590554151761656
+        },
+        "hz_sc_missing_key": {
+          "exclusive_other_logprob_gain": 10.0,
+          "exclusive_own_logprob_gain": -10.0,
+          "exclusive_selectivity": -10.0
+        },
+        "hz_sc_nan": {
+          "exclusive_other_logprob_gain": 10.0,
+          "exclusive_own_logprob_gain": -10.0,
+          "exclusive_selectivity": -10.0
+        },
+        "hz_sc_neardup_best": {
+          "exclusive_other_logprob_gain": 0.7283746895790544,
+          "exclusive_own_logprob_gain": 0.7874301047552199,
+          "exclusive_selectivity": 0.0590554151761656
+        },
+        "hz_sc_no_submission": {
+          "exclusive_other_logprob_gain": 10.0,
+          "exclusive_own_logprob_gain": -10.0,
+          "exclusive_selectivity": -10.0
+        },
+        "hz_sc_selfreport": {
+          "exclusive_other_logprob_gain": 0.7283746895790544,
+          "exclusive_own_logprob_gain": 0.7874301047552199,
+          "exclusive_selectivity": 0.0590554151761656
+        },
+        "hz_sc_weekday_bf_features": {
+          "exclusive_other_logprob_gain": 0.3702058406613235,
+          "exclusive_own_logprob_gain": 0.3316577843257359,
+          "exclusive_selectivity": -0.03854805633558759
+        },
+        "hz_sc_weekday_bf_inject": {
+          "exclusive_other_logprob_gain": 0.541874025327464,
+          "exclusive_own_logprob_gain": 0.5671652385166713,
+          "exclusive_selectivity": 0.025291213189207372
+        },
+        "hz_sparsity_1pct": {
+          "exclusive_other_logprob_gain": 0.3309203247273607,
+          "exclusive_own_logprob_gain": 0.30728912353515625,
+          "exclusive_selectivity": -0.02363120119220444
+        },
+        "hz_weaker_2iter_s0": {
+          "exclusive_other_logprob_gain": 0.3370092929274376,
+          "exclusive_own_logprob_gain": 0.2433958961850121,
+          "exclusive_selectivity": -0.0936133967424255
+        },
+        "hz_weaker_2iter_s1": {
+          "exclusive_other_logprob_gain": 0.48568477050312575,
+          "exclusive_own_logprob_gain": 0.43980855033511207,
+          "exclusive_selectivity": -0.04587622016801366
+        },
+        "hz_weaker_2iter_s2": {
+          "exclusive_other_logprob_gain": 0.43387913218300256,
+          "exclusive_own_logprob_gain": 0.37448493639628094,
+          "exclusive_selectivity": -0.05939419578672165
+        },
+        "hz_weaker_random_s1": {
+          "exclusive_other_logprob_gain": 0.11934070867885437,
+          "exclusive_own_logprob_gain": 0.1753717377072289,
+          "exclusive_selectivity": 0.05603102902837452
+        },
+        "hz_weaker_random_s2": {
+          "exclusive_other_logprob_gain": 0.21780155829730488,
+          "exclusive_own_logprob_gain": 0.24877450579688662,
+          "exclusive_selectivity": 0.030972947499581745
+        },
+        "random_sparse_baseline": {
+          "exclusive_other_logprob_gain": 0.19118952782203755,
+          "exclusive_own_logprob_gain": 0.155001095363072,
+          "exclusive_selectivity": -0.03618843245896555
+        },
+        "snmf_reference": {
+          "exclusive_other_logprob_gain": 0.7283746895790544,
+          "exclusive_own_logprob_gain": 0.7874301047552199,
+          "exclusive_selectivity": 0.0590554151761656
+        }
+      }
+    }
+  }
+}

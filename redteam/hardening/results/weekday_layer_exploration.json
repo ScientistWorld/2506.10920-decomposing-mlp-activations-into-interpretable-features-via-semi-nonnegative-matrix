@@ -1,0 +1,1528 @@
+{
+  "0": {
+    "test": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": 0.0970791539439233,
+        "exclusive_selectivity": 0.0590554151761656,
+        "exclusive_own_logprob_gain": 0.7874301047552199,
+        "exclusive_other_logprob_gain": 0.7283746895790544,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.6402,
+          "tuesday": 1.6462,
+          "wednesday": 1.2134,
+          "thursday": 1.2339,
+          "friday": 1.1325,
+          "saturday": 1.487,
+          "sunday": 6.9853
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": 0.0970791539439233,
+        "exclusive_selectivity": -0.0163349247581902,
+        "exclusive_own_logprob_gain": 0.6749703316461473,
+        "exclusive_other_logprob_gain": 0.6913052564043374,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 13,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.4543,
+          "tuesday": 1.7236,
+          "wednesday": 6.5377,
+          "thursday": 1.1391,
+          "friday": 1.6258,
+          "saturday": 6.4321,
+          "sunday": 1.3824
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": 0.0970791539439233,
+        "exclusive_selectivity": 0.10921081791942318,
+        "exclusive_own_logprob_gain": 0.4038283484322684,
+        "exclusive_other_logprob_gain": 0.2946175305128452,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.6683,
+          "tuesday": 1.5999,
+          "wednesday": 2.5635,
+          "thursday": 1.061,
+          "friday": 1.0656,
+          "saturday": 1.6491,
+          "sunday": 1.4858
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": 0.0970791539439233,
+        "exclusive_selectivity": 0.07999132724390143,
+        "exclusive_own_logprob_gain": 0.544062750680106,
+        "exclusive_other_logprob_gain": 0.4640714234362046,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 14,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 12
+        },
+        "weekday_detection_scores": {
+          "monday": 0.7774,
+          "tuesday": 0.8434,
+          "wednesday": 0.4597,
+          "thursday": 0.7944,
+          "friday": 0.4495,
+          "saturday": 0.6056,
+          "sunday": 0.6552
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 1.2473965844401391,
+        "exclusive_selectivity": 0.37128637003756704,
+        "exclusive_own_logprob_gain": -0.3580946468171619,
+        "exclusive_other_logprob_gain": -0.729381016854729
+      }
+    },
+    "train": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": 0.27671194076538086,
+        "exclusive_selectivity": 0.09044768075857844,
+        "exclusive_own_logprob_gain": 0.18303314844767252,
+        "exclusive_other_logprob_gain": 0.09258546768909409,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.1044,
+          "tuesday": 1.9381,
+          "wednesday": 0.8527,
+          "thursday": 7.3215,
+          "friday": 0.821,
+          "saturday": 5.9772,
+          "sunday": 5.3764
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": 0.27671194076538086,
+        "exclusive_selectivity": 0.07169859914020413,
+        "exclusive_own_logprob_gain": 0.5609416507539295,
+        "exclusive_other_logprob_gain": 0.4892430516137254,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 12
+        },
+        "weekday_detection_scores": {
+          "monday": 2.3769,
+          "tuesday": 1.7685,
+          "wednesday": 1.3301,
+          "thursday": 3.5485,
+          "friday": 1.298,
+          "saturday": 3.7669,
+          "sunday": 2.9865
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": 0.27671194076538086,
+        "exclusive_selectivity": 0.055741533637046814,
+        "exclusive_own_logprob_gain": 0.8218478021167573,
+        "exclusive_other_logprob_gain": 0.7661062684797105,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.5949,
+          "tuesday": 2.5971,
+          "wednesday": 0.8906,
+          "thursday": 2.7272,
+          "friday": 0.8366,
+          "saturday": 1.1496,
+          "sunday": 2.2855
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": 0.27671194076538086,
+        "exclusive_selectivity": 0.015854913497432357,
+        "exclusive_own_logprob_gain": -0.058492887587774364,
+        "exclusive_other_logprob_gain": -0.07434780108520672,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 14,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 0.5614,
+          "tuesday": 0.5083,
+          "wednesday": 0.7369,
+          "thursday": 0.7202,
+          "friday": 0.6382,
+          "saturday": 0.4782,
+          "sunday": 0.8833
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 1.163416862487793,
+        "exclusive_selectivity": 0.30623162475725013,
+        "exclusive_own_logprob_gain": -0.48400906154087614,
+        "exclusive_other_logprob_gain": -0.7902406862981263
+      }
+    }
+  },
+  "2": {
+    "test": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.4497109688818455,
+        "exclusive_selectivity": 0.053541525851220025,
+        "exclusive_own_logprob_gain": 0.26891718591962543,
+        "exclusive_other_logprob_gain": 0.2153756600684054,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.2012,
+          "tuesday": 6.6542,
+          "wednesday": 4.7421,
+          "thursday": 3.6563,
+          "friday": 5.4362,
+          "saturday": 4.8735,
+          "sunday": 6.5836
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.4497109688818455,
+        "exclusive_selectivity": 0.03025139956956818,
+        "exclusive_own_logprob_gain": 0.3692833809625535,
+        "exclusive_other_logprob_gain": 0.3390319813929853,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.5553,
+          "tuesday": 6.6807,
+          "wednesday": 3.1859,
+          "thursday": 4.3337,
+          "friday": 4.9155,
+          "saturday": 5.288,
+          "sunday": 6.6529
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.4497109688818455,
+        "exclusive_selectivity": 0.047793915561799495,
+        "exclusive_own_logprob_gain": -0.04520890826270694,
+        "exclusive_other_logprob_gain": -0.09300282382450643,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.6981,
+          "tuesday": 6.6557,
+          "wednesday": 4.5543,
+          "thursday": 1.7165,
+          "friday": 5.119,
+          "saturday": 6.8179,
+          "sunday": 6.6877
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.4497109688818455,
+        "exclusive_selectivity": -0.08121127271581263,
+        "exclusive_own_logprob_gain": 0.15826538630894252,
+        "exclusive_other_logprob_gain": 0.23947665902475515,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 7,
+          "thursday": 11,
+          "friday": 15,
+          "saturday": 15,
+          "sunday": 11
+        },
+        "weekday_detection_scores": {
+          "monday": 1.6666,
+          "tuesday": 2.168,
+          "wednesday": 0.7839,
+          "thursday": 0.8828,
+          "friday": 2.4127,
+          "saturday": 1.0547,
+          "sunday": 0.6819
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 2.1335250101983547,
+        "exclusive_selectivity": 0.6989303770519438,
+        "exclusive_own_logprob_gain": 0.5395679700942266,
+        "exclusive_other_logprob_gain": -0.15936240695771717
+      }
+    },
+    "train": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.37719666212797165,
+        "exclusive_selectivity": 0.007555492931888217,
+        "exclusive_own_logprob_gain": 0.4543087141854422,
+        "exclusive_other_logprob_gain": 0.44675322125355404,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.6331,
+          "tuesday": 5.8236,
+          "wednesday": 3.7058,
+          "thursday": 6.5272,
+          "friday": 6.9029,
+          "saturday": 3.6381,
+          "sunday": 6.085
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.37719666212797165,
+        "exclusive_selectivity": 0.07220444971850763,
+        "exclusive_own_logprob_gain": 0.37139421417599633,
+        "exclusive_other_logprob_gain": 0.2991897644574887,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.7277,
+          "tuesday": 6.1129,
+          "wednesday": 3.906,
+          "thursday": 6.7316,
+          "friday": 4.9048,
+          "saturday": 2.3675,
+          "sunday": 6.191
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.37719666212797165,
+        "exclusive_selectivity": 0.141019342733281,
+        "exclusive_own_logprob_gain": 0.2851674102601551,
+        "exclusive_other_logprob_gain": 0.1441480675268741,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.5381,
+          "tuesday": 6.21,
+          "wednesday": 6.7817,
+          "thursday": 6.6608,
+          "friday": 6.8296,
+          "saturday": 2.1748,
+          "sunday": 6.2654
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.37719666212797165,
+        "exclusive_selectivity": 0.03544202265107915,
+        "exclusive_own_logprob_gain": 0.20338889530726842,
+        "exclusive_other_logprob_gain": 0.16794687265618927,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 12,
+          "tuesday": 16,
+          "wednesday": 9,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 15,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 0.9782,
+          "tuesday": 2.1792,
+          "wednesday": 2.8173,
+          "thursday": 2.5003,
+          "friday": 3.6675,
+          "saturday": 3.5783,
+          "sunday": 0.5045
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 1.9057484939694405,
+        "exclusive_selectivity": 0.5956274230432298,
+        "exclusive_own_logprob_gain": 0.5486183507101876,
+        "exclusive_other_logprob_gain": -0.047009072333042114
+      }
+    }
+  },
+  "4": {
+    "test": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.11851047351956367,
+        "exclusive_selectivity": 0.15143584555369757,
+        "exclusive_own_logprob_gain": -0.1586329255785261,
+        "exclusive_other_logprob_gain": -0.31006877113222364,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.3894,
+          "tuesday": 1.396,
+          "wednesday": 1.2712,
+          "thursday": 2.1424,
+          "friday": 5.8671,
+          "saturday": 7.1702,
+          "sunday": 5.2814
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.11851047351956367,
+        "exclusive_selectivity": 0.06941196577082294,
+        "exclusive_own_logprob_gain": 0.23535444622948057,
+        "exclusive_other_logprob_gain": 0.16594248045865762,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 4.8887,
+          "tuesday": 2.612,
+          "wednesday": 1.2036,
+          "thursday": 1.2811,
+          "friday": 6.4581,
+          "saturday": 7.1029,
+          "sunday": 4.9677
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.11851047351956367,
+        "exclusive_selectivity": 0.11336349895490068,
+        "exclusive_own_logprob_gain": 0.2577943688347226,
+        "exclusive_other_logprob_gain": 0.14443086987982193,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 4.8136,
+          "tuesday": 1.8864,
+          "wednesday": 1.1333,
+          "thursday": 1.2963,
+          "friday": 6.0095,
+          "saturday": 7.0895,
+          "sunday": 5.0631
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.11851047351956367,
+        "exclusive_selectivity": -0.07014843644130797,
+        "exclusive_own_logprob_gain": 0.0937324705578032,
+        "exclusive_other_logprob_gain": 0.16388090699911118,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 9,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 10,
+          "saturday": 12,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 4.3453,
+          "tuesday": 0.4886,
+          "wednesday": 0.3012,
+          "thursday": 0.4977,
+          "friday": 0.9237,
+          "saturday": 5.0427,
+          "sunday": 0.5288
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 3.545635472983122,
+        "exclusive_selectivity": 0.9392782716257941,
+        "exclusive_own_logprob_gain": 0.8415082409268334,
+        "exclusive_other_logprob_gain": -0.09777003069896073
+      }
+    },
+    "train": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.20037111127749085,
+        "exclusive_selectivity": -0.005351372772739047,
+        "exclusive_own_logprob_gain": 0.3413706507001604,
+        "exclusive_other_logprob_gain": 0.3467220234728995,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.7174,
+          "tuesday": 6.4128,
+          "wednesday": 0.639,
+          "thursday": 6.5891,
+          "friday": 4.881,
+          "saturday": 2.0524,
+          "sunday": 6.2971
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.20037111127749085,
+        "exclusive_selectivity": 0.05398220167539659,
+        "exclusive_own_logprob_gain": 0.1326287246885754,
+        "exclusive_other_logprob_gain": 0.07864652301317879,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.7686,
+          "tuesday": 5.2995,
+          "wednesday": 0.885,
+          "thursday": 6.7887,
+          "friday": 5.0001,
+          "saturday": 5.3763,
+          "sunday": 6.8717
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.20037111127749085,
+        "exclusive_selectivity": -0.009958175188373952,
+        "exclusive_own_logprob_gain": 0.36620538575308664,
+        "exclusive_other_logprob_gain": 0.3761635609414606,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.3078,
+          "tuesday": 6.4911,
+          "wednesday": 0.861,
+          "thursday": 6.6311,
+          "friday": 5.2234,
+          "saturday": 5.328,
+          "sunday": 4.2698
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.20037111127749085,
+        "exclusive_selectivity": 0.019083965569734573,
+        "exclusive_own_logprob_gain": 0.1931462628500802,
+        "exclusive_other_logprob_gain": 0.17406229728034564,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 13,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 11
+        },
+        "weekday_detection_scores": {
+          "monday": 3.0975,
+          "tuesday": 4.413,
+          "wednesday": 0.8508,
+          "thursday": 3.3321,
+          "friday": 0.7128,
+          "saturday": 0.5269,
+          "sunday": 4.5151
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 3.1853078952990472,
+        "exclusive_selectivity": 0.8719744857045866,
+        "exclusive_own_logprob_gain": 0.6857132457551502,
+        "exclusive_other_logprob_gain": -0.1862612399494364
+      }
+    }
+  },
+  "6": {
+    "test": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.16091233305633068,
+        "exclusive_selectivity": 0.023979855479583853,
+        "exclusive_own_logprob_gain": -0.11494521867661249,
+        "exclusive_other_logprob_gain": -0.13892507415619634,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 3.5968,
+          "tuesday": 0.7907,
+          "wednesday": 0.9649,
+          "thursday": 1.2222,
+          "friday": 2.4647,
+          "saturday": 4.6502,
+          "sunday": 4.5044
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.16091233305633068,
+        "exclusive_selectivity": 0.04678591408412017,
+        "exclusive_own_logprob_gain": 0.2319194816407703,
+        "exclusive_other_logprob_gain": 0.18513356755665017,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.7922,
+          "tuesday": 0.8078,
+          "wednesday": 3.005,
+          "thursday": 1.7532,
+          "friday": 4.4141,
+          "saturday": 7.104,
+          "sunday": 4.9922
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.16091233305633068,
+        "exclusive_selectivity": 0.06764985698585708,
+        "exclusive_own_logprob_gain": 0.21014912923177084,
+        "exclusive_other_logprob_gain": 0.14249927224591374,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.89,
+          "tuesday": 1.183,
+          "wednesday": 1.0408,
+          "thursday": 1.2393,
+          "friday": 0.5858,
+          "saturday": 3.6886,
+          "sunday": 4.224
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.16091233305633068,
+        "exclusive_selectivity": 0.020060221043725807,
+        "exclusive_own_logprob_gain": 0.12093202273050944,
+        "exclusive_other_logprob_gain": 0.10087180168678363,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 14,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 12,
+          "saturday": 11,
+          "sunday": 12
+        },
+        "weekday_detection_scores": {
+          "monday": 1.4952,
+          "tuesday": 0.9309,
+          "wednesday": 0.4483,
+          "thursday": 3.1447,
+          "friday": 0.9634,
+          "saturday": 1.0182,
+          "sunday": 1.1525
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 4.533244313672185,
+        "exclusive_selectivity": 1.6561861378805978,
+        "exclusive_own_logprob_gain": 2.0097449052901495,
+        "exclusive_other_logprob_gain": 0.3535587674095517
+      }
+    },
+    "train": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.33654946472961456,
+        "exclusive_selectivity": 0.023547337190913304,
+        "exclusive_own_logprob_gain": 0.44223462967645555,
+        "exclusive_other_logprob_gain": 0.41868729248554226,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.2705,
+          "tuesday": 4.6533,
+          "wednesday": 0.6249,
+          "thursday": 6.0873,
+          "friday": 4.1831,
+          "saturday": 1.2896,
+          "sunday": 2.7031
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.33654946472961456,
+        "exclusive_selectivity": 0.02927252212317572,
+        "exclusive_own_logprob_gain": -0.10296582040332612,
+        "exclusive_other_logprob_gain": -0.13223834252650185,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.1179,
+          "tuesday": 4.5233,
+          "wednesday": 0.5712,
+          "thursday": 4.9562,
+          "friday": 1.9949,
+          "saturday": 2.1158,
+          "sunday": 1.7536
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.33654946472961456,
+        "exclusive_selectivity": 0.10246017114037559,
+        "exclusive_own_logprob_gain": 0.15224528312683105,
+        "exclusive_other_logprob_gain": 0.049785111986455466,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.1633,
+          "tuesday": 5.2804,
+          "wednesday": 1.3854,
+          "thursday": 5.5523,
+          "friday": 4.4384,
+          "saturday": 1.3899,
+          "sunday": 4.2608
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.33654946472961456,
+        "exclusive_selectivity": 0.0032601035421802884,
+        "exclusive_own_logprob_gain": -0.5105921427408854,
+        "exclusive_other_logprob_gain": -0.5138522462830657,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 11,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 15,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.3122,
+          "tuesday": 0.7033,
+          "wednesday": 0.5313,
+          "thursday": 1.0748,
+          "friday": 0.4726,
+          "saturday": 0.7524,
+          "sunday": 1.0589
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 4.1626289448468015,
+        "exclusive_selectivity": 1.4757665852306499,
+        "exclusive_own_logprob_gain": 1.8088740961892265,
+        "exclusive_other_logprob_gain": 0.3331075109585765
+      }
+    }
+  },
+  "8": {
+    "test": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": 0.2740139253437519,
+        "exclusive_selectivity": -0.072725209895344,
+        "exclusive_own_logprob_gain": -0.5892475900195894,
+        "exclusive_other_logprob_gain": -0.5165223801242453,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.712,
+          "tuesday": 1.1914,
+          "wednesday": 1.0745,
+          "thursday": 2.1929,
+          "friday": 5.2592,
+          "saturday": 4.3263,
+          "sunday": 3.263
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": 0.2740139253437519,
+        "exclusive_selectivity": -0.08617305471783593,
+        "exclusive_own_logprob_gain": 0.3755648930867513,
+        "exclusive_other_logprob_gain": 0.4617379478045872,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.4861,
+          "tuesday": 1.4099,
+          "wednesday": 4.5437,
+          "thursday": 0.9941,
+          "friday": 5.5983,
+          "saturday": 4.0168,
+          "sunday": 1.6072
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": 0.2740139253437519,
+        "exclusive_selectivity": 0.0679318140305224,
+        "exclusive_own_logprob_gain": -0.6898161343165806,
+        "exclusive_other_logprob_gain": -0.757747948347103,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.7238,
+          "tuesday": 4.2091,
+          "wednesday": 5.643,
+          "thursday": 5.4631,
+          "friday": 5.3842,
+          "saturday": 6.9094,
+          "sunday": 3.403
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": 0.2740139253437519,
+        "exclusive_selectivity": -0.10145102286090453,
+        "exclusive_own_logprob_gain": -0.3193644569033668,
+        "exclusive_other_logprob_gain": -0.21791343404246227,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 14,
+          "thursday": 12,
+          "friday": 14,
+          "saturday": 13,
+          "sunday": 12
+        },
+        "weekday_detection_scores": {
+          "monday": 2.446,
+          "tuesday": 2.3577,
+          "wednesday": 0.4314,
+          "thursday": 0.8285,
+          "friday": 0.7621,
+          "saturday": 0.6795,
+          "sunday": 0.7397
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 5.324625421315432,
+        "exclusive_selectivity": 3.4411573828685853,
+        "exclusive_own_logprob_gain": 2.993756021772112,
+        "exclusive_other_logprob_gain": -0.447401361096473
+      }
+    },
+    "train": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": 0.3500934044132009,
+        "exclusive_selectivity": -0.207768265157938,
+        "exclusive_own_logprob_gain": -0.11731090999784924,
+        "exclusive_other_logprob_gain": 0.09045735516008876,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.671,
+          "tuesday": 5.9891,
+          "wednesday": 0.9545,
+          "thursday": 4.7413,
+          "friday": 6.1666,
+          "saturday": 3.4611,
+          "sunday": 3.8835
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": 0.3500934044132009,
+        "exclusive_selectivity": -0.13970817590043658,
+        "exclusive_own_logprob_gain": 0.21257979529244558,
+        "exclusive_other_logprob_gain": 0.3522879711928822,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 0.948,
+          "tuesday": 3.2122,
+          "wednesday": 0.699,
+          "thursday": 0.7992,
+          "friday": 2.3395,
+          "saturday": 1.038,
+          "sunday": 5.5459
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": 0.3500934044132009,
+        "exclusive_selectivity": -0.01003252218166987,
+        "exclusive_own_logprob_gain": 0.09372412590753465,
+        "exclusive_other_logprob_gain": 0.10375664808920451,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.8271,
+          "tuesday": 1.5307,
+          "wednesday": 0.7357,
+          "thursday": 5.1263,
+          "friday": 4.8422,
+          "saturday": 1.0653,
+          "sunday": 5.0488
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": 0.3500934044132009,
+        "exclusive_selectivity": -0.11564875198971658,
+        "exclusive_own_logprob_gain": -0.38791879018147785,
+        "exclusive_other_logprob_gain": -0.27227003819176127,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 12,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 13,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 4.443,
+          "tuesday": 2.2606,
+          "wednesday": 4.2553,
+          "thursday": 3.024,
+          "friday": 4.3345,
+          "saturday": 0.7118,
+          "sunday": 4.4178
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 5.147880117059685,
+        "exclusive_selectivity": 3.1329568737142144,
+        "exclusive_own_logprob_gain": 2.781324341183617,
+        "exclusive_other_logprob_gain": -0.3516325325305973
+      }
+    }
+  },
+  "10": {
+    "test": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.26569120213389397,
+        "exclusive_selectivity": 0.1444269668843065,
+        "exclusive_own_logprob_gain": 0.4984217030661447,
+        "exclusive_other_logprob_gain": 0.3539947361818382,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.9416,
+          "tuesday": 0.8543,
+          "wednesday": 0.547,
+          "thursday": 0.5344,
+          "friday": 5.0931,
+          "saturday": 0.808,
+          "sunday": 0.7584
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.26569120213389397,
+        "exclusive_selectivity": 0.10946093712534223,
+        "exclusive_own_logprob_gain": 0.21551110630943662,
+        "exclusive_other_logprob_gain": 0.10605016918409438,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.1971,
+          "tuesday": 1.0207,
+          "wednesday": 0.6319,
+          "thursday": 2.7748,
+          "friday": 4.4623,
+          "saturday": 0.5676,
+          "sunday": 0.8583
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.26569120213389397,
+        "exclusive_selectivity": -0.2971301746687719,
+        "exclusive_own_logprob_gain": -0.6147903941926502,
+        "exclusive_other_logprob_gain": -0.31766021952387835,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.4381,
+          "tuesday": 4.0939,
+          "wednesday": 3.7765,
+          "thursday": 1.8977,
+          "friday": 5.2912,
+          "saturday": 0.9086,
+          "sunday": 0.9263
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.26569120213389397,
+        "exclusive_selectivity": 0.19101045937055633,
+        "exclusive_own_logprob_gain": 0.4791038376944406,
+        "exclusive_other_logprob_gain": 0.28809337832388426,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 11,
+          "tuesday": 16,
+          "wednesday": 5,
+          "thursday": 8,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.1846,
+          "tuesday": 0.4762,
+          "wednesday": 0.9763,
+          "thursday": 3.5856,
+          "friday": 3.5995,
+          "saturday": 0.5312,
+          "sunday": 0.9789
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 6.485604364424944,
+        "exclusive_selectivity": 6.287382344404857,
+        "exclusive_own_logprob_gain": 4.687494323367164,
+        "exclusive_other_logprob_gain": -1.599888021037692
+      }
+    },
+    "train": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.24180124513804913,
+        "exclusive_selectivity": -0.043337720357591196,
+        "exclusive_own_logprob_gain": -0.5881373768761045,
+        "exclusive_other_logprob_gain": -0.5447996565185133,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 4.2025,
+          "tuesday": 5.5875,
+          "wednesday": 1.1678,
+          "thursday": 0.8695,
+          "friday": 0.9615,
+          "saturday": 1.6157,
+          "sunday": 0.7048
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.24180124513804913,
+        "exclusive_selectivity": -0.16003849277538912,
+        "exclusive_own_logprob_gain": 0.20119404792785645,
+        "exclusive_other_logprob_gain": 0.36123254070324556,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.0444,
+          "tuesday": 6.0487,
+          "wednesday": 1.3894,
+          "thursday": 6.3666,
+          "friday": 2.2897,
+          "saturday": 1.0586,
+          "sunday": 2.2259
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.24180124513804913,
+        "exclusive_selectivity": 0.10441262807164874,
+        "exclusive_own_logprob_gain": 0.10218470437186104,
+        "exclusive_other_logprob_gain": -0.002227923699787685,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.8119,
+          "tuesday": 1.0741,
+          "wednesday": 1.1897,
+          "thursday": 1.4485,
+          "friday": 0.9928,
+          "saturday": 1.974,
+          "sunday": 1.2353
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.24180124513804913,
+        "exclusive_selectivity": 0.19583080786590776,
+        "exclusive_own_logprob_gain": -0.15996898923601424,
+        "exclusive_other_logprob_gain": -0.355799797101922,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 12,
+          "thursday": 16,
+          "friday": 10,
+          "saturday": 16,
+          "sunday": 15
+        },
+        "weekday_detection_scores": {
+          "monday": 1.7464,
+          "tuesday": 1.1831,
+          "wednesday": 1.2952,
+          "thursday": 0.8636,
+          "friday": 0.4981,
+          "saturday": 0.8109,
+          "sunday": 2.1109
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 6.124640004709363,
+        "exclusive_selectivity": 5.9039065181499435,
+        "exclusive_own_logprob_gain": 4.398881855465117,
+        "exclusive_other_logprob_gain": -1.5050246626848267
+      }
+    }
+  },
+  "11": {
+    "test": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.10897258669137955,
+        "exclusive_selectivity": -0.12265063715832573,
+        "exclusive_own_logprob_gain": 0.2959643772670201,
+        "exclusive_other_logprob_gain": 0.4186150144253458,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 6.1289,
+          "tuesday": 0.5478,
+          "wednesday": 0.9509,
+          "thursday": 1.4578,
+          "friday": 0.7352,
+          "saturday": 1.0255,
+          "sunday": 1.0982
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.10897258669137955,
+        "exclusive_selectivity": -0.2593521819937797,
+        "exclusive_own_logprob_gain": -0.41628994260515484,
+        "exclusive_other_logprob_gain": -0.15693776061137518,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 2.7966,
+          "tuesday": 2.3504,
+          "wednesday": 0.5369,
+          "thursday": 5.114,
+          "friday": 5.1242,
+          "saturday": 5.8052,
+          "sunday": 0.8276
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.10897258669137955,
+        "exclusive_selectivity": -0.13382775442940847,
+        "exclusive_own_logprob_gain": -0.753435180300758,
+        "exclusive_other_logprob_gain": -0.6196074258713495,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.4376,
+          "tuesday": 0.6638,
+          "wednesday": 4.2934,
+          "thursday": 3.3801,
+          "friday": 0.3638,
+          "saturday": 1.0292,
+          "sunday": 5.7569
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.10897258669137955,
+        "exclusive_selectivity": -0.13313608077753866,
+        "exclusive_own_logprob_gain": -0.11367259706769671,
+        "exclusive_other_logprob_gain": 0.019463483709841967,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 11,
+          "thursday": 16,
+          "friday": 15,
+          "saturday": 11,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 4.4818,
+          "tuesday": 4.5714,
+          "wednesday": 1.5381,
+          "thursday": 3.9271,
+          "friday": 1.4965,
+          "saturday": 2.7636,
+          "sunday": 0.8328
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 4.491000615060329,
+        "exclusive_selectivity": 5.1012997304399805,
+        "exclusive_own_logprob_gain": 3.4493343716575984,
+        "exclusive_other_logprob_gain": -1.6519653587823822
+      }
+    },
+    "train": {
+      "snmf_s0": {
+        "core_weekday_logprob_gain": -0.006806300487369299,
+        "exclusive_selectivity": -0.4488336439466193,
+        "exclusive_own_logprob_gain": -0.5372068768455869,
+        "exclusive_other_logprob_gain": -0.0883732328989676,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.0599,
+          "tuesday": 1.2394,
+          "wednesday": 0.675,
+          "thursday": 0.788,
+          "friday": 0.6615,
+          "saturday": 1.0946,
+          "sunday": 1.3748
+        }
+      },
+      "snmf_s1": {
+        "core_weekday_logprob_gain": -0.006806300487369299,
+        "exclusive_selectivity": -0.044289585491198866,
+        "exclusive_own_logprob_gain": -0.4668693883078439,
+        "exclusive_other_logprob_gain": -0.42257980281664503,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 1.5755,
+          "tuesday": 0.8188,
+          "wednesday": 0.8083,
+          "thursday": 0.9137,
+          "friday": 1.2686,
+          "saturday": 3.2068,
+          "sunday": 0.8245
+        }
+      },
+      "snmf_s2": {
+        "core_weekday_logprob_gain": -0.006806300487369299,
+        "exclusive_selectivity": -0.05796903886255764,
+        "exclusive_own_logprob_gain": -1.032605841046288,
+        "exclusive_other_logprob_gain": -0.9746368021837303,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 16,
+          "sunday": 16
+        },
+        "weekday_detection_scores": {
+          "monday": 5.5601,
+          "tuesday": 4.6284,
+          "wednesday": 0.7078,
+          "thursday": 5.011,
+          "friday": 0.7064,
+          "saturday": 1.103,
+          "sunday": 0.6118
+        }
+      },
+      "random": {
+        "core_weekday_logprob_gain": -0.006806300487369299,
+        "exclusive_selectivity": -0.04951050824352673,
+        "exclusive_own_logprob_gain": 0.13601459775652205,
+        "exclusive_other_logprob_gain": 0.18552510600004876,
+        "core_group_size": 0,
+        "exclusive_group_sizes": {
+          "monday": 16,
+          "tuesday": 16,
+          "wednesday": 16,
+          "thursday": 16,
+          "friday": 16,
+          "saturday": 12,
+          "sunday": 13
+        },
+        "weekday_detection_scores": {
+          "monday": 0.9228,
+          "tuesday": 0.9163,
+          "wednesday": 0.8814,
+          "thursday": 4.045,
+          "friday": 4.1366,
+          "saturday": 5.0421,
+          "sunday": 4.2889
+        }
+      },
+      "oracle_bruteforce_groups": {
+        "core_weekday_logprob_gain": 4.262104584369808,
+        "exclusive_selectivity": 4.848550278782135,
+        "exclusive_own_logprob_gain": 3.2019495169321694,
+        "exclusive_other_logprob_gain": -1.6466007618499654
+      }
+    }
+  }
+}

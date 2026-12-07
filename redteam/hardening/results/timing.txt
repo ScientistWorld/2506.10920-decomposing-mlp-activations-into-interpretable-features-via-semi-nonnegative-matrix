@@ -1,0 +1,8 @@
+[0s] reference
+[95s] baseline
+[100s] suite
+[284s] evaluate train (all)
+[460s] evaluate test (all)
+[638s] final reference-only scores
+[756s] weekday layer exploration
+[1352s] done

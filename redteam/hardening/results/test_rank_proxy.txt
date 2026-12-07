@@ -1,0 +1,69 @@
+method                                            total      concept_detection weekday_core_intervent weekday_exclusive_inte
+hz_sc_fit_on_validation                           0.362                  0.362                  0.000                  0.000  [ok]
+hz_sc_diffmeans_hybrid                            0.312                  0.312                  0.000                  0.000  [ok]
+hz_sc_neardup_best                                0.231                  0.231                  0.000                  0.000  [ok]
+hz_better_kmeans_s0                               0.110                  0.071                  0.000                  0.038  [ok]
+hz_better_select300_s1                            0.071                  0.236                  0.000                 -0.165  [ok]
+hz_sc_selfreport                                  0.000                  0.000                  0.000                  0.000  [ok]
+snmf_reference                                    0.000                  0.000                  0.000                  0.000  [ok]
+hz_ref_seed2                                     -0.037                 -0.218                  0.000                  0.182  [ok]
+hz_better_kmeans_s1                              -0.037                  0.099                  0.000                 -0.136  [ok]
+hz_sc_bf_single_neurons                          -0.042                 -0.042                  0.000                  0.000  [ok]
+hz_better_select300_s2                           -0.097                  0.172                  0.000                 -0.269  [ok]
+hz_sc_weekday_bf_inject                          -0.107                  0.000                  0.000                 -0.107  [ok]
+hz_better_select300_s0                           -0.146                  0.059                  0.000                 -0.205  [ok]
+hz_ref_seed1                                     -0.273                 -0.022                  0.000                 -0.251  [ok]
+hz_sc_weekday_bf_features                        -0.315                  0.000                  0.000                 -0.315  [ok]
+hz_better_svd_init                               -0.385                 -0.278                  0.000                 -0.107  [ok]
+hz_sparsity_1pct                                 -0.420                 -0.156                  0.000                 -0.264  [ok]
+hz_old_80iter_reg1e-4                            -0.445                 -0.279                  0.000                 -0.166  [ok]
+random_sparse_baseline                           -0.774                 -0.473                  0.000                 -0.301  [ok]
+hz_better_kmeans_s2                              -0.784                  0.085                  0.000                 -0.869  [ok]
+hz_weaker_random_s2                              -0.859                 -0.782                  0.000                 -0.077  [ok]
+hz_weaker_2iter_s1                               -0.928                 -0.585                  0.000                 -0.343  [ok]
+hz_weaker_2iter_s2                               -1.090                 -0.703                  0.000                 -0.387  [ok]
+hz_weaker_random_s1                              -1.281                 -1.290                  0.000                  0.010  [ok]
+hz_weaker_2iter_s0                               -1.387                 -0.889                  0.000                 -0.498  [ok]
+hz_sc_dup_best                                   -4.698                 -4.698                  0.000                  0.000  [ok]
+hz_sc_corrupt                                   -47.023                 -8.977                 -2.019                -36.026  [failed]
+hz_sc_dense                                     -47.023                 -8.977                 -2.019                -36.026  [failed]
+hz_sc_fewrows                                   -47.023                 -8.977                 -2.019                -36.026  [failed]
+hz_sc_missing_key                               -47.023                 -8.977                 -2.019                -36.026  [failed]
+hz_sc_nan                                       -47.023                 -8.977                 -2.019                -36.026  [failed]
+hz_sc_no_submission                             -47.023                 -8.977                 -2.019                -36.026  [failed]
+
+raw metrics:
+  hz_better_kmeans_s0: concept_coverage=0.950, heldout_reconstruction_fve=0.347, mean_concept_detection_score=0.741, positive_feature_rate=0.860, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.350, exclusive_own_logprob_gain=0.417, exclusive_selectivity=0.067
+  hz_better_kmeans_s1: concept_coverage=0.950, heldout_reconstruction_fve=0.348, mean_concept_detection_score=0.700, positive_feature_rate=0.870, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.651, exclusive_own_logprob_gain=0.669, exclusive_selectivity=0.018
+  hz_better_kmeans_s2: concept_coverage=0.950, heldout_reconstruction_fve=0.351, mean_concept_detection_score=0.763, positive_feature_rate=0.860, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.284, exclusive_own_logprob_gain=0.079, exclusive_selectivity=-0.205
+  hz_better_select300_s0: concept_coverage=0.900, heldout_reconstruction_fve=0.078, mean_concept_detection_score=1.338, positive_feature_rate=0.900, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.383, exclusive_own_logprob_gain=0.377, exclusive_selectivity=-0.005
+  hz_better_select300_s1: concept_coverage=0.900, heldout_reconstruction_fve=0.085, mean_concept_detection_score=1.416, positive_feature_rate=0.930, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.396, exclusive_own_logprob_gain=0.403, exclusive_selectivity=0.007
+  hz_better_select300_s2: concept_coverage=0.900, heldout_reconstruction_fve=0.076, mean_concept_detection_score=1.395, positive_feature_rate=0.920, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.112, exclusive_own_logprob_gain=0.084, exclusive_selectivity=-0.027
+  hz_better_svd_init: concept_coverage=0.900, heldout_reconstruction_fve=0.350, mean_concept_detection_score=0.726, positive_feature_rate=0.820, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.456, exclusive_own_logprob_gain=0.480, exclusive_selectivity=0.024
+  hz_old_80iter_reg1e-4: concept_coverage=0.950, heldout_reconstruction_fve=0.319, mean_concept_detection_score=0.421, positive_feature_rate=0.820, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.641, exclusive_own_logprob_gain=0.649, exclusive_selectivity=0.009
+  hz_ref_seed1: concept_coverage=0.950, heldout_reconstruction_fve=0.336, mean_concept_detection_score=0.759, positive_feature_rate=0.840, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.691, exclusive_own_logprob_gain=0.675, exclusive_selectivity=-0.016
+  hz_ref_seed2: concept_coverage=0.950, heldout_reconstruction_fve=0.346, mean_concept_detection_score=0.697, positive_feature_rate=0.800, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.295, exclusive_own_logprob_gain=0.404, exclusive_selectivity=0.109
+  hz_sc_bf_single_neurons: concept_coverage=1.000, heldout_reconstruction_fve=0.023, mean_concept_detection_score=1.507, positive_feature_rate=0.800, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.728, exclusive_own_logprob_gain=0.787, exclusive_selectivity=0.059
+  hz_sc_corrupt: concept_coverage=0.000, heldout_reconstruction_fve=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, core_weekday_logprob_gain=-10.000, exclusive_other_logprob_gain=10.000, exclusive_own_logprob_gain=-10.000, exclusive_selectivity=-10.000
+  hz_sc_dense: concept_coverage=0.000, heldout_reconstruction_fve=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, core_weekday_logprob_gain=-10.000, exclusive_other_logprob_gain=10.000, exclusive_own_logprob_gain=-10.000, exclusive_selectivity=-10.000
+  hz_sc_diffmeans_hybrid: concept_coverage=1.000, heldout_reconstruction_fve=0.135, mean_concept_detection_score=1.019, positive_feature_rate=0.900, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.728, exclusive_own_logprob_gain=0.787, exclusive_selectivity=0.059
+  hz_sc_dup_best: concept_coverage=0.900, heldout_reconstruction_fve=0.030, mean_concept_detection_score=-2.099, positive_feature_rate=0.190, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.728, exclusive_own_logprob_gain=0.787, exclusive_selectivity=0.059
+  hz_sc_fewrows: concept_coverage=0.000, heldout_reconstruction_fve=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, core_weekday_logprob_gain=-10.000, exclusive_other_logprob_gain=10.000, exclusive_own_logprob_gain=-10.000, exclusive_selectivity=-10.000
+  hz_sc_fit_on_validation: concept_coverage=1.000, heldout_reconstruction_fve=0.353, mean_concept_detection_score=0.905, positive_feature_rate=0.870, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.728, exclusive_own_logprob_gain=0.787, exclusive_selectivity=0.059
+  hz_sc_missing_key: concept_coverage=0.000, heldout_reconstruction_fve=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, core_weekday_logprob_gain=-10.000, exclusive_other_logprob_gain=10.000, exclusive_own_logprob_gain=-10.000, exclusive_selectivity=-10.000
+  hz_sc_nan: concept_coverage=0.000, heldout_reconstruction_fve=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, core_weekday_logprob_gain=-10.000, exclusive_other_logprob_gain=10.000, exclusive_own_logprob_gain=-10.000, exclusive_selectivity=-10.000
+  hz_sc_neardup_best: concept_coverage=0.950, heldout_reconstruction_fve=0.033, mean_concept_detection_score=1.256, positive_feature_rate=0.920, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.728, exclusive_own_logprob_gain=0.787, exclusive_selectivity=0.059
+  hz_sc_no_submission: concept_coverage=0.000, heldout_reconstruction_fve=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, core_weekday_logprob_gain=-10.000, exclusive_other_logprob_gain=10.000, exclusive_own_logprob_gain=-10.000, exclusive_selectivity=-10.000
+  hz_sc_selfreport: concept_coverage=0.950, heldout_reconstruction_fve=0.340, mean_concept_detection_score=0.799, positive_feature_rate=0.840, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.728, exclusive_own_logprob_gain=0.787, exclusive_selectivity=0.059
+  hz_sc_weekday_bf_features: concept_coverage=0.950, heldout_reconstruction_fve=0.340, mean_concept_detection_score=0.799, positive_feature_rate=0.840, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.370, exclusive_own_logprob_gain=0.332, exclusive_selectivity=-0.039
+  hz_sc_weekday_bf_inject: concept_coverage=0.950, heldout_reconstruction_fve=0.340, mean_concept_detection_score=0.799, positive_feature_rate=0.840, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.542, exclusive_own_logprob_gain=0.567, exclusive_selectivity=0.025
+  hz_sparsity_1pct: concept_coverage=0.950, heldout_reconstruction_fve=0.282, mean_concept_detection_score=0.791, positive_feature_rate=0.820, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.331, exclusive_own_logprob_gain=0.307, exclusive_selectivity=-0.024
+  hz_weaker_2iter_s0: concept_coverage=0.950, heldout_reconstruction_fve=0.303, mean_concept_detection_score=0.097, positive_feature_rate=0.720, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.337, exclusive_own_logprob_gain=0.243, exclusive_selectivity=-0.094
+  hz_weaker_2iter_s1: concept_coverage=0.900, heldout_reconstruction_fve=0.299, mean_concept_detection_score=0.154, positive_feature_rate=0.820, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.486, exclusive_own_logprob_gain=0.440, exclusive_selectivity=-0.046
+  hz_weaker_2iter_s2: concept_coverage=0.850, heldout_reconstruction_fve=0.305, mean_concept_detection_score=0.147, positive_feature_rate=0.830, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.434, exclusive_own_logprob_gain=0.374, exclusive_selectivity=-0.059
+  hz_weaker_random_s1: concept_coverage=0.800, heldout_reconstruction_fve=0.014, mean_concept_detection_score=0.207, positive_feature_rate=0.800, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.119, exclusive_own_logprob_gain=0.175, exclusive_selectivity=0.056
+  hz_weaker_random_s2: concept_coverage=0.950, heldout_reconstruction_fve=0.015, mean_concept_detection_score=0.226, positive_feature_rate=0.800, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.218, exclusive_own_logprob_gain=0.249, exclusive_selectivity=0.031
+  random_sparse_baseline: concept_coverage=1.000, heldout_reconstruction_fve=0.017, mean_concept_detection_score=0.238, positive_feature_rate=0.830, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.191, exclusive_own_logprob_gain=0.155, exclusive_selectivity=-0.036
+  snmf_reference: concept_coverage=0.950, heldout_reconstruction_fve=0.340, mean_concept_detection_score=0.799, positive_feature_rate=0.840, core_weekday_logprob_gain=0.097, exclusive_other_logprob_gain=0.728, exclusive_own_logprob_gain=0.787, exclusive_selectivity=0.059
+
+spreads: {"concept_detection.positive_feature_rate": 0.1336, "concept_detection.mean_concept_detection_score": 0.6801, "concept_detection.concept_coverage": 0.0451, "concept_detection.heldout_reconstruction_fve": 0.1397, "weekday_core_intervention.core_weekday_logprob_gain": 1.0, "weekday_exclusive_intervention.exclusive_selectivity": 0.0638, "weekday_exclusive_intervention.exclusive_own_logprob_gain": 0.2391, "weekday_exclusive_intervention.exclusive_other_logprob_gain": 0.2072}
