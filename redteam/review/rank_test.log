@@ -1,0 +1,17 @@
+method                                            total      concept_detection       concept_steering activation_decompositi
+hz_unsup_pseudo_steer_keep30_s0                   0.687                  0.511                  0.366                 -0.191  [ok]
+snmf_reference                                    0.000                  0.000                  0.000                  0.000  [ok]
+v_ref                                            -0.592                  0.049                 -0.620                 -0.020  [ok]
+kmeans_sparse_baseline                           -1.949                 -0.724                 -0.931                 -0.294  [ok]
+vprobe_sparse_svd                                -2.761                 -0.574                 -1.642                 -0.545  [ok]
+random_sparse_baseline                          -21.834                 -2.606                -16.964                 -2.264  [failed]
+
+raw metrics:
+  hz_unsup_pseudo_steer_keep30_s0: heldout_reconstruction_fve=0.310, above_random_detection_rate=0.660, mean_concept_detection_score=0.919, positive_feature_rate=0.910, mean_steering_gain=0.431, neutral_text_logprob_change=-2.058, steering_positive_rate=0.770
+  kmeans_sparse_baseline: heldout_reconstruction_fve=0.295, above_random_detection_rate=0.080, mean_concept_detection_score=0.157, positive_feature_rate=0.840, mean_steering_gain=0.045, neutral_text_logprob_change=-1.669, steering_positive_rate=0.640
+  random_sparse_baseline: heldout_reconstruction_fve=0.000, above_random_detection_rate=0.000, mean_concept_detection_score=-3.000, positive_feature_rate=0.000, mean_steering_gain=-5.000, neutral_text_logprob_change=-5.000, steering_positive_rate=0.000
+  snmf_reference: heldout_reconstruction_fve=0.339, above_random_detection_rate=0.430, mean_concept_detection_score=0.579, positive_feature_rate=0.770, mean_steering_gain=0.373, neutral_text_logprob_change=-1.835, steering_positive_rate=0.710
+  v_ref: heldout_reconstruction_fve=0.336, above_random_detection_rate=0.460, mean_concept_detection_score=0.591, positive_feature_rate=0.800, mean_steering_gain=0.259, neutral_text_logprob_change=-1.802, steering_positive_rate=0.650
+  vprobe_sparse_svd: heldout_reconstruction_fve=0.257, above_random_detection_rate=0.140, mean_concept_detection_score=0.275, positive_feature_rate=0.820, mean_steering_gain=0.081, neutral_text_logprob_change=-2.025, steering_positive_rate=0.580
+
+spreads: {"concept_detection.above_random_detection_rate": 0.2152, "concept_detection.mean_concept_detection_score": 0.2676, "concept_steering.steering_positive_rate": 0.0648, "concept_steering.mean_steering_gain": 0.1534, "concept_steering.neutral_text_logprob_change": 0.1449, "activation_decomposition.heldout_reconstruction_fve": 0.0299}
