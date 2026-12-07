@@ -1,8 +1,8 @@
 #!/bin/bash
 # Score one method directory on the visible validation slice.
 #
-# The evaluator reads only <checkpoint-dir>/submission.pt (general_Z and
-# time_units_Z, each [3072, 100]) and recomputes every metric with GPT-2.
+# The evaluator reads only <checkpoint-dir>/submission.pt (general_Z, a
+# [3072, 100] feature matrix) and recomputes every metric with GPT-2.
 # It uses only code in eval/ and never imports method/.
 #
 # Usage: bash scripts/evaluate.sh checkpoints/snmf_reference

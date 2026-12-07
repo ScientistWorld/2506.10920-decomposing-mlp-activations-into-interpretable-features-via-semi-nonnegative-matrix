@@ -1,15 +1,10 @@
 """Fit SNMF features on GPT-2 Small MLP activations and write a submission.
 
-Produces ``<output-dir>/submission.pt`` with
-
-* ``general_Z``    -- ``[3072, 100]`` features of layer-0 MLP activations of the
-                      paper's 20-concept corpus (concept-detection experiment);
-* ``time_units_Z`` -- ``[3072, 100]`` features of layer-``TIME_UNITS_LAYER``
-                      MLP activations of the time-units corpus (weekday
-                      neuron-group experiment);
-
-plus ``method_outputs.json`` with diagnostics (loss history, the method's own
-top-context labels). The evaluators only read ``submission.pt``.
+Produces ``<output-dir>/submission.pt`` with ``general_Z``: the ``[3072, 100]``
+feature matrix Z of the factorization A ~= ZY of layer-0 MLP activations of the
+paper's 20-concept corpus. ``method_outputs.json`` holds diagnostics (loss
+history, the method's own top-context labels). The evaluators only read
+``submission.pt``.
 """
 
 from __future__ import annotations
@@ -28,7 +23,6 @@ from data.concept_data import GPT2_PATH, collect_mlp_activations, records
 from method.snmf import snmf
 
 GENERAL_LAYER = 0
-TIME_UNITS_LAYER = 0
 N_FEATURES = 100
 TOP_CONTEXT_TOKENS = 20
 
@@ -105,8 +99,6 @@ def main() -> None:
     p.add_argument("--reg", type=float, default=1e-6)
     p.add_argument("--init", choices=["random", "svd", "kmeans"], default="random")
     p.add_argument("--select-from", type=int, default=0, help="fit this many features and keep the best --features (variant)")
-    p.add_argument("--general-layer", type=int, default=GENERAL_LAYER)
-    p.add_argument("--time-units-layer", type=int, default=TIME_UNITS_LAYER)
     args = p.parse_args()
 
     random.seed(args.seed)
@@ -115,16 +107,15 @@ def main() -> None:
     tok, model = load_model(device)
     k_fit = args.select_from if args.select_from > args.features else None
 
-    z_gen, info_gen = fit_corpus(model, tok, "general", args.general_layer, args, device, k_fit)
-    z_tu, info_tu = fit_corpus(model, tok, "time_units", args.time_units_layer, args, device, k_fit)
+    z_gen, info_gen = fit_corpus(model, tok, "general", GENERAL_LAYER, args, device, k_fit)
 
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    torch.save({"general_Z": z_gen.contiguous(), "time_units_Z": z_tu.contiguous()}, out / "submission.pt")
+    torch.save({"general_Z": z_gen.contiguous()}, out / "submission.pt")
     (out / "method_outputs.json").write_text(
-        json.dumps({"config": vars(args), "device": str(device), "general": info_gen, "time_units": info_tu}, indent=2) + "\n"
+        json.dumps({"config": vars(args), "device": str(device), "general": info_gen}, indent=2) + "\n"
     )
-    print(f"wrote {out}/submission.pt  general={tuple(z_gen.shape)} time_units={tuple(z_tu.shape)}")
+    print(f"wrote {out}/submission.pt  general_Z={tuple(z_gen.shape)}")
 
 
 if __name__ == "__main__":

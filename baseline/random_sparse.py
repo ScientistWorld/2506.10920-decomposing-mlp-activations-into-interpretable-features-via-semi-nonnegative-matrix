@@ -37,7 +37,7 @@ def main() -> None:
     gen = torch.Generator().manual_seed(args.seed)
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    torch.save({"general_Z": random_sparse(gen), "time_units_Z": random_sparse(gen)}, out / "submission.pt")
+    torch.save({"general_Z": random_sparse(gen)}, out / "submission.pt")
     print(f"wrote {out}/submission.pt")
 
 

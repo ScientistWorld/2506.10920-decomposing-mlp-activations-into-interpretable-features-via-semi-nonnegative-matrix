@@ -1,5 +1,9 @@
 """Diagnostic: at which GPT-2 Small layer does the weekday neuron-group effect exist?
 
+HISTORICAL: ran in job 0e571266-40f against the evaluator at commit 5afc99f
+(which still had the weekday experiments). Results are in
+results/weekday_layer_exploration.json; to rerun, check out that commit.
+
 For each layer, fits the reference SNMF on the time-units corpus (3 seeds),
 plus random sparse features, and scores them with the weekday part of both
 evaluators (layer patched in). Also scores "oracle" groups found by

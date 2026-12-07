@@ -1,5 +1,5 @@
 {
-  "_note": "Visible validation inputs for the train-side evaluator: activating sentences per corpus concept, a neutral pool on unrelated topics, weekday sentences, and intervention prompts. Disjoint from the training corpus and from the hidden test inputs.",
+  "_note": "Visible validation inputs for the train-side evaluator: held-out activating sentences per corpus concept (4 each) and a pool of sentences on unrelated topics. Disjoint from the training corpus and from the hidden test inputs.",
   "general": {
     "active_verbs": [
       "The gardener energetically pruned the hedges, while the homeowner happily watered the flower beds and swept the stone path.",
@@ -143,64 +143,5 @@
     "Iceland sits on the boundary between two tectonic plates, so geysers and hot springs dot its landscape.",
     "Starlings gather at dusk in enormous flocks that twist and swirl across the sky in shifting shapes.",
     "Pine forests stay green through winter because their needles are coated with wax that resists freezing."
-  ],
-  "weekday": {
-    "monday": [
-      "Monday evening was set aside for laundry and meal preparation.",
-      "The clinic accepts walk-in appointments every Monday morning.",
-      "On Monday the orchestra rehearsed the opening movement twice.",
-      "The newsletter is drafted on Monday and published on Tuesday.",
-      "Monday traffic slowed near the bridge after the first snowfall."
-    ],
-    "tuesday": [
-      "Tuesday breakfast featured oatmeal, pears, and strong coffee.",
-      "The repair shop returns completed bicycles on Tuesday afternoon.",
-      "On Tuesday the choir practiced harmonies in the chapel.",
-      "The mayor gives office hours every Tuesday near city hall.",
-      "Tuesday shipments arrived with labels sorted by neighborhood."
-    ],
-    "wednesday": [
-      "Wednesday dinner was a simple stew with warm bread.",
-      "The theater discounts balcony seats on Wednesday evenings.",
-      "On Wednesday the botanist cataloged seedlings in the nursery.",
-      "Wednesday meetings often include maps of the construction site.",
-      "The ferry crew practices emergency drills every Wednesday."
-    ],
-    "thursday": [
-      "Thursday tea was served with lemon biscuits and marmalade.",
-      "The gallery opens a new exhibit every Thursday evening.",
-      "On Thursday the dentist reviewed x-rays with three patients.",
-      "Thursday training emphasized balance, footwork, and careful timing.",
-      "The warehouse counts replacement parts every Thursday."
-    ],
-    "friday": [
-      "Friday lunch included roasted vegetables and a slice of pie.",
-      "The school band performs in the courtyard every Friday.",
-      "On Friday the florist arranged lilies for weekend weddings.",
-      "Friday traffic moved slowly toward the stadium.",
-      "The manager signs payroll forms each Friday morning."
-    ],
-    "saturday": [
-      "Saturday brunch lasted until the rain stopped.",
-      "The museum runs craft sessions for children every Saturday.",
-      "On Saturday the cyclists followed a route along the canal.",
-      "Saturday fireworks reflected across the harbor.",
-      "The carpenter teaches a workshop each Saturday morning."
-    ],
-    "sunday": [
-      "Sunday breakfast was slow and full of conversation.",
-      "The cathedral bells ring every Sunday at noon.",
-      "On Sunday the gardener rested beside the tomato vines.",
-      "Sunday letters were stacked neatly on the kitchen counter.",
-      "The ferry runs a shorter schedule on Sunday evenings."
-    ]
-  },
-  "prompts": [
-    "I believe that",
-    "He said that",
-    "The truth is that",
-    "They agreed that",
-    "It is clear that",
-    "You know that"
   ]
 }

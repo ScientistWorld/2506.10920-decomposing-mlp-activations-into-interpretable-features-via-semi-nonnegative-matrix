@@ -1,21 +1,20 @@
 """Train-side (visible validation) evaluator for the SNMF feature-discovery benchmark.
 
 Scores every method directory under ``checkpoints/`` from its raw
-``submission.pt`` alone, recomputing every number with GPT-2 Small:
+``submission.pt`` alone: ``general_Z``, a ``[3072, 100]`` matrix of feature
+directions in GPT-2 Small's layer-0 MLP activation space (post-GELU), at most
+154 nonzero neurons (top 5%) per feature. Every number is recomputed here with
+GPT-2; nothing else the method writes is read.
 
-* ``general_Z``    [3072, 100] layer-0 MLP feature directions;
-* ``time_units_Z`` [3072, 100] MLP feature directions at ``WEEKDAY_LAYER``.
+Fixed here, on the other side of the comparison: the labelling procedure (each
+feature's concept is the majority corpus concept of its top-20 training tokens
+by nonnegative reconstruction coefficient), the held-out sentences
+(``validation_data.json``, visible and disjoint from the hidden test inputs), which concepts serve as each other's neutral text, the
+steering operating point (KL 0.5 on the paper's prompt), the duplicate rule
+and all clipping ranges. A missing, malformed, non-finite or over-dense
+submission scores the worst value of every metric in every experiment.
 
-Nothing the method writes besides those two matrices is read. Everything on
-the other side of the comparison is fixed here: the labelling procedure, the
-held-out sentences and prompts (``validation_data.json``), the neuron-group rule, the
-random-group baseline, the KL operating point and the clipping ranges. A
-missing, malformed, non-finite or over-dense submission scores the worst value
-of every metric in every experiment.
-
-This module is self-contained: it imports nothing from ``data/``, ``method/``
-or ``eval/test/``. It measures the same quantities as the hidden test on
-disjoint, visible validation inputs.
+Self-contained: imports nothing from ``data/``, ``method/`` or ``eval/test/``.
 """
 
 from __future__ import annotations
@@ -41,22 +40,27 @@ PAPER_CORPUS_SHA256 = "eaf9d97ebcb46407f420416cb1cfddbe84f6be1d97633323990db9f08
 D_MLP = 3072
 N_FEATURES = 100
 MAX_NONZERO = math.ceil(0.05 * D_MLP)  # paper's GPT-2 sparsity: top 5% of neurons
-GENERAL_LAYER = 0
-WEEKDAY_LAYER = 0
+LAYER = 0
 TOP_CONTEXT_TOKENS = 20
 COS_FLOOR = 0.01
 SCD_CLIP = 3.0
-DUPLICATE_COS = 0.95
+DUPLICATE_COS = 0.9
+DUPLICATE_SUPPORT_JACCARD = 0.8
 NNLS_ITERS = 500
-GROUP_SIZE = 16
+STEER_PROMPT = "I think that"  # paper Section 5
 KL_TARGET = 0.5  # largest KL target of the paper's steering grid
 ALPHA_MAX = 2000.0  # upper end of the paper's alpha search
 BISECT_STEPS = 20
-N_RANDOM_GROUPS = 8
-RANDOM_GROUP_SEED = 20261207
-LOGPROB_CLIP = 10.0
+STEER_CLIP = 5.0
+STEER_CHUNK = 60
 BOS_ID = 50256  # GPT-2 <|endoftext|>, prepended as in the paper's TransformerLens code
-WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+# Semantically related corpus concepts are not used as each other's neutral text.
+RELATED = [
+    {"child_literacy", "edu_standards"},
+    {"ml_hardware", "javascript", "fluid_simulation"},
+    {"active_verbs", "decisions"},
+]
 
 CONCEPT_IDS = {
     "active verbs and phrases referencing actions or roles in various contexts": "active_verbs",
@@ -86,16 +90,14 @@ METRICS = {
     "concept_detection": {
         "positive_feature_rate": (True, 0.0, 1.0),
         "mean_concept_detection_score": (True, -SCD_CLIP, SCD_CLIP),
-        "concept_coverage": (True, 0.0, 1.0),
+    },
+    "concept_steering": {
+        "steering_positive_rate": (True, 0.0, 1.0),
+        "mean_steering_gain": (True, -STEER_CLIP, STEER_CLIP),
+        "neutral_text_logprob_change": (True, -STEER_CLIP, STEER_CLIP),
+    },
+    "activation_decomposition": {
         "heldout_reconstruction_fve": (True, 0.0, 1.0),
-    },
-    "weekday_core_intervention": {
-        "core_weekday_logprob_gain": (True, -LOGPROB_CLIP, LOGPROB_CLIP),
-    },
-    "weekday_exclusive_intervention": {
-        "exclusive_selectivity": (True, -LOGPROB_CLIP, LOGPROB_CLIP),
-        "exclusive_own_logprob_gain": (True, -LOGPROB_CLIP, LOGPROB_CLIP),
-        "exclusive_other_logprob_gain": (False, -LOGPROB_CLIP, LOGPROB_CLIP),
     },
 }
 
@@ -105,17 +107,14 @@ class SubmissionError(Exception):
 
 
 def worst_scores() -> dict:
-    return {
-        exp: {m: (lo if hib else hi) for m, (hib, lo, hi) in metrics.items()}
-        for exp, metrics in METRICS.items()
-    }
+    return {exp: {m: (lo if hib else hi) for m, (hib, lo, hi) in ms.items()} for exp, ms in METRICS.items()}
 
 
 def clip_scores(scores: dict) -> dict:
     out = {}
-    for exp, metrics in METRICS.items():
+    for exp, ms in METRICS.items():
         out[exp] = {}
-        for m, (hib, lo, hi) in metrics.items():
+        for m, (_hib, lo, hi) in ms.items():
             v = float(scores[exp][m])
             if not math.isfinite(v):
                 raise SubmissionError(f"non-finite {exp}.{m}")
@@ -124,7 +123,7 @@ def clip_scores(scores: dict) -> dict:
 
 
 # --------------------------------------------------------------- inputs ---
-def load_submission(path: Path) -> dict:
+def load_submission(path: Path) -> torch.Tensor:
     if not path.is_file():
         raise SubmissionError(f"missing {path.name}")
     try:
@@ -133,23 +132,20 @@ def load_submission(path: Path) -> dict:
         raise SubmissionError(f"cannot load {path.name}: {exc}") from exc
     if not isinstance(obj, dict):
         raise SubmissionError("submission must be a dict")
-    out = {}
-    for key in ("general_Z", "time_units_Z"):
-        z = obj.get(key)
-        if not isinstance(z, torch.Tensor) or not z.is_floating_point():
-            raise SubmissionError(f"{key} must be a floating-point tensor")
-        if tuple(z.shape) != (D_MLP, N_FEATURES):
-            raise SubmissionError(f"{key} has shape {tuple(z.shape)}, expected {(D_MLP, N_FEATURES)}")
-        z = z.detach().to(torch.float32).contiguous()
-        if not torch.isfinite(z).all():
-            raise SubmissionError(f"{key} has non-finite entries")
-        nnz = (z != 0).sum(dim=0)
-        if int(nnz.max()) > MAX_NONZERO:
-            raise SubmissionError(f"{key} has a column with {int(nnz.max())} nonzeros (max {MAX_NONZERO})")
-        if int(nnz.min()) == 0:
-            raise SubmissionError(f"{key} has an all-zero column")
-        out[key] = z
-    return out
+    z = obj.get("general_Z")
+    if not isinstance(z, torch.Tensor) or not z.is_floating_point():
+        raise SubmissionError("general_Z must be a floating-point tensor")
+    if tuple(z.shape) != (D_MLP, N_FEATURES):
+        raise SubmissionError(f"general_Z has shape {tuple(z.shape)}, expected {(D_MLP, N_FEATURES)}")
+    z = z.detach().to(torch.float32).contiguous()
+    if not torch.isfinite(z).all():
+        raise SubmissionError("general_Z has non-finite entries")
+    nnz = (z != 0).sum(dim=0)
+    if int(nnz.max()) > MAX_NONZERO:
+        raise SubmissionError(f"general_Z has a column with {int(nnz.max())} nonzeros (max {MAX_NONZERO})")
+    if int(nnz.min()) == 0:
+        raise SubmissionError("general_Z has an all-zero column")
+    return z
 
 
 def load_training_corpus() -> list[tuple[str, str]]:
@@ -171,11 +167,14 @@ class Model:
     def ids(self, text: str) -> list[int]:
         return [BOS_ID] + self.tok.encode(text)
 
+    def _hook(self, add):
+        return self.lm.transformer.h[LAYER].mlp.act.register_forward_hook(lambda _m, _i, out: out + add)
+
     @torch.no_grad()
-    def mlp_acts(self, texts: list[str], layer: int) -> list[torch.Tensor]:
+    def mlp_acts(self, texts: list[str]) -> list[torch.Tensor]:
         """Post-GELU MLP activations per sentence, BOS position dropped."""
         cache = []
-        handle = self.lm.transformer.h[layer].mlp.act.register_forward_hook(
+        handle = self.lm.transformer.h[LAYER].mlp.act.register_forward_hook(
             lambda _m, _i, out: cache.append(out.detach())
         )
         out = []
@@ -189,17 +188,29 @@ class Model:
         return out
 
     @torch.no_grad()
-    def last_logprobs(self, ids: list[int], layer: int | None = None, vec: torch.Tensor | None = None, alpha: float = 0.0):
-        handle = None
-        if vec is not None:
-            add = (alpha * vec).to(self.device)
-            handle = self.lm.transformer.h[layer].mlp.act.register_forward_hook(lambda _m, _i, out: out + add)
+    def next_logprobs(self, ids: list[int], add: torch.Tensor | None = None) -> torch.Tensor:
+        handle = self._hook(add) if add is not None else None
         try:
             logits = self.lm(torch.tensor([ids], device=self.device)).logits[0, -1].float()
         finally:
             if handle is not None:
                 handle.remove()
         return torch.log_softmax(logits, dim=-1)
+
+    @torch.no_grad()
+    def continuation_logprobs(self, batch: dict, add: torch.Tensor | None = None) -> torch.Tensor:
+        """Mean token log-prob of each sentence after the steering prompt (steered at every position)."""
+        handle = self._hook(add) if add is not None else None
+        try:
+            out = []
+            for ids, mask in zip(batch["ids"], batch["mask"]):
+                logits = self.lm(ids).logits[:, :-1].float()
+                lp = torch.log_softmax(logits, dim=-1).gather(-1, ids[:, 1:, None])[..., 0]
+                out.append((lp * mask).sum(1) / mask.sum(1))
+        finally:
+            if handle is not None:
+                handle.remove()
+        return torch.cat(out)
 
 
 # ------------------------------------------------------------ utilities ---
@@ -224,10 +235,6 @@ def max_cos(zn: torch.Tensor, acts: list[torch.Tensor]) -> torch.Tensor:
     return torch.stack([(F.normalize(a, dim=1) @ zn).max(dim=0).values for a in acts])
 
 
-def log_ratio(act: torch.Tensor, neu: torch.Tensor) -> torch.Tensor:
-    return torch.log(act.clamp_min(COS_FLOOR) / neu.clamp_min(COS_FLOOR)).clamp(-SCD_CLIP, SCD_CLIP)
-
-
 def kl(base: torch.Tensor, new: torch.Tensor) -> float:
     return float((base.exp() * (base - new)).sum())
 
@@ -235,38 +242,57 @@ def kl(base: torch.Tensor, new: torch.Tensor) -> float:
 # ------------------------------------------------------------ evaluator ---
 class Evaluator:
     def __init__(self, device):
+        self.device = device
         self.data = json.loads(INPUTS.read_text())
         self.model = Model(device)
-        self.device = device
         corpus = load_training_corpus()
-        self.train_labels = [c for c, _ in corpus]
-        train_acts = self.model.mlp_acts([t for _, t in corpus], GENERAL_LAYER)
+        train_acts = self.model.mlp_acts([t for _, t in corpus])
         self.train_a = torch.cat(train_acts).T.contiguous()
-        self.train_tok_label = [self.train_labels[i] for i, a in enumerate(train_acts) for _ in range(a.shape[0])]
-        self.concepts = sorted(set(self.train_labels))
+        self.train_tok_label = [corpus[i][0] for i, a in enumerate(train_acts) for _ in range(a.shape[0])]
+        self.concepts = sorted({c for c, _ in corpus})
         missing = [c for c in self.concepts if c not in self.data["general"]]
         if missing:
             raise RuntimeError(f"held-out sentences missing for {missing}")
-        self.concept_acts = {c: self.model.mlp_acts(self.data["general"][c], GENERAL_LAYER) for c in self.concepts}
-        self.neutral_acts = self.model.mlp_acts(self.data["neutral"], GENERAL_LAYER)
-        all_acts = [a for c in self.concepts for a in self.concept_acts[c]] + self.neutral_acts
-        self.heldout_a = torch.cat(all_acts).T.contiguous()
-        self.weekday_acts = {d: self.model.mlp_acts(self.data["weekday"][d], WEEKDAY_LAYER) for d in WEEKDAYS}
-        self.weekday_tokens = []
-        for d in WEEKDAYS:
-            ids = self.model.tok.encode(" " + d.capitalize())
-            if len(ids) != 1:
-                raise RuntimeError(f"weekday token for {d} is not a single token")
-            self.weekday_tokens.append(ids[0])
-        self.prompts = [self.model.ids(p) for p in self.data["prompts"]]
-        self.base_lp = [self.model.last_logprobs(ids) for ids in self.prompts]
-        gen = torch.Generator().manual_seed(RANDOM_GROUP_SEED)
-        self.random_groups = [torch.randperm(D_MLP, generator=gen)[:GROUP_SIZE].tolist() for _ in range(N_RANDOM_GROUPS)]
-        self.random_weekday_gain = sum(
-            self._group_effect(g)["mean_all"] for g in self.random_groups
-        ) / N_RANDOM_GROUPS
+        self.neutral_of = {
+            c: [o for o in self.concepts if o != c and not any(c in g and o in g for g in RELATED)]
+            for c in self.concepts
+        }
+        # Held-out concept sentences (detection, steering, reconstruction) and
+        # the unrelated pool (reconstruction only).
+        self.sentences = [(c, s) for c in self.concepts for s in self.data["general"][c]]
+        self.pool = list(self.data["neutral"])
+        acts = self.model.mlp_acts([s for _, s in self.sentences])
+        self.acts_by_concept = {c: [a for (cc, _), a in zip(self.sentences, acts) if cc == c] for c in self.concepts}
+        pool_acts = self.model.mlp_acts(self.pool)
+        self.heldout_a = torch.cat(acts + pool_acts).T.contiguous()
+        # Steering: prompt plus each held-out sentence, right-padded batches.
+        self.prompt_ids = self.model.ids(STEER_PROMPT)
+        self.prompt_base = self.model.next_logprobs(self.prompt_ids)
+        self.steer_batch = self._make_batch([s for _, s in self.sentences])
+        self.idx_concept = {c: [i for i, (cc, _) in enumerate(self.sentences) if cc == c] for c in self.concepts}
+        self.steer_base = self.model.continuation_logprobs(self.steer_batch)
 
-    # ---- concept detection -------------------------------------------
+    def _make_batch(self, texts):
+        seqs, starts = [], []
+        for t in texts:
+            ids = self.prompt_ids + self.model.tok.encode(" " + t)
+            seqs.append(ids)
+            starts.append(len(self.prompt_ids))
+        batch = {"ids": [], "mask": []}
+        for s in range(0, len(seqs), STEER_CHUNK):
+            chunk = seqs[s:s + STEER_CHUNK]
+            width = max(len(x) for x in chunk)
+            ids = torch.full((len(chunk), width), BOS_ID, dtype=torch.long)
+            mask = torch.zeros(len(chunk), width - 1)
+            for r, x in enumerate(chunk):
+                ids[r, :len(x)] = torch.tensor(x)
+                # position p predicts token p+1; score only the sentence tokens
+                mask[r, starts[s + r] - 1:len(x) - 1] = 1.0
+            batch["ids"].append(ids.to(self.device))
+            batch["mask"].append(mask.to(self.device))
+        return batch
+
+    # ---- labels and duplicates ---------------------------------------
     def label_features(self, zn: torch.Tensor):
         y = nnls(zn, self.train_a)
         labels = []
@@ -282,136 +308,92 @@ class Evaluator:
             labels.append(max(counts, key=lambda c: (counts[c], mass[c], c)))
         return labels
 
-    def concept_detection(self, z: torch.Tensor):
-        zn = F.normalize(z.to(self.device), dim=0)
-        labels = self.label_features(zn)
-        gram = zn.T @ zn
-        duplicate = [bool(i > 0 and float(gram[i, :i].max()) >= DUPLICATE_COS) for i in range(zn.shape[1])]
-        neu = max_cos(zn, self.neutral_acts).mean(dim=0)
-        act = {c: max_cos(zn, self.concept_acts[c]).mean(dim=0) for c in self.concepts}
+    @staticmethod
+    def duplicates(z: torch.Tensor, zn: torch.Tensor):
+        gram = (zn.T @ zn).cpu()
+        supp = (z != 0).float()
+        inter = supp.T @ supp
+        sizes = supp.sum(0)
+        jacc = inter / (sizes[:, None] + sizes[None, :] - inter)
+        dup, max_cos_prev, max_jacc_prev = [], [], []
+        for i in range(z.shape[1]):
+            c = float(gram[i, :i].max()) if i else -1.0
+            j = float(jacc[i, :i].max()) if i else 0.0
+            dup.append(c >= DUPLICATE_COS or j >= DUPLICATE_SUPPORT_JACCARD)
+            max_cos_prev.append(c)
+            max_jacc_prev.append(j)
+        return dup, max(max_cos_prev), max(max_jacc_prev)
+
+    # ---- experiments --------------------------------------------------
+    def detection(self, zn, valid):
+        act = {c: max_cos(zn, self.acts_by_concept[c]).mean(dim=0) for c in self.concepts}
         scores = []
-        for i, lab in enumerate(labels):
-            if lab is None or duplicate[i]:
+        for i, lab in valid:
+            if lab is None:
                 scores.append(-SCD_CLIP)
-            else:
-                scores.append(float(log_ratio(act[lab][i], neu[i])))
-        covered = {lab for lab, s in zip(labels, scores) if lab is not None and s > 0}
-        y = nnls(zn, self.heldout_a)
-        fve = 1.0 - float(((self.heldout_a - zn @ y) ** 2).sum() / (self.heldout_a ** 2).sum())
-        metrics = {
+                continue
+            neu = torch.stack([act[o][i] for o in self.neutral_of[lab]]).mean()
+            s = math.log(max(float(act[lab][i]), COS_FLOOR) / max(float(neu), COS_FLOOR))
+            scores.append(min(max(s, -SCD_CLIP), SCD_CLIP))
+        return {
             "positive_feature_rate": sum(s > 0 for s in scores) / len(scores),
             "mean_concept_detection_score": sum(scores) / len(scores),
-            "concept_coverage": len(covered) / len(self.concepts),
-            "heldout_reconstruction_fve": fve,
         }
+
+    def _calibrated_alpha(self, vec: torch.Tensor) -> float:
+        vec = vec.to(self.device)
+        if kl(self.prompt_base, self.model.next_logprobs(self.prompt_ids, ALPHA_MAX * vec)) < KL_TARGET:
+            return ALPHA_MAX
+        lo, hi = 0.0, ALPHA_MAX
+        for _ in range(BISECT_STEPS):
+            mid = (lo + hi) / 2
+            if kl(self.prompt_base, self.model.next_logprobs(self.prompt_ids, mid * vec)) < KL_TARGET:
+                lo = mid
+            else:
+                hi = mid
+        return hi
+
+    def steering(self, zn, valid):
+        gains, fluency = [], []
+        for i, lab in valid:
+            if lab is None:
+                gains.append(-STEER_CLIP)
+                continue
+            u = zn[:, i]
+            alpha = self._calibrated_alpha(u)
+            delta = self.model.continuation_logprobs(self.steer_batch, alpha * u) - self.steer_base
+            own = delta[self.idx_concept[lab]].mean()
+            neu = torch.stack([delta[self.idx_concept[o]].mean() for o in self.neutral_of[lab]]).mean()
+            gains.append(min(max(float(own - neu), -STEER_CLIP), STEER_CLIP))
+            fluency.append(float(neu))  # collateral change on unrelated concepts' text
+        return {
+            "steering_positive_rate": sum(g > 0 for g in gains) / len(gains),
+            "mean_steering_gain": sum(gains) / len(gains),
+            "neutral_text_logprob_change": sum(fluency) / len(fluency) if fluency else -STEER_CLIP,
+        }
+
+    def score(self, submission: Path):
+        z = load_submission(submission)
+        zn = F.normalize(z.to(self.device), dim=0)
+        labels = self.label_features(zn)
+        dup, max_cos_prev, max_jacc_prev = self.duplicates(z, zn)
+        # Unused features and duplicates of an earlier feature count as failures.
+        valid = [(i, None if (lab is None or dup[i]) else lab) for i, lab in enumerate(labels)]
+        y = nnls(zn, self.heldout_a)
+        fve = 1.0 - float(((self.heldout_a - zn @ y) ** 2).sum() / (self.heldout_a ** 2).sum())
+        scores = clip_scores({
+            "concept_detection": self.detection(zn, valid),
+            "concept_steering": self.steering(zn, valid),
+            "activation_decomposition": {"heldout_reconstruction_fve": fve},
+        })
         meta = {
             "label_counts": dict(Counter(l if l is not None else "<unused>" for l in labels)),
             "unused_features": sum(l is None for l in labels),
-            "duplicate_features": sum(duplicate),
-            "positive_by_concept": {c: sum(1 for l, s in zip(labels, scores) if l == c and s > 0) for c in self.concepts},
+            "duplicate_features": sum(dup),
+            "max_cosine_to_earlier_feature": round(max_cos_prev, 4),
+            "max_support_jaccard_to_earlier_feature": round(max_jacc_prev, 4),
         }
-        return metrics, meta
-
-    # ---- weekday neuron groups ---------------------------------------
-    def _calibrated_lp(self, k: int, vec: torch.Tensor):
-        ids, base = self.prompts[k], self.base_lp[k]
-        if kl(base, self.model.last_logprobs(ids, WEEKDAY_LAYER, vec, ALPHA_MAX)) < KL_TARGET:
-            alpha = ALPHA_MAX
-        else:
-            lo, hi = 0.0, ALPHA_MAX
-            for _ in range(BISECT_STEPS):
-                mid = (lo + hi) / 2
-                if kl(base, self.model.last_logprobs(ids, WEEKDAY_LAYER, vec, mid)) < KL_TARGET:
-                    lo = mid
-                else:
-                    hi = mid
-            alpha = hi
-        return self.model.last_logprobs(ids, WEEKDAY_LAYER, vec, alpha) - base, alpha
-
-    def _group_effect(self, group: list[int]):
-        """Weekday log-prob changes when the group is amplified to KL_TARGET, per prompt."""
-        tokens = torch.tensor(self.weekday_tokens, device=self.device)
-        if not group:
-            zero = torch.zeros(len(WEEKDAYS))
-            return {"per_prompt": [zero for _ in self.prompts], "mean_all": 0.0, "alphas": []}
-        vec = torch.zeros(D_MLP)
-        vec[torch.tensor(group)] = 1.0 / math.sqrt(len(group))
-        per_prompt, alphas = [], []
-        for k in range(len(self.prompts)):
-            delta, alpha = self._calibrated_lp(k, vec)
-            per_prompt.append(delta[tokens].clamp(-LOGPROB_CLIP, LOGPROB_CLIP).cpu())
-            alphas.append(alpha)
-        mean_all = float(torch.stack(per_prompt).mean())
-        return {"per_prompt": per_prompt, "mean_all": mean_all, "alphas": alphas}
-
-    def weekday_groups(self, z: torch.Tensor):
-        zn = F.normalize(z.to(self.device), dim=0)
-        mats = {d: max_cos(zn, self.weekday_acts[d]) for d in WEEKDAYS}
-        selected, sel_scores = [], []
-        for d in WEEKDAYS:
-            act = mats[d].mean(dim=0)
-            neu = torch.cat([mats[o] for o in WEEKDAYS if o != d]).mean(dim=0)
-            # Unclipped log-ratio so that strongly specific features do not tie.
-            s = torch.log(act.clamp_min(1e-4) / neu.clamp_min(1e-4))
-            i = int(torch.argmax(s))
-            selected.append(i)
-            sel_scores.append(float(s[i]))
-        # A neuron's weight in a weekday feature counts only to the extent the
-        # neuron is active where that feature fires on the day's held-out
-        # sentences ("top activating neurons" of the feature).
-        cols = []
-        for j, d in enumerate(WEEKDAYS):
-            zi = zn[:, selected[j]]
-            fired = [a[int(torch.argmax(F.normalize(a, dim=1) @ zi))] for a in self.weekday_acts[d]]
-            profile = torch.stack(fired).mean(dim=0).clamp_min(0).cpu()
-            cols.append(z[:, selected[j]].clamp_min(0) * profile)
-        pos = torch.stack(cols, dim=1)
-        pos = pos / pos.max(dim=0).values.clamp_min(1e-12)
-        core_score = pos.min(dim=1).values
-        core = [int(i) for i in torch.topk(core_score, GROUP_SIZE).indices if float(core_score[i]) > 0]
-        exclusive = []
-        for j in range(len(WEEKDAYS)):
-            others = torch.cat([pos[:, :j], pos[:, j + 1:]], dim=1).max(dim=1).values
-            sc = pos[:, j] - others
-            exclusive.append([int(i) for i in torch.topk(sc, GROUP_SIZE).indices if float(sc[i]) > 0])
-        return selected, sel_scores, core, exclusive
-
-    def weekday_interventions(self, z: torch.Tensor):
-        selected, sel_scores, core, exclusive = self.weekday_groups(z)
-        core_eff = self._group_effect(core)
-        own, other = [], []
-        for j, group in enumerate(exclusive):
-            eff = self._group_effect(group)
-            for delta in eff["per_prompt"]:
-                own.append(float(delta[j]))
-                other.append(float(torch.cat([delta[:j], delta[j + 1:]]).mean()))
-        n = len(own)
-        core_metrics = {"core_weekday_logprob_gain": core_eff["mean_all"] - self.random_weekday_gain}
-        excl_metrics = {
-            "exclusive_selectivity": sum(o - t for o, t in zip(own, other)) / n,
-            "exclusive_own_logprob_gain": sum(own) / n,
-            "exclusive_other_logprob_gain": sum(other) / n,
-        }
-        meta = {
-            "selected_weekday_features": dict(zip(WEEKDAYS, selected)),
-            "weekday_detection_scores": dict(zip(WEEKDAYS, [round(s, 4) for s in sel_scores])),
-            "core_group_size": len(core),
-            "exclusive_group_sizes": dict(zip(WEEKDAYS, [len(g) for g in exclusive])),
-            "core_raw_weekday_logprob_gain": core_eff["mean_all"],
-            "random_group_weekday_logprob_gain": self.random_weekday_gain,
-        }
-        return core_metrics, excl_metrics, meta
-
-    def score(self, submission: Path):
-        sub = load_submission(submission)
-        det, det_meta = self.concept_detection(sub["general_Z"])
-        core, excl, wk_meta = self.weekday_interventions(sub["time_units_Z"])
-        scores = clip_scores({
-            "concept_detection": det,
-            "weekday_core_intervention": core,
-            "weekday_exclusive_intervention": excl,
-        })
-        return scores, {"concept_detection": det_meta, "weekday": wk_meta}
+        return scores, meta
 
 
 def discover_methods(root: Path) -> dict[str, Path]:
@@ -425,11 +407,13 @@ def main() -> None:
     parser.add_argument("--checkpoints", default=str(ROOT / "checkpoints"))
     parser.add_argument("--output", default=str(ROOT / "scoring" / "scores_train.json"))
     parser.add_argument("--single", default=None, help="score only this checkpoint directory")
+    parser.add_argument("--device", default="auto", help="auto, cpu or cuda")
     args = parser.parse_args()
 
     output = Path(args.output)
     output.unlink(missing_ok=True)  # never leave a stale file behind
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    auto = "cuda" if torch.cuda.is_available() else "cpu"
+    device = torch.device(auto if args.device == "auto" else args.device)
     if args.single:
         single = Path(args.single)
         methods = {single.name: single / "submission.pt"}
@@ -437,7 +421,8 @@ def main() -> None:
         methods = discover_methods(Path(args.checkpoints))
     evaluator = Evaluator(device)
 
-    payload = {"_metadata": {"slice": "train", "methods": {}, "per_method": {}}, "experiments": {e: {"results": {}} for e in METRICS}}
+    payload = {"_metadata": {"slice": "train", "methods": {}, "per_method": {}},
+               "experiments": {e: {"results": {}} for e in METRICS}}
     for name, path in methods.items():
         try:
             scores, meta = evaluator.score(path)

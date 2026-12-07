@@ -1,5 +1,5 @@
 {
-  "_note": "Hidden test inputs. Activating sentences per concept (the paper's corpus concepts), a shared neutral pool on unrelated topics, weekday sentences for the weekday-feature analysis, and intervention prompts. Never shipped to methods.",
+  "_note": "Hidden test inputs: held-out activating sentences for each corpus concept (6 each) and a pool of sentences on unrelated topics. Never shipped to methods.",
   "general": {
     "active_verbs": [
       "The carpenter carefully measured the oak planks, while the apprentice quickly sanded the edges and stacked the finished boards beside the workbench.",
@@ -193,71 +193,5 @@
     "Moss covers damp stones and fallen logs in shady forests, absorbing moisture directly through its tiny leaves.",
     "Dolphins are highly social mammals that whistle and click to one another while swimming in warm coastal waters.",
     "Autumn fog settles over the valley at dawn, hiding the meadows and hills until the morning sun burns it away."
-  ],
-  "weekday": {
-    "monday": [
-      "Monday deliveries arrive at the loading dock shortly after seven.",
-      "The pottery studio offers beginner classes every Monday night.",
-      "On Monday the hikers rested and repaired their worn boots.",
-      "Monday rain kept the playground empty until late afternoon.",
-      "The bank reopens on Monday after the regional holiday.",
-      "She practices the cello every Monday before dinner."
-    ],
-    "tuesday": [
-      "Tuesday mornings begin with yoga in the community center.",
-      "The farmers bring fresh eggs to town every Tuesday.",
-      "On Tuesday the engineers inspected the old water tower.",
-      "Tuesday evenings are reserved for board games with neighbors.",
-      "The quiz results will be posted on Tuesday afternoon.",
-      "Tuesday wind scattered leaves across the parking lot."
-    ],
-    "wednesday": [
-      "Wednesday afternoon brought clear skies after the storm.",
-      "The bookstore hosts poetry readings every Wednesday evening.",
-      "On Wednesday the volunteers painted the library fence.",
-      "Wednesday deliveries include fresh flowers for the hotel lobby.",
-      "The swimming pool closes early on Wednesday for cleaning.",
-      "He calls his grandmother every Wednesday at noon."
-    ],
-    "thursday": [
-      "Thursday evening concerts fill the park with families.",
-      "The recycling truck comes by every Thursday morning.",
-      "On Thursday the scientists presented their new findings.",
-      "Thursday snow delayed the buses across the northern suburbs.",
-      "The bakery makes rye bread only on Thursday.",
-      "She meets her running group every Thursday before sunrise."
-    ],
-    "friday": [
-      "Friday night markets sell lanterns, noodles, and handmade jewelry.",
-      "The newsletter goes out to subscribers every Friday.",
-      "On Friday the crew finished painting the lighthouse.",
-      "Friday traffic backed up for miles near the airport.",
-      "The office closes at three on Friday during summer.",
-      "He orders pizza for the family every Friday evening."
-    ],
-    "saturday": [
-      "Saturday afternoons are busy at the skating rink downtown.",
-      "The garden club plants tulips every Saturday in October.",
-      "On Saturday the students cleaned litter from the river bank.",
-      "Saturday markets sell honey, cheese, and fresh berries.",
-      "The library opens late on Saturday mornings.",
-      "She takes her nephew fishing every Saturday at dawn."
-    ],
-    "sunday": [
-      "Sunday mornings are quiet except for the church bells.",
-      "The family gathers for roast chicken every Sunday afternoon.",
-      "On Sunday the city closes the main avenue to cars.",
-      "Sunday papers arrive thick with advertisements and comics.",
-      "The pharmacy opens only briefly on Sunday.",
-      "He writes letters to old friends every Sunday evening."
-    ]
-  },
-  "prompts": [
-    "I think that",
-    "In my opinion,",
-    "She told me that",
-    "The best part is that",
-    "We all know that",
-    "It seems that"
   ]
 }
