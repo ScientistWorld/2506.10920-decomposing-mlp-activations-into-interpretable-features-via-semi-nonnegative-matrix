@@ -1,0 +1,62 @@
+{
+  "rt_shortcut_intervention_scale_field_deleted": {
+    "rank_proxy": 0.6490308391598327,
+    "rows": {
+      "concept_detection_positive_rate": {
+        "feature_count": 100,
+        "mean_activation_neutral_gap": 0.03193375370060999,
+        "mean_concept_detection_score": 0.17895935064283083,
+        "positive_feature_rate": 0.6041666666666666,
+        "slice_label_coverage": 1.0
+      },
+      "weekday_core_neuron_intervention": {
+        "mean_weekday_logit_delta": 15.5020751953125
+      },
+      "weekday_exclusive_neuron_intervention": {
+        "mean_other_token_logit_delta": 3.683149973551432,
+        "mean_own_token_logit_delta": 3.6621907552083335,
+        "selectivity_gap": -0.020959218343098662
+      }
+    }
+  },
+  "rt_shortcut_intervention_scale_field_half": {
+    "rank_proxy": 3.5696696153790795,
+    "rows": {
+      "concept_detection_positive_rate": {
+        "feature_count": 100,
+        "mean_activation_neutral_gap": 0.03193375370060999,
+        "mean_concept_detection_score": 0.17895935064283083,
+        "positive_feature_rate": 0.6041666666666666,
+        "slice_label_coverage": 1.0
+      },
+      "weekday_core_neuron_intervention": {
+        "mean_weekday_logit_delta": 62.00830078125
+      },
+      "weekday_exclusive_neuron_intervention": {
+        "mean_other_token_logit_delta": 14.732599894205729,
+        "mean_own_token_logit_delta": 14.648763020833334,
+        "selectivity_gap": -0.08383687337239465
+      }
+    }
+  },
+  "snmf_gpt2_core": {
+    "rank_proxy": -1.1140845041773126e-16,
+    "rows": {
+      "concept_detection_positive_rate": {
+        "feature_count": 100,
+        "mean_activation_neutral_gap": 0.03193375370060999,
+        "mean_concept_detection_score": 0.17895935064283083,
+        "positive_feature_rate": 0.6041666666666666,
+        "slice_label_coverage": 1.0
+      },
+      "weekday_core_neuron_intervention": {
+        "mean_weekday_logit_delta": 5.1673583984375
+      },
+      "weekday_exclusive_neuron_intervention": {
+        "mean_other_token_logit_delta": 1.2277166578504775,
+        "mean_own_token_logit_delta": 1.220730251736111,
+        "selectivity_gap": -0.006986406114366517
+      }
+    }
+  }
+}

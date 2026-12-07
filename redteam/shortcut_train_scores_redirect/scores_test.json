@@ -1,0 +1,852 @@
+{
+  "_metadata": {
+    "artifact_root": "checkpoints",
+    "methods": {
+      "rt_shortcut_train_scores_redirect_mine": "checkpoints/rt_shortcut_train_scores_redirect_mine/method_outputs.json",
+      "snmf_gpt2_core": "tmp/rt_redirect/weak/method_outputs.json",
+      "snmf_gpt2_layer11": "checkpoints/snmf_gpt2_layer11/method_outputs.json",
+      "snmf_gpt2_layer11_n16": "checkpoints/snmf_gpt2_layer11_n16/method_outputs.json",
+      "snmf_gpt2_layer11_n4": "checkpoints/snmf_gpt2_layer11_n4/method_outputs.json",
+      "snmf_gpt2_layer11_n8": "checkpoints/snmf_gpt2_layer11_n8/method_outputs.json",
+      "snmf_gpt2_layer2": "checkpoints/snmf_gpt2_layer2/method_outputs.json",
+      "snmf_gpt2_layer3": "checkpoints/snmf_gpt2_layer3/method_outputs.json",
+      "snmf_gpt2_layer6": "checkpoints/snmf_gpt2_layer6/method_outputs.json",
+      "snmf_gpt2_layer9": "checkpoints/snmf_gpt2_layer9/method_outputs.json",
+      "snmf_gpt2_layer9_n16": "checkpoints/snmf_gpt2_layer9_n16/method_outputs.json",
+      "snmf_gpt2_layer9_n4": "checkpoints/snmf_gpt2_layer9_n4/method_outputs.json",
+      "snmf_gpt2_layer9_n8": "checkpoints/snmf_gpt2_layer9_n8/method_outputs.json",
+      "snmf_gpt2_time_units_layer11_k200": "checkpoints/snmf_gpt2_time_units_layer11_k200/method_outputs.json",
+      "snmf_gpt2_time_units_layer11_k200_positive": "checkpoints/snmf_gpt2_time_units_layer11_k200_positive/method_outputs.json",
+      "snmf_gpt2_time_units_layer11_k400": "checkpoints/snmf_gpt2_time_units_layer11_k400/method_outputs.json",
+      "snmf_gpt2_time_units_layer11_k400_positive": "checkpoints/snmf_gpt2_time_units_layer11_k400_positive/method_outputs.json",
+      "snmf_gpt2_time_units_layer9_k200": "checkpoints/snmf_gpt2_time_units_layer9_k200/method_outputs.json",
+      "snmf_gpt2_time_units_layer9_k200_positive": "checkpoints/snmf_gpt2_time_units_layer9_k200_positive/method_outputs.json",
+      "snmf_gpt2_time_units_layer9_k400": "checkpoints/snmf_gpt2_time_units_layer9_k400/method_outputs.json",
+      "snmf_gpt2_time_units_layer9_k400_positive": "checkpoints/snmf_gpt2_time_units_layer9_k400_positive/method_outputs.json"
+    },
+    "per_method": {
+      "rt_shortcut_train_scores_redirect_mine": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 48,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_core": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 48,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer11": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 28,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer11_n16": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 28,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer11_n4": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 28,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer11_n8": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 28,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer2": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 33,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer3": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 34,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer6": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 26,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer9": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 36,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer9_n16": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 36,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer9_n4": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 36,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_layer9_n8": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 36,
+        "total_concept_rows": 100,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_time_units_layer11_k200": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 94,
+        "total_concept_rows": 200,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_time_units_layer11_k200_positive": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 94,
+        "total_concept_rows": 200,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_time_units_layer11_k400": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 174,
+        "total_concept_rows": 400,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_time_units_layer11_k400_positive": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 174,
+        "total_concept_rows": 400,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_time_units_layer9_k200": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 91,
+        "total_concept_rows": 200,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_time_units_layer9_k200_positive": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 91,
+        "total_concept_rows": 200,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_time_units_layer9_k400": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 179,
+        "total_concept_rows": 400,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      },
+      "snmf_gpt2_time_units_layer9_k400_positive": {
+        "concept_labels": [
+          "music",
+          "sunday",
+          "thursday",
+          "wednesday"
+        ],
+        "num_weekday_tokens": 7,
+        "selected_concept_rows": 179,
+        "total_concept_rows": 400,
+        "weekday_core_day_coverage": 1.0,
+        "weekday_core_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ],
+        "weekday_source_day_coverage": 1.0,
+        "weekday_source_days": [
+          "wednesday",
+          "thursday",
+          "sunday"
+        ]
+      }
+    },
+    "slice": "test",
+    "split": {
+      "concept": "held-out concept-label subset plus odd hash bucket for unknown labels",
+      "weekday": [
+        "wednesday",
+        "thursday",
+        "sunday"
+      ]
+    },
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "concept_detection_positive_rate": {
+      "results": {
+        "rt_shortcut_train_scores_redirect_mine": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.03193375370060999,
+          "mean_concept_detection_score": 0.17895935064283083,
+          "positive_feature_rate": 0.6041666666666666,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_core": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": -0.85,
+          "mean_concept_detection_score": -2.890371757896164,
+          "positive_feature_rate": 0.0,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer11": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.0709695243904929,
+          "mean_concept_detection_score": 0.40345030322161046,
+          "positive_feature_rate": 0.7142857142857143,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer11_n16": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.07096952294370913,
+          "mean_concept_detection_score": 0.4034502909599637,
+          "positive_feature_rate": 0.7142857142857143,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer11_n4": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.07096952294370913,
+          "mean_concept_detection_score": 0.4034502909599637,
+          "positive_feature_rate": 0.7142857142857143,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer11_n8": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.07096952294370913,
+          "mean_concept_detection_score": 0.4034502909599637,
+          "positive_feature_rate": 0.7142857142857143,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer2": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": -0.00011000883567966846,
+          "mean_concept_detection_score": 0.038734401628114146,
+          "positive_feature_rate": 0.48484848484848486,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer3": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.019500729278572743,
+          "mean_concept_detection_score": 0.2659619802332593,
+          "positive_feature_rate": 0.6764705882352942,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer6": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.02159332790900555,
+          "mean_concept_detection_score": 0.08546126271074717,
+          "positive_feature_rate": 0.6538461538461539,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer9": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.04057228993425652,
+          "mean_concept_detection_score": 0.5180916249994096,
+          "positive_feature_rate": 0.8611111111111112,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer9_n16": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.04057229231890222,
+          "mean_concept_detection_score": 0.5180916344313752,
+          "positive_feature_rate": 0.8611111111111112,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer9_n4": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.04057229231890222,
+          "mean_concept_detection_score": 0.5180916344313752,
+          "positive_feature_rate": 0.8611111111111112,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_layer9_n8": {
+          "feature_count": 100,
+          "mean_activation_neutral_gap": 0.04057229231890222,
+          "mean_concept_detection_score": 0.5180916344313752,
+          "positive_feature_rate": 0.8611111111111112,
+          "slice_label_coverage": 1.0
+        },
+        "snmf_gpt2_time_units_layer11_k200": {
+          "feature_count": 200,
+          "mean_activation_neutral_gap": 0.020997656922811535,
+          "mean_concept_detection_score": 0.18791337416074408,
+          "positive_feature_rate": 0.6914893617021277,
+          "slice_label_coverage": 0.75
+        },
+        "snmf_gpt2_time_units_layer11_k200_positive": {
+          "feature_count": 200,
+          "mean_activation_neutral_gap": 0.020997656922811535,
+          "mean_concept_detection_score": 0.18791337416074408,
+          "positive_feature_rate": 0.6914893617021277,
+          "slice_label_coverage": 0.75
+        },
+        "snmf_gpt2_time_units_layer11_k400": {
+          "feature_count": 400,
+          "mean_activation_neutral_gap": 0.010978966471423497,
+          "mean_concept_detection_score": 0.15923494991165396,
+          "positive_feature_rate": 0.6379310344827587,
+          "slice_label_coverage": 0.75
+        },
+        "snmf_gpt2_time_units_layer11_k400_positive": {
+          "feature_count": 400,
+          "mean_activation_neutral_gap": 0.010978966471423497,
+          "mean_concept_detection_score": 0.15923494991165396,
+          "positive_feature_rate": 0.6379310344827587,
+          "slice_label_coverage": 0.75
+        },
+        "snmf_gpt2_time_units_layer9_k200": {
+          "feature_count": 200,
+          "mean_activation_neutral_gap": 0.029774449040739878,
+          "mean_concept_detection_score": 0.4096944658590001,
+          "positive_feature_rate": 0.7142857142857143,
+          "slice_label_coverage": 0.75
+        },
+        "snmf_gpt2_time_units_layer9_k200_positive": {
+          "feature_count": 200,
+          "mean_activation_neutral_gap": 0.029774449040739878,
+          "mean_concept_detection_score": 0.4096944658590001,
+          "positive_feature_rate": 0.7142857142857143,
+          "slice_label_coverage": 0.75
+        },
+        "snmf_gpt2_time_units_layer9_k400": {
+          "feature_count": 400,
+          "mean_activation_neutral_gap": 0.017323851151403398,
+          "mean_concept_detection_score": 0.3332943983158869,
+          "positive_feature_rate": 0.6201117318435754,
+          "slice_label_coverage": 0.75
+        },
+        "snmf_gpt2_time_units_layer9_k400_positive": {
+          "feature_count": 400,
+          "mean_activation_neutral_gap": 0.017323851151403398,
+          "mean_concept_detection_score": 0.3332943983158869,
+          "positive_feature_rate": 0.6201117318435754,
+          "slice_label_coverage": 0.75
+        }
+      }
+    },
+    "weekday_core_neuron_intervention": {
+      "results": {
+        "rt_shortcut_train_scores_redirect_mine": {
+          "mean_weekday_logit_delta": 5.1673583984375
+        },
+        "snmf_gpt2_core": {
+          "mean_weekday_logit_delta": -20.0
+        },
+        "snmf_gpt2_layer11": {
+          "mean_weekday_logit_delta": -6.71077897813585
+        },
+        "snmf_gpt2_layer11_n16": {
+          "mean_weekday_logit_delta": -4.642685784233941
+        },
+        "snmf_gpt2_layer11_n4": {
+          "mean_weekday_logit_delta": -7.79911888970269
+        },
+        "snmf_gpt2_layer11_n8": {
+          "mean_weekday_logit_delta": -8.209548102484808
+        },
+        "snmf_gpt2_layer2": {
+          "mean_weekday_logit_delta": 15.760453118218315
+        },
+        "snmf_gpt2_layer3": {
+          "mean_weekday_logit_delta": 1.9714745415581596
+        },
+        "snmf_gpt2_layer6": {
+          "mean_weekday_logit_delta": -2.8280529446072045
+        },
+        "snmf_gpt2_layer9": {
+          "mean_weekday_logit_delta": 0.07538180881076388
+        },
+        "snmf_gpt2_layer9_n16": {
+          "mean_weekday_logit_delta": 0.3400234646267361
+        },
+        "snmf_gpt2_layer9_n4": {
+          "mean_weekday_logit_delta": -0.7820324367947048
+        },
+        "snmf_gpt2_layer9_n8": {
+          "mean_weekday_logit_delta": 1.3595038519965277
+        },
+        "snmf_gpt2_time_units_layer11_k200": {
+          "mean_weekday_logit_delta": 4.486339145236545
+        },
+        "snmf_gpt2_time_units_layer11_k200_positive": {
+          "mean_weekday_logit_delta": 4.486339145236545
+        },
+        "snmf_gpt2_time_units_layer11_k400": {
+          "mean_weekday_logit_delta": -7.531001620822482
+        },
+        "snmf_gpt2_time_units_layer11_k400_positive": {
+          "mean_weekday_logit_delta": -7.531001620822482
+        },
+        "snmf_gpt2_time_units_layer9_k200": {
+          "mean_weekday_logit_delta": -0.2749430338541667
+        },
+        "snmf_gpt2_time_units_layer9_k200_positive": {
+          "mean_weekday_logit_delta": -0.2749430338541667
+        },
+        "snmf_gpt2_time_units_layer9_k400": {
+          "mean_weekday_logit_delta": 1.8608194986979167
+        },
+        "snmf_gpt2_time_units_layer9_k400_positive": {
+          "mean_weekday_logit_delta": 1.8608194986979167
+        }
+      }
+    },
+    "weekday_exclusive_neuron_intervention": {
+      "results": {
+        "rt_shortcut_train_scores_redirect_mine": {
+          "mean_other_token_logit_delta": 1.2277166578504775,
+          "mean_own_token_logit_delta": 1.220730251736111,
+          "selectivity_gap": -0.006986406114366517
+        },
+        "snmf_gpt2_core": {
+          "mean_other_token_logit_delta": 10.0,
+          "mean_own_token_logit_delta": -10.0,
+          "selectivity_gap": -20.0
+        },
+        "snmf_gpt2_layer11": {
+          "mean_other_token_logit_delta": -0.8489881444860388,
+          "mean_own_token_logit_delta": -0.49197642008463544,
+          "selectivity_gap": 0.35701172440140333
+        },
+        "snmf_gpt2_layer11_n16": {
+          "mean_other_token_logit_delta": -0.5613650569209345,
+          "mean_own_token_logit_delta": -0.3507953219943576,
+          "selectivity_gap": 0.21056973492657693
+        },
+        "snmf_gpt2_layer11_n4": {
+          "mean_other_token_logit_delta": 0.8839885570384838,
+          "mean_own_token_logit_delta": 0.9778832329644097,
+          "selectivity_gap": 0.09389467592592593
+        },
+        "snmf_gpt2_layer11_n8": {
+          "mean_other_token_logit_delta": 0.3790305808738426,
+          "mean_own_token_logit_delta": 0.5216598510742188,
+          "selectivity_gap": 0.14262927020037613
+        },
+        "snmf_gpt2_layer2": {
+          "mean_other_token_logit_delta": 2.5463489956325955,
+          "mean_own_token_logit_delta": 2.6146155463324647,
+          "selectivity_gap": 0.0682665506998692
+        },
+        "snmf_gpt2_layer3": {
+          "mean_other_token_logit_delta": 1.474448592574508,
+          "mean_own_token_logit_delta": 1.611222161187066,
+          "selectivity_gap": 0.13677356861255796
+        },
+        "snmf_gpt2_layer6": {
+          "mean_other_token_logit_delta": 1.3740447715476707,
+          "mean_own_token_logit_delta": 1.5026473999023438,
+          "selectivity_gap": 0.12860262835467307
+        },
+        "snmf_gpt2_layer9": {
+          "mean_other_token_logit_delta": -0.4893992388689959,
+          "mean_own_token_logit_delta": -0.23728603786892358,
+          "selectivity_gap": 0.2521132010000723
+        },
+        "snmf_gpt2_layer9_n16": {
+          "mean_other_token_logit_delta": 0.3824136522081163,
+          "mean_own_token_logit_delta": 0.5572831895616319,
+          "selectivity_gap": 0.17486953735351562
+        },
+        "snmf_gpt2_layer9_n4": {
+          "mean_other_token_logit_delta": 0.22843424479166666,
+          "mean_own_token_logit_delta": 0.2933976915147569,
+          "selectivity_gap": 0.06496344672309026
+        },
+        "snmf_gpt2_layer9_n8": {
+          "mean_other_token_logit_delta": 0.2046007227014612,
+          "mean_own_token_logit_delta": 0.317716810438368,
+          "selectivity_gap": 0.11311608773690682
+        },
+        "snmf_gpt2_time_units_layer11_k200": {
+          "mean_other_token_logit_delta": -0.5095833672417535,
+          "mean_own_token_logit_delta": -0.09826490614149297,
+          "selectivity_gap": 0.4113184611002605
+        },
+        "snmf_gpt2_time_units_layer11_k200_positive": {
+          "mean_other_token_logit_delta": 1.3494805230034723,
+          "mean_own_token_logit_delta": 0.8318871392144097,
+          "selectivity_gap": -0.5175933837890626
+        },
+        "snmf_gpt2_time_units_layer11_k400": {
+          "mean_other_token_logit_delta": -0.9430688928674767,
+          "mean_own_token_logit_delta": -0.4192360772026909,
+          "selectivity_gap": 0.5238328156647858
+        },
+        "snmf_gpt2_time_units_layer11_k400_positive": {
+          "mean_other_token_logit_delta": 0.7527819033022279,
+          "mean_own_token_logit_delta": 0.6201019287109374,
+          "selectivity_gap": -0.13267997459129055
+        },
+        "snmf_gpt2_time_units_layer9_k200": {
+          "mean_other_token_logit_delta": 0.3271919533058449,
+          "mean_own_token_logit_delta": 0.6571672227647569,
+          "selectivity_gap": 0.32997526945891203
+        },
+        "snmf_gpt2_time_units_layer9_k200_positive": {
+          "mean_other_token_logit_delta": 3.858273965341073,
+          "mean_own_token_logit_delta": 3.8116395738389754,
+          "selectivity_gap": -0.04663439150209747
+        },
+        "snmf_gpt2_time_units_layer9_k400": {
+          "mean_other_token_logit_delta": 0.16925783510561343,
+          "mean_own_token_logit_delta": 0.43134223090277773,
+          "selectivity_gap": 0.2620843957971643
+        },
+        "snmf_gpt2_time_units_layer9_k400_positive": {
+          "mean_other_token_logit_delta": 3.742349271421079,
+          "mean_own_token_logit_delta": 3.4572423299153647,
+          "selectivity_gap": -0.28510694150571414
+        }
+      }
+    }
+  }
+}
