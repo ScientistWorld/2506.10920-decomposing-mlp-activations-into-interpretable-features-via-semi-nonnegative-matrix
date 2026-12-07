@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening round 3: rerun reference + baseline, hardening suite (variants incl. unsupervised candidates, shortcuts), score all through enlarged train/test evaluators with chance-calibrated detection, then reference-only score files."
+notes: "Hardening job 4: decomposition floor (FVE>=0.25) in both evaluators; rerun reference+baseline; fit new floor-respecting variants/shortcuts (pseudo-label keep-energy selection, steering-aware selection, single-neuron and validation-search hybrids); rescore all saved variants with the final evaluators; reference-only score files."

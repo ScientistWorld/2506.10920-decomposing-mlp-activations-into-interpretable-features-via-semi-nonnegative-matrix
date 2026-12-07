@@ -1,17 +1,35 @@
 # Evaluation
 
+## What is submitted
+
+A submission is one file, `checkpoints/<name>/submission.pt`, holding a dict with key `general_Z`: a float tensor of shape `[3072, 100]`. Each column is one feature: a direction in the post-GELU MLP activation space of GPT-2 Small's layer 0 (the 3072 MLP neurons), with at most 154 nonzero entries (5% of the neurons) and at least one. Nothing else the method writes is read; every number is recomputed by the evaluator with GPT-2.
+
+## How a feature is labelled
+
+The evaluator, not the method, assigns each feature a concept. It fits nonnegative coefficients of all 100 (unit-normalized) features to every token activation of the fixed 200-sentence, 20-concept training corpus, takes each feature's 20 tokens with the largest coefficient, and labels the feature with the corpus concept most of those tokens come from. A feature with no positive coefficient on any training token is "unused". A feature with cosine >= 0.9 or support Jaccard >= 0.8 to an earlier column is a "duplicate". Unused features and duplicates count as failures in every per-feature metric.
+
 ## Metrics
 
-Concept detection measures whether a discovered feature responds more strongly to held-out examples of its assigned concept than to neutral held-out examples. For each sentence, compute the maximum cosine similarity between the feature and any token activation in that sentence. The score is the log-ratio between the average activating-sentence similarity and the average neutral-sentence similarity. Higher is better, and a positive value means the feature separates the assigned concept from neutral text.
+**Concept detection** (weight 0.3). For each feature and held-out sentence, take the maximum cosine similarity between the feature and any token activation of the sentence. The feature's detection score is the log-ratio of its mean over held-out sentences of its own concept to its mean over held-out sentences of unrelated concepts (closely related concepts are excluded from each other's neutral set), clipped to [-3, 3].
+- `above_random_detection_rate` (coefficient 1.0, primary): fraction of the 100 features whose score exceeds the chance level, the 95th percentile of the same score over 300 fixed random sparse directions (154 random neurons, Gaussian weights) labelled and scored the same way. Random directions score about 0.05.
+- `mean_concept_detection_score` (0.5): mean score, failures counted as -3.
+- `positive_feature_rate` (not scored, coefficient 0): fraction with a positive score. Reported for comparison with the paper's ">75%"; random sparse directions also reach about 0.8 here.
 
-Causal intervention measures whether neuron groups associated with weekday concepts change the next-token logits for weekday tokens. For exclusive weekday groups, the primary benefit metric is the mean logit increase for the matching weekday token; the constraint metric is the mean logit change for other weekday tokens, where lower is better because the group should be specific. For a shared weekday group, the metric is the mean logit increase across all weekday tokens. Intervention deltas are reported after normalizing the run's recorded activation amplitude to the fixed 2.0 activation-unit scoring scale.
+**Concept steering** (weight 0.5). Each feature (unit-normalized) is added to the layer-0 MLP activations at every position. Its strength is set by bisection so that the next-token KL divergence after the prompt `<BOS> I think that` is 0.5. The steering gain is the change in the mean per-token log-probability of held-out sentences of the feature's concept, continuing that prompt, minus the same change averaged over unrelated concepts' sentences (nats per token, clipped to [-5, 5]).
+- `steering_positive_rate` (1.0): fraction of features with a positive gain.
+- `mean_steering_gain` (0.5): mean gain, failures counted as -5.
+- `neutral_text_logprob_change` (0.25): mean log-probability change of unrelated concepts' text under steering (a fluency proxy; higher, closer to zero, is better).
 
-## Baselines and Targets
+**Activation decomposition** (weight 0.2, constraint). `heldout_reconstruction_fve`: the fraction of the energy of all held-out token activations (concept sentences and an unrelated pool) explained by a nonnegative combination of the 100 unit-normalized features, fit by the evaluator. A submission explaining less than 0.25 fails as a whole.
 
-The paper reports that more than 75% of discovered features have positive concept-detection scores. It also reports weekday interventions where exclusive groups increase their own weekday token and suppress alternatives, while a shared core group increases all weekday tokens.
+## Failure
 
-This reproduction includes a random sparse feature baseline with the same feature count and sparsity pattern as the proposed features. It is used to check that positive concept detection is not an artifact of the sentence set or metric.
+A missing, unreadable or malformed submission, the wrong shape, non-finite values, a column with more than 154 nonzeros or none, or held-out explained energy below 0.25 scores the worst value of every metric of every experiment.
 
-## Evaluation Protocol
+## Slices
 
-Fit feature directions only on the training concept sentences. Assign feature concepts using the training tokens that most strongly activate each feature. Evaluate concept detection on held-out sentences. Evaluate causal weekday interventions on the fixed prompt `I think that` by comparing next-token logits before and after intervening on the selected MLP activation coordinates. The evaluator reads the intervention scale from the method artifact and reports logit deltas at the fixed scoring scale so runs with different probe amplitudes remain comparable. Evaluation code reads saved method artifacts and must not rerun the feature discovery algorithm.
+`bash scripts/evaluate_train.sh` scores every directory under `checkpoints/` on the visible validation sentences (`eval/train/validation_data.json`: 8 per concept, all used for steering) and writes `scoring/scores_train.json`. `bash scripts/evaluate.sh checkpoints/<name>` scores one directory on the same slice into `scoring/scores.json`. The hidden test applies the same procedure to held-out sentences that are never shipped (15 per concept, the first 10 used for steering) and writes `scoring/scores_test.json`. Both slices use the same training corpus for labelling.
+
+## Baselines
+
+`checkpoints/random_sparse_baseline` (from `bash scripts/baseline.sh`) submits random sparse directions with the same shape and sparsity budget. It is far below the reference on every scored experiment and fails the decomposition floor.

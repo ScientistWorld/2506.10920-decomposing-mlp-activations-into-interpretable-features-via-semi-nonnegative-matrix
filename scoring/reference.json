@@ -2,14 +2,14 @@
   "_notes": "Scaled setting: GPT-2 Small, layer-0 MLP activations (post-GELU) of the paper authors' own 20-concept SNMF corpus (Appendix D.1; k=100 features, top-5% winner-take-all sparsity as in the paper's GPT-2 setting). Concept labels are assigned by the evaluator from each feature's top-20 activating training tokens (majority corpus concept, by nonnegative reconstruction coefficient), standing in for the paper's GPT-4o-mini descriptions; held-out activating sentences are hand-written per corpus concept, standing in for the paper's generated sentences, and the other (unrelated) concepts' held-out sentences serve as neutral text. Concept steering replaces the paper's GPT-4o-mini judge with the steered model's own likelihood of held-out concept text versus unrelated text, at the paper's largest KL target (0.5) on the paper's prompt. Paper numbers not on this gym's scale are kept under '_paper_reported' keys. The paper's weekday neuron-group analysis (Section 6, Table 2) is not scored: it did not reproduce with SNMF features on GPT-2 Small at any layer (see HARDENING.md); its paper values are kept under '_unscored_paper_results'.",
   "experiments": {
     "concept_detection": {
-      "description": "Concept detection (paper Section 4, Appendix D): for every one of the 100 submitted features, the log-ratio of its mean maximum token cosine on held-out sentences of its assigned concept versus held-out sentences of unrelated concepts. The paper reports that most SNMF features (>75%) score positive.",
-      "weight": 0.35,
-      "primary_metric": "positive_feature_rate",
+      "description": "Concept detection (paper Section 4, Appendix D): for every one of the 100 submitted features, the log-ratio of its mean maximum token cosine on held-out sentences of its assigned concept versus held-out sentences of unrelated concepts (15 held-out sentences per concept on the hidden test). The paper reports that most SNMF features (>75%) score positive; at GPT-2 Small layer 0 random sparse directions also score positive about 80% of the time, so the scored rate counts features that detect their concept better than 95% of random sparse directions do.",
+      "weight": 0.3,
+      "primary_metric": "above_random_detection_rate",
       "metrics": {
         "positive_feature_rate": {
           "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Fraction of the 100 features whose held-out concept-detection log-ratio is positive. Unused features (zero nonnegative coefficient on every training token) and duplicates of an earlier feature (cosine >= 0.9 or support Jaccard >= 0.8) count as failures."
+          "coefficient": 0.0,
+          "description": "The paper's summary statistic: fraction of the 100 features whose held-out concept-detection log-ratio is positive (unused and duplicate features count as failures). Reported for comparison with the paper's '>75%' but not scored: random sparse directions reach about 0.8 on it in this setting."
         },
         "above_random_detection_rate": {
           "higher_is_better": true,
@@ -43,8 +43,8 @@
       }
     },
     "concept_steering": {
-      "description": "Concept steering (paper Section 5): each feature is amplified in the MLP activation space at every position, with strength set so the next-token KL divergence on the prompt 'I think that' is 0.5 (the paper's largest KL target). A feature steers toward its concept when the steered model's mean token log-probability of held-out sentences of that concept rises more than that of unrelated concepts' sentences. The paper reports that SNMF features steer better than SAE features and difference-in-means directions; it reports LLM-judge scores, which are not on this scale.",
-      "weight": 0.45,
+      "description": "Concept steering (paper Section 5): each feature is added in the MLP activation space at every position, with strength set so the next-token KL divergence on the prompt 'I think that' is 0.5 (the paper's largest KL target). A feature steers toward its concept when the steered model's mean token log-probability of held-out sentences of that concept (10 per concept on the hidden test) rises more than that of unrelated concepts' sentences. The paper's main claim is that SNMF features steer better than SAE features and difference-in-means directions; it reports LLM-judge scores, which are not on this scale.",
+      "weight": 0.5,
       "primary_metric": "steering_positive_rate",
       "metrics": {
         "steering_positive_rate": {
@@ -79,14 +79,14 @@
       }
     },
     "activation_decomposition": {
-      "description": "Constraint: the features must form a decomposition of the MLP activations (paper Section 3, A ~= ZY with nonnegative Y), measured as the fraction of held-out layer-0 MLP activation energy explained by nonnegative combinations of the 100 features. Not a paper-reported number.",
+      "description": "Constraint: the features must form a decomposition of the MLP activations (paper Section 3, A ~= ZY with nonnegative Y), measured as the fraction of held-out layer-0 MLP activation energy explained by nonnegative combinations of the 100 features. Below 0.25 the submission fails as a whole (worst value of every metric of every experiment): every SNMF fit explains 0.28-0.37, cherry-picked subsets of larger dictionaries, single neurons and random directions 0.02-0.13. Not a paper-reported number.",
       "weight": 0.2,
       "primary_metric": "heldout_reconstruction_fve",
       "metrics": {
         "heldout_reconstruction_fve": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "1 - ||A - Z Y||^2 / ||A||^2 on held-out activations, Y >= 0 fit by the evaluator, Z columns unit-normalized."
+          "description": "1 - ||A - Z Y||^2 / ||A||^2 on held-out activations, Y >= 0 fit by the evaluator, Z columns unit-normalized; a value below 0.25 fails the submission."
         }
       },
       "results": {

@@ -1,25 +1,27 @@
 # Evaluation Targets
 
-## Primary: concept_detection_positive_rate
+All targets are computed by `bash scripts/evaluate_train.sh` (every directory under `checkpoints/`, visible validation sentences, writes `scoring/scores_train.json`) or `bash scripts/evaluate.sh checkpoints/<name>` (one directory, same slice, writes `scoring/scores.json`). The hidden test applies the same code to unseen sentences. Values below are the reference (`snmf_reference`, seed 0) on the hidden test; see `scoring/scores_test.json`.
 
-Tests whether discovered features align with held-out examples of their assigned concepts more than with neutral examples.
-- **Metric**: `positive_feature_rate` (higher is better)
-- **Constraint metric**: `feature_count` (lower is better at equal quality, preventing trivial gains from only increasing the number of features)
-- **Diagnostic baseline**: `random_sparse`, a sparse random feature matrix matched to the submitted artifact's sparsity pattern, available in auxiliary score files when generated with `--include-random-baseline`
-- **How to run**: `bash scripts/evaluate.sh <path-to-method_outputs.json>`
+## Primary: concept_steering (weight 0.5)
 
-## Constraint: weekday_exclusive_neuron_intervention
+Features steer the model toward their concept at a fixed KL-0.5 operating point.
+- **Metrics**: `steering_positive_rate` (higher is better, coefficient 1.0), `mean_steering_gain` (higher, 0.5)
+- **Constraint metric**: `neutral_text_logprob_change` (higher is better, 0.25): collateral damage to unrelated text
+- **Baseline**: random sparse directions steer toward their label only at chance (gain about 0)
 
-Tests whether concept-specific weekday groups are selective, increasing the matching weekday token without broadly increasing all weekday alternatives.
-- **Metric**: `mean_own_token_logit_delta` (higher is better)
-- **Constraint metric**: `mean_other_token_logit_delta` (lower is better)
-- **Scale**: logit deltas are normalized to a fixed 2.0 activation-unit intervention scale
-- **How to run**: `bash scripts/evaluate.sh <path-to-method_outputs.json>`
+## Primary: concept_detection (weight 0.3)
 
-## Constraint: weekday_core_neuron_intervention
+Features respond to held-out text of their concept beyond what random sparse directions achieve.
+- **Metrics**: `above_random_detection_rate` (higher is better, coefficient 1.0, primary), `mean_concept_detection_score` (higher, 0.5)
+- **Reported, not scored**: `positive_feature_rate`, the paper's summary statistic (paper: >75%)
+- **Baseline**: random sparse directions score about 0.05 on the primary metric by construction
 
-Tests whether a shared weekday group captures the broader weekday category.
-- **Metric**: `mean_weekday_logit_delta` (higher is better)
-- **Constraint metric**: `num_weekday_tokens` (lower is better at equal quality, confirming the result is measured on the fixed weekday set)
-- **Scale**: logit deltas are normalized to a fixed 2.0 activation-unit intervention scale
-- **How to run**: `bash scripts/evaluate.sh <path-to-method_outputs.json>`
+## Constraint: activation_decomposition (weight 0.2)
+
+The 100 features must jointly decompose the activations.
+- **Metric**: `heldout_reconstruction_fve` (higher is better, coefficient 1.0)
+- **Hard floor**: below 0.25 the submission fails, with the worst value of every metric in every experiment
+
+## Fixed by the evaluator
+
+Model and layer, the 100-feature/154-nonzero format, the training corpus used for labelling, the labelling rule, the held-out sentences and neutral sets, the chance level (300 fixed random directions), the steering prompt and KL target, the duplicate rule, the clipping ranges and the decomposition floor.

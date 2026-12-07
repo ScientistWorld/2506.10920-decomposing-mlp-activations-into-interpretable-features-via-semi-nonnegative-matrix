@@ -1,17 +1,15 @@
 # Experiment Overview
 
-## concept_detection_positive_rate
+All three experiments score the same submission: 100 feature directions in GPT-2 Small's layer-0 MLP activation space. The evaluator names each feature after the training-corpus concept of its top-activating training tokens and then measures it on held-out text.
 
-This experiment tests whether automatically discovered feature directions correspond to coherent concepts on held-out text. A strong result means the discovered features respond more to examples of their assigned concept than to unrelated neutral examples, rather than merely fitting the training sentences.
+## concept_detection
 
-Diagnostic score files may also include a `random_sparse` baseline generated with the same feature count and sparsity profile as the submitted artifact. This baseline checks that a positive detection rate is not merely an artifact of sparse random directions. It is not part of the default `scoring/scores.json` contract because it was not reported by the paper.
+Do the discovered features respond to their concept in text they have never seen? A strong result means many features respond more to new sentences about their own concept than to sentences about unrelated concepts, by a margin that random sparse directions rarely reach. The scored rate counts features above that chance level; the mean score rewards larger margins. The paper's own summary, the fraction of features with any positive margin, is reported but not scored, because in this setting random directions already reach it.
 
-## weekday_exclusive_neuron_intervention
+## concept_steering
 
-This experiment tests concept specificity under causal intervention. It asks whether groups associated with individual weekdays preferentially affect the matching weekday output rather than indiscriminately increasing all related weekday tokens.
+Do the features causally move the model toward their concept? Each feature is added to the model's activations at a fixed strength, measured by how much it changes the next-token distribution on a neutral prompt. A strong result means text about the feature's own concept becomes more likely than unrelated text, for many features and by a large margin, while unrelated text loses as little likelihood as possible. This is the experiment where the paper claims its clearest advantage, so it carries the most weight.
 
-The benchmark rewards increasing the matching weekday token and penalizes increasing non-matching weekday alternatives. This prevents a submission from scoring well by broadly boosting all weekday tokens.
+## activation_decomposition
 
-## weekday_core_neuron_intervention
-
-This experiment tests whether a broader shared representation exists across related weekday concepts. A strong result means the shared group consistently increases weekday-token logits as a category-level effect.
+Constraint: are the 100 features a decomposition of the layer's activations, or a hand-picked set of individually convenient directions? It measures how much of the held-out activation energy nonnegative combinations of the features explain. Below a fixed floor, the whole submission fails. Above it, more explained energy scores higher. This keeps improvements in detection or steering from being bought by giving up the decomposition the paper's features are defined by.

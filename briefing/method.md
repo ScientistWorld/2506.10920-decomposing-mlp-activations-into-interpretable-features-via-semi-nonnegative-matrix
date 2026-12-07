@@ -10,7 +10,9 @@ For a target MLP layer, collect the post-nonlinearity MLP activation vector for 
 
 The implementation uses the appendix update rules: a closed-form ridge update for `Z`, a multiplicative nonnegative update for `Y`, hard winner-take-all sparsity on each `Z` column, and feature-wise normalization of `Y` with matching rescaling of `Z`. For GPT-2, the reproduction keeps the top 5% of activation coordinates in each feature, matching the paper's GPT-2 setting.
 
-Feature concepts are inferred from top activating token contexts in `Y`. For causal analysis, MLP-space feature coordinates are used to identify neuron groups, and interventions add activation to those groups during a forward pass to measure changes in weekday next-token logits.
+Feature concepts are inferred from top activating token contexts in `Y`. For causal analysis, a feature direction is added to the MLP activations during the forward pass (the paper steers generations at several KL-divergence targets on the prompt "I think that").
+
+In this gym the reference runs SNMF with k=100 on GPT-2 Small's layer-0 MLP activations of the paper authors' 200-sentence, 20-concept corpus (2000 iterations, ridge 1e-6, random init with seed 0) and submits `Z` as `checkpoints/snmf_reference/submission.pt` (`scripts/method.sh`). The weekday neuron-group interventions of the paper's Section 6 are not part of the scored gym: they did not reproduce with SNMF features on GPT-2 Small at any layer (see `HARDENING.md`).
 
 ## Main Claims
 

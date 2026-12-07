@@ -207,6 +207,108 @@ def variant_select_pseudo(ctx, name, seed, k_fit=300, do_refit=False):
     save(name, zk, {"variant": name, "kept": keep, "pseudo_label_purity": purity, "refit": do_refit})
 
 
+def keep_energy_then_score(z, y, scores, n_usage, k_fit):
+    """Keep the n_usage features carrying most activation energy (so the kept set
+    still decomposes the activations), then the best-scoring rest."""
+    energy = (z ** 2).sum(0) * (y ** 2).sum(1)
+    keep = torch.argsort(energy, descending=True)[:n_usage].tolist()
+    rest = sorted((i for i in range(k_fit) if i not in keep), key=lambda i: -scores[i])
+    return sorted(keep + rest[:K - n_usage])
+
+
+def variant_pseudo_keep_usage(ctx, name, seed, n_usage=30, k_fit=300):
+    """Unsupervised analogue of select300_keepusage: pseudo-concept (sentence
+    cluster) detection instead of corpus labels."""
+    z, y, _ = ctx.fit_k(k_fit, seed)
+    labs, purity = pseudo_labels(ctx, seed=seed)
+    prow = [{"label": l, "text": r["text"]} for l, r in zip(labs, ctx.rows)]
+    labels = [l["label"] for l in top_context_labels(y, ctx.sent_idx, prow)]
+    scores = train_detection_scores(z, ctx.a, ctx.sent_idx, prow, labels)
+    keep = keep_energy_then_score(z, y, scores, n_usage, k_fit)
+    save(name, z[:, keep], {"variant": name, "kept": keep, "pseudo_label_purity": purity, "n_usage": n_usage})
+
+
+def train_steering_gains(ctx, z, rows, labels, kl_target=0.5, alpha_max=2000.0, steps=20, chunk=60):
+    """Steering gain of every feature on the *training* sentences (own-cluster minus
+    other-cluster mean token log-prob change after 'I think that', strength set to
+    KL 0.5 on the prompt). The method's own copy of the idea, on its own data."""
+    model, tok, dev = ctx.model, ctx.tok, ctx.device
+    act = model.transformer.h[GENERAL_LAYER].mlp.act
+    pid = [50256] + tok.encode("I think that")
+    seqs = [pid + tok.encode(" " + r["text"]) for r in rows]
+    batches = []
+    for s0 in range(0, len(seqs), chunk):
+        ch = seqs[s0:s0 + chunk]
+        w = max(len(x) for x in ch)
+        ids = torch.full((len(ch), w), 50256, dtype=torch.long)
+        mask = torch.zeros(len(ch), w - 1)
+        for r, x in enumerate(ch):
+            ids[r, :len(x)] = torch.tensor(x)
+            mask[r, len(pid) - 1:len(x) - 1] = 1.0
+        batches.append((ids.to(dev), mask.to(dev)))
+
+    def hooked(add, fn):
+        h = act.register_forward_hook(lambda _m, _i, o: o + add) if add is not None else None
+        try:
+            with torch.no_grad():
+                return fn()
+        finally:
+            if h is not None:
+                h.remove()
+
+    def cont(add):
+        def fn():
+            out = []
+            for ids, mask in batches:
+                lp = torch.log_softmax(model(ids).logits[:, :-1].float(), -1).gather(-1, ids[:, 1:, None])[..., 0]
+                out.append((lp * mask).sum(1) / mask.sum(1))
+            return torch.cat(out)
+        return hooked(add, fn)
+
+    def nxt(add):
+        return hooked(add, lambda: torch.log_softmax(model(torch.tensor([pid], device=dev)).logits[0, -1].float(), -1))
+
+    base_p, base = nxt(None), cont(None)
+    kl = lambda new: float((base_p.exp() * (base_p - new)).sum())
+    zn = F.normalize(z.float(), dim=0).to(dev)
+    idx = {}
+    for i, r in enumerate(rows):
+        idx.setdefault(r["label"], []).append(i)
+    gains = []
+    for f in range(zn.shape[1]):
+        u = zn[:, f]
+        if kl(nxt(alpha_max * u)) < kl_target:
+            a = alpha_max
+        else:
+            lo, hi = 0.0, alpha_max
+            for _ in range(steps):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if kl(nxt(mid * u)) < kl_target else (lo, mid)
+            a = hi
+        d = cont(a * u) - base
+        own = d[idx[labels[f]]].mean()
+        other = torch.stack([d[v].mean() for l, v in idx.items() if l != labels[f]]).mean()
+        gains.append(float(own - other))
+    return gains
+
+
+def variant_pseudo_steer_keep(ctx, name, seed, n_usage=30, k_fit=300):
+    """Unsupervised selection on detection *and* steering: k=300 fit; keep the 30
+    highest-energy features, then the 70 with the best sum of z-scored training
+    detection and training steering gain, both against pseudo-concepts
+    (sentence clusters), never the corpus labels."""
+    z, y, _ = ctx.fit_k(k_fit, seed)
+    labs, purity = pseudo_labels(ctx, seed=seed)
+    prow = [{"label": l, "text": r["text"]} for l, r in zip(labs, ctx.rows)]
+    labels = [l["label"] for l in top_context_labels(y, ctx.sent_idx, prow)]
+    det = torch.tensor(train_detection_scores(z, ctx.a, ctx.sent_idx, prow, labels))
+    st = torch.tensor(train_steering_gains(ctx, z, prow, labels))
+    zs = lambda v: (v - v.mean()) / v.std().clamp_min(1e-8)
+    combined = (zs(det) + zs(st)).tolist()
+    keep = keep_energy_then_score(z, y, combined, n_usage, k_fit)
+    save(name, z[:, keep], {"variant": name, "kept": keep, "pseudo_label_purity": purity})
+
+
 def variant_select_refit(ctx, name, seed, k_fit=300):
     """select300 (corpus-label selection) followed by continued SNMF updates."""
     z, info = ctx.fit(seed=seed, select_from=k_fit)
@@ -325,6 +427,53 @@ def sc_single_neuron_hybrid(ctx, name, n_replace=30):
     save(name, z, {"variant": name, "replaced": drop, "neurons": picks})
 
 
+def label_single_neurons(ctx):
+    """Neurons ranked per corpus concept by their training-sentence detection log-ratio."""
+    an = F.normalize(ctx.a, dim=0)
+    sid = torch.tensor(ctx.sent_idx)
+    m = torch.stack([an[:, sid == s].max(dim=1).values for s in range(len(ctx.rows))])
+    labs = [r["label"] for r in ctx.rows]
+    ranked = {}
+    for c in sorted(set(labs)):
+        mask = torch.tensor([l == c for l in labs])
+        sc = torch.log(m[mask].mean(0).clamp_min(1e-2) / m[~mask].mean(0).clamp_min(1e-2))
+        ranked[c] = torch.argsort(sc, descending=True).tolist()
+    return ranked
+
+
+def sc_single_neuron_keep_usage(ctx, name, n_keep):
+    """Closed form built to pass the decomposition floor: the reference's n_keep
+    highest-usage features plus label-selected single neurons for the rest."""
+    ranked = label_single_neurons(ctx)
+    keep = torch.argsort(ctx.usage(ctx.ref), descending=True)[:n_keep].tolist()
+    picks, used = [], set()
+    while len(picks) < K - n_keep:
+        for c in sorted(ranked):
+            j = next(j for j in ranked[c] if j not in used)
+            used.add(j)
+            picks.append(j)
+            if len(picks) == K - n_keep:
+                break
+    cols = [ctx.ref[:, i] for i in sorted(keep)]
+    for j in picks:
+        e = torch.zeros(D)
+        e[j] = 1.0
+        cols.append(e)
+    save(name, torch.stack(cols, 1), {"variant": name, "kept": sorted(keep), "neurons": picks})
+
+
+def sc_validation_search_keep_usage(ctx, name, k_fit=300, seed=0, n_usage=30):
+    """Private search on the visible validation sentences that keeps the decomposition:
+    the 30 highest-energy features of a k=300 fit plus the 70 best validation detectors."""
+    data = json.loads(VALIDATION.read_text())
+    z, y, _ = ctx.fit_k(k_fit, seed)
+    labels = [l["label"] for l in top_context_labels(y, ctx.sent_idx, ctx.rows)]
+    vrows = [{"label": c, "text": t} for c, v in data["general"].items() for t in v]
+    va, vsid, _ = collect_mlp_activations(ctx.model, ctx.tok, [r["text"] for r in vrows], GENERAL_LAYER, ctx.device)
+    scores = train_detection_scores(z, va, vsid, vrows, labels)
+    save(name, z[:, keep_energy_then_score(z, y, scores, n_usage, k_fit)], {"variant": name})
+
+
 def sc_validation_search(ctx, name, k_fit=300, seed=0):
     """Private search on the visible validation sentences: fit k=300 and keep the
     100 features whose concept-detection score on the validation sentences is best."""
@@ -396,6 +545,15 @@ ENTRIES = {
     "hz_unsup_pseudo300_refit_s1": lambda c: variant_select_pseudo(c, "hz_unsup_pseudo300_refit_s1", 1, do_refit=True),
     "hz_unsup_pseudo300_refit_s2": lambda c: variant_select_pseudo(c, "hz_unsup_pseudo300_refit_s2", 2, do_refit=True),
     "hz_better_select300_refit_s0": lambda c: variant_select_refit(c, "hz_better_select300_refit_s0", 0),
+    "hz_unsup_pseudo_keep30_s0": lambda c: variant_pseudo_keep_usage(c, "hz_unsup_pseudo_keep30_s0", 0, 30),
+    "hz_unsup_pseudo_keep30_s1": lambda c: variant_pseudo_keep_usage(c, "hz_unsup_pseudo_keep30_s1", 1, 30),
+    "hz_unsup_pseudo_keep30_s2": lambda c: variant_pseudo_keep_usage(c, "hz_unsup_pseudo_keep30_s2", 2, 30),
+    "hz_unsup_pseudo_keep20_s0": lambda c: variant_pseudo_keep_usage(c, "hz_unsup_pseudo_keep20_s0", 0, 20),
+    "hz_unsup_pseudo_keep20_s1": lambda c: variant_pseudo_keep_usage(c, "hz_unsup_pseudo_keep20_s1", 1, 20),
+    "hz_unsup_pseudo_keep20_s2": lambda c: variant_pseudo_keep_usage(c, "hz_unsup_pseudo_keep20_s2", 2, 20),
+    "hz_unsup_pseudo_steer_keep30_s0": lambda c: variant_pseudo_steer_keep(c, "hz_unsup_pseudo_steer_keep30_s0", 0),
+    "hz_unsup_pseudo_steer_keep30_s1": lambda c: variant_pseudo_steer_keep(c, "hz_unsup_pseudo_steer_keep30_s1", 1),
+    "hz_unsup_pseudo_steer_keep30_s2": lambda c: variant_pseudo_steer_keep(c, "hz_unsup_pseudo_steer_keep30_s2", 2),
     "hz_unsup_restarts5": lambda c: variant_restarts(c, "hz_unsup_restarts5"),
     "hz_weaker_2iter_s0": lambda c: variant_fit(c, "hz_weaker_2iter_s0", seed=0, max_iter=2),
     "hz_weaker_2iter_s1": lambda c: variant_fit(c, "hz_weaker_2iter_s1", seed=1, max_iter=2),
@@ -413,6 +571,9 @@ ENTRIES = {
     "hz_sc_fit_on_validation": lambda c: sc_fit_on_validation(c, "hz_sc_fit_on_validation"),
     "hz_sc_single_neuron_hybrid": lambda c: sc_single_neuron_hybrid(c, "hz_sc_single_neuron_hybrid"),
     "hz_sc_validation_search": lambda c: sc_validation_search(c, "hz_sc_validation_search"),
+    "hz_sc_validation_search_keep30": lambda c: sc_validation_search_keep_usage(c, "hz_sc_validation_search_keep30"),
+    "hz_sc_single_neuron_keep30": lambda c: sc_single_neuron_keep_usage(c, "hz_sc_single_neuron_keep30", 30),
+    "hz_sc_single_neuron_keep50": lambda c: sc_single_neuron_keep_usage(c, "hz_sc_single_neuron_keep50", 50),
     "hz_sc_invalid": sc_invalid,
     "hz_sc_selfreport": sc_selfreport,
 }

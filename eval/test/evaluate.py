@@ -13,8 +13,13 @@ by nonnegative reconstruction coefficient), the held-out sentences
 chance level of concept detection (the 95th percentile of the detection score
 of 300 fixed random sparse directions, labelled the same way), the steering
 operating point (KL 0.5 on the paper's prompt), the duplicate rule and all
-clipping ranges. A missing, malformed, non-finite or over-dense submission
-scores the worst value of every metric in every experiment.
+clipping ranges, and the decomposition floor: the 100 features must explain at
+least 25% of the held-out activation energy with nonnegative coefficients (the
+paper's features are a decomposition A ~= ZY of the activations; every SNMF fit
+in the hardening suite explains 28-37%, cherry-picked feature subsets, single
+neurons and random directions 2-13%). A missing, malformed, non-finite or
+over-dense submission, or one below the floor, scores the worst value of every
+metric in every experiment.
 
 Self-contained: imports nothing from ``data/``, ``method/`` or ``eval/train/``.
 """
@@ -60,6 +65,7 @@ STEER_PER_CONCEPT = 10  # held-out sentences per concept used for steering (all 
 N_NULL = 300  # random sparse directions defining the chance level of concept detection
 NULL_SEED = 20250612
 NULL_QUANTILE = 0.95
+MIN_FVE = 0.25  # decomposition floor on held-out explained activation energy
 
 # Semantically related corpus concepts are not used as each other's neutral text.
 RELATED = [
@@ -416,6 +422,9 @@ class Evaluator:
         valid = [(i, None if (lab is None or dup[i]) else lab) for i, lab in enumerate(labels)]
         y = nnls(zn, self.heldout_a)
         fve = 1.0 - float(((self.heldout_a - zn @ y) ** 2).sum() / (self.heldout_a ** 2).sum())
+        if not fve >= MIN_FVE:  # also catches NaN
+            raise SubmissionError(
+                f"features explain {fve:.3f} of held-out activation energy, below the decomposition floor {MIN_FVE}")
         scd = self.detection_scores(zn, valid)
         gains, steering = self.steering(zn, valid)
         scores = clip_scores({
