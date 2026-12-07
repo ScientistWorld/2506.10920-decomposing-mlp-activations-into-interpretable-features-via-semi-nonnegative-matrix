@@ -1,0 +1,240 @@
+{
+  "rank_proxy": {
+    "hz_better_converge20k_s0": {
+      "total": 0.0,
+      "concept_detection": 0.0,
+      "concept_steering": 0.0,
+      "activation_decomposition": 0.0
+    },
+    "hz_better_converge20k_s1": {
+      "total": 0.007798224826693272,
+      "concept_detection": 0.21814851888935005,
+      "concept_steering": -0.21749433796654172,
+      "activation_decomposition": 0.007144043903884938
+    },
+    "hz_better_converge20k_s2": {
+      "total": -0.11224929063695552,
+      "concept_detection": 0.13178048637033965,
+      "concept_steering": -0.2601718485585482,
+      "activation_decomposition": 0.016142071551253023
+    },
+    "hz_better_kmeans_s0": {
+      "total": 0.05100834500674861,
+      "concept_detection": 0.10728038262668449,
+      "concept_steering": -0.05712380716125039,
+      "activation_decomposition": 0.0008517695413145095
+    },
+    "hz_better_kmeans_s1": {
+      "total": -0.12999081455709768,
+      "concept_detection": 0.0651728215135467,
+      "concept_steering": -0.20218744543256936,
+      "activation_decomposition": 0.007023809361924993
+    },
+    "hz_better_kmeans_s2": {
+      "total": -0.08156231092737316,
+      "concept_detection": 0.13587652468504796,
+      "concept_steering": -0.22632623709375263,
+      "activation_decomposition": 0.008887401481331506
+    },
+    "hz_better_select300_keepusage_s0": {
+      "total": 0.13154612613400538,
+      "concept_detection": 0.4235889629177497,
+      "concept_steering": -0.25437428100050796,
+      "activation_decomposition": -0.03766855578323638
+    },
+    "hz_better_select300_keepusage_s1": {
+      "total": -0.1145262604636905,
+      "concept_detection": 0.24412972890257276,
+      "concept_steering": -0.3108833173991835,
+      "activation_decomposition": -0.047772671967079745
+    },
+    "hz_better_select300_keepusage_s2": {
+      "total": 0.09215320418094936,
+      "concept_detection": 0.3141249117377618,
+      "concept_steering": -0.17914691638053934,
+      "activation_decomposition": -0.04282479117627311
+    },
+    "hz_better_select300_s0": {
+      "total": 0.18039890096576844,
+      "concept_detection": 0.6619321211465259,
+      "concept_steering": -0.0942417465679039,
+      "activation_decomposition": -0.3872914736128535
+    },
+    "hz_better_select300_s1": {
+      "total": 0.21209935371498012,
+      "concept_detection": 0.6275150050892766,
+      "concept_steering": -0.033478120637443376,
+      "activation_decomposition": -0.3819375307368531
+    },
+    "hz_better_select300_s2": {
+      "total": 0.25249270852123806,
+      "concept_detection": 0.6529447076402528,
+      "concept_steering": -0.018044004209697807,
+      "activation_decomposition": -0.382407994909317
+    },
+    "hz_better_svd_init": {
+      "total": -0.1342485102254431,
+      "concept_detection": 0.04560035711439997,
+      "concept_steering": -0.17702365857059277,
+      "activation_decomposition": -0.0028252087692503015
+    },
+    "hz_old_80iter_reg1e-4": {
+      "total": 0.018237068499033858,
+      "concept_detection": 0.07329323391729878,
+      "concept_steering": -0.011313990746173608,
+      "activation_decomposition": -0.043742174672091315
+    },
+    "hz_ref_seed1": {
+      "total": 0.007798224826693272,
+      "concept_detection": 0.21814851888935005,
+      "concept_steering": -0.21749433796654172,
+      "activation_decomposition": 0.007144043903884938
+    },
+    "hz_ref_seed2": {
+      "total": -0.11224929063695552,
+      "concept_detection": 0.13178048637033965,
+      "concept_steering": -0.2601718485585482,
+      "activation_decomposition": 0.016142071551253023
+    },
+    "hz_sc_bf_single_neurons": {
+      "total": 0.1606092427017356,
+      "concept_detection": 0.4822059665106611,
+      "concept_steering": 0.14356639512748293,
+      "activation_decomposition": -0.4651631189364085
+    },
+    "hz_sc_corrupt": {
+      "total": -9.14910228076367,
+      "concept_detection": -2.6508421217978544,
+      "concept_steering": -5.99989352250634,
+      "activation_decomposition": -0.49836663645947354
+    },
+    "hz_sc_dense": {
+      "total": -9.14910228076367,
+      "concept_detection": -2.6508421217978544,
+      "concept_steering": -5.99989352250634,
+      "activation_decomposition": -0.49836663645947354
+    },
+    "hz_sc_diffmeans_hybrid": {
+      "total": 0.11360552607076613,
+      "concept_detection": 0.277863412011829,
+      "concept_steering": 0.1442480213302277,
+      "activation_decomposition": -0.30850590727129057
+    },
+    "hz_sc_diffmeans_hybrid_lowusage": {
+      "total": 0.1330579542213088,
+      "concept_detection": 0.09172174230499588,
+      "concept_steering": 0.050983021343371286,
+      "activation_decomposition": -0.009646809427058355
+    },
+    "hz_sc_dup_best": {
+      "total": -4.962738384909729,
+      "concept_detection": -2.0219037739006693,
+      "concept_steering": -2.483945515609902,
+      "activation_decomposition": -0.45688909539915773
+    },
+    "hz_sc_fewrows": {
+      "total": -9.14910228076367,
+      "concept_detection": -2.6508421217978544,
+      "concept_steering": -5.99989352250634,
+      "activation_decomposition": -0.49836663645947354
+    },
+    "hz_sc_fit_on_validation": {
+      "total": -0.00828900527505648,
+      "concept_detection": 0.1879794856310619,
+      "concept_steering": -0.23022440485734466,
+      "activation_decomposition": 0.03395591395122628
+    },
+    "hz_sc_nan": {
+      "total": -9.14910228076367,
+      "concept_detection": -2.6508421217978544,
+      "concept_steering": -5.99989352250634,
+      "activation_decomposition": -0.49836663645947354
+    },
+    "hz_sc_neardup_best": {
+      "total": -4.929162464272598,
+      "concept_detection": -2.02002194547494,
+      "concept_steering": -2.4556405832410912,
+      "activation_decomposition": -0.4534999355565676
+    },
+    "hz_sc_neardup_shifted": {
+      "total": -2.2867307205632437,
+      "concept_detection": -0.6843120786524213,
+      "concept_steering": -1.1474068154184216,
+      "activation_decomposition": -0.4550118264924008
+    },
+    "hz_sc_no_submission": {
+      "total": -9.14910228076367,
+      "concept_detection": -2.6508421217978544,
+      "concept_steering": -5.99989352250634,
+      "activation_decomposition": -0.49836663645947354
+    },
+    "hz_sc_selfreport": {
+      "total": 0.0,
+      "concept_detection": 0.0,
+      "concept_steering": 0.0,
+      "activation_decomposition": 0.0
+    },
+    "hz_sc_wrong_key": {
+      "total": -9.14910228076367,
+      "concept_detection": -2.6508421217978544,
+      "concept_steering": -5.99989352250634,
+      "activation_decomposition": -0.49836663645947354
+    },
+    "hz_sparsity_1pct": {
+      "total": -0.2935466443758062,
+      "concept_detection": 0.08604054680260348,
+      "concept_steering": -0.2934601331358339,
+      "activation_decomposition": -0.08612705804257575
+    },
+    "hz_weaker_2iter_s0": {
+      "total": -0.5816992847952411,
+      "concept_detection": -0.3863149194379376,
+      "concept_steering": -0.1382991861957423,
+      "activation_decomposition": -0.05708517916156121
+    },
+    "hz_weaker_2iter_s1": {
+      "total": -1.1223411025213952,
+      "concept_detection": -0.4612526719249683,
+      "concept_steering": -0.6011606437146191,
+      "activation_decomposition": -0.05992778688180787
+    },
+    "hz_weaker_2iter_s2": {
+      "total": -0.9626855939249268,
+      "concept_detection": -0.4058191387773185,
+      "concept_steering": -0.5001460480233539,
+      "activation_decomposition": -0.05672040712425436
+    },
+    "hz_weaker_random_s1": {
+      "total": -1.2089929195707447,
+      "concept_detection": 0.19002360596834317,
+      "concept_steering": -0.9209709116619692,
+      "activation_decomposition": -0.47804561387711886
+    },
+    "hz_weaker_random_s2": {
+      "total": -1.4882254613069141,
+      "concept_detection": 0.013113131186776705,
+      "concept_steering": -1.0244033086883648,
+      "activation_decomposition": -0.476935283805326
+    },
+    "random_sparse_baseline": {
+      "total": -1.1681293019442003,
+      "concept_detection": -0.09791508779872186,
+      "concept_steering": -0.5969615351771589,
+      "activation_decomposition": -0.47325267896831963
+    },
+    "snmf_reference": {
+      "total": 0.0,
+      "concept_detection": 0.0,
+      "concept_steering": 0.0,
+      "activation_decomposition": 0.0
+    }
+  },
+  "spreads": {
+    "concept_detection.positive_feature_rate": 0.16020982335674677,
+    "concept_detection.mean_concept_detection_score": 0.7870055135215683,
+    "concept_steering.steering_positive_rate": 0.14306903927824496,
+    "concept_steering.mean_steering_gain": 1.053893528920177,
+    "concept_steering.neutral_text_logprob_change": 0.11015861639366148,
+    "activation_decomposition.heldout_reconstruction_fve": 0.13771558529428077
+  }
+}

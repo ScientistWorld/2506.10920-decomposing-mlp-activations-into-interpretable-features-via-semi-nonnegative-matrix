@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening check: reference SNMF (paper corpus + paper settings), random baseline, 20+ variants/shortcuts scored by the new GPT-2-recomputing train/test evaluators; final reference-only score files; weekday-layer diagnostic sweep."
+notes: "Hardening round 2: reference/baseline/~30 variants and shortcuts through the revised evaluators (symmetric detection, likelihood-based concept steering at KL 0.5, held-out reconstruction constraint); final reference-only score files; CPU timing check of the hidden test."

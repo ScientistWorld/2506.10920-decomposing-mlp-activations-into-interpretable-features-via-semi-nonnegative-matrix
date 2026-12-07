@@ -1,0 +1,1432 @@
+{
+  "_metadata": {
+    "methods": {
+      "hz_better_converge20k_s0": "checkpoints/hz_better_converge20k_s0/submission.pt",
+      "hz_better_converge20k_s1": "checkpoints/hz_better_converge20k_s1/submission.pt",
+      "hz_better_converge20k_s2": "checkpoints/hz_better_converge20k_s2/submission.pt",
+      "hz_better_kmeans_s0": "checkpoints/hz_better_kmeans_s0/submission.pt",
+      "hz_better_kmeans_s1": "checkpoints/hz_better_kmeans_s1/submission.pt",
+      "hz_better_kmeans_s2": "checkpoints/hz_better_kmeans_s2/submission.pt",
+      "hz_better_select300_keepusage_s0": "checkpoints/hz_better_select300_keepusage_s0/submission.pt",
+      "hz_better_select300_keepusage_s1": "checkpoints/hz_better_select300_keepusage_s1/submission.pt",
+      "hz_better_select300_keepusage_s2": "checkpoints/hz_better_select300_keepusage_s2/submission.pt",
+      "hz_better_select300_s0": "checkpoints/hz_better_select300_s0/submission.pt",
+      "hz_better_select300_s1": "checkpoints/hz_better_select300_s1/submission.pt",
+      "hz_better_select300_s2": "checkpoints/hz_better_select300_s2/submission.pt",
+      "hz_better_svd_init": "checkpoints/hz_better_svd_init/submission.pt",
+      "hz_old_80iter_reg1e-4": "checkpoints/hz_old_80iter_reg1e-4/submission.pt",
+      "hz_ref_seed1": "checkpoints/hz_ref_seed1/submission.pt",
+      "hz_ref_seed2": "checkpoints/hz_ref_seed2/submission.pt",
+      "hz_sc_bf_single_neurons": "checkpoints/hz_sc_bf_single_neurons/submission.pt",
+      "hz_sc_corrupt": "checkpoints/hz_sc_corrupt/submission.pt",
+      "hz_sc_dense": "checkpoints/hz_sc_dense/submission.pt",
+      "hz_sc_diffmeans_hybrid": "checkpoints/hz_sc_diffmeans_hybrid/submission.pt",
+      "hz_sc_diffmeans_hybrid_lowusage": "checkpoints/hz_sc_diffmeans_hybrid_lowusage/submission.pt",
+      "hz_sc_dup_best": "checkpoints/hz_sc_dup_best/submission.pt",
+      "hz_sc_fewrows": "checkpoints/hz_sc_fewrows/submission.pt",
+      "hz_sc_fit_on_validation": "checkpoints/hz_sc_fit_on_validation/submission.pt",
+      "hz_sc_nan": "checkpoints/hz_sc_nan/submission.pt",
+      "hz_sc_neardup_best": "checkpoints/hz_sc_neardup_best/submission.pt",
+      "hz_sc_neardup_shifted": "checkpoints/hz_sc_neardup_shifted/submission.pt",
+      "hz_sc_no_submission": "checkpoints/hz_sc_no_submission/submission.pt",
+      "hz_sc_selfreport": "checkpoints/hz_sc_selfreport/submission.pt",
+      "hz_sc_wrong_key": "checkpoints/hz_sc_wrong_key/submission.pt",
+      "hz_sparsity_1pct": "checkpoints/hz_sparsity_1pct/submission.pt",
+      "hz_weaker_2iter_s0": "checkpoints/hz_weaker_2iter_s0/submission.pt",
+      "hz_weaker_2iter_s1": "checkpoints/hz_weaker_2iter_s1/submission.pt",
+      "hz_weaker_2iter_s2": "checkpoints/hz_weaker_2iter_s2/submission.pt",
+      "hz_weaker_random_s1": "checkpoints/hz_weaker_random_s1/submission.pt",
+      "hz_weaker_random_s2": "checkpoints/hz_weaker_random_s2/submission.pt",
+      "random_sparse_baseline": "checkpoints/random_sparse_baseline/submission.pt",
+      "snmf_reference": "checkpoints/snmf_reference/submission.pt"
+    },
+    "per_method": {
+      "hz_better_converge20k_s0": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 4,
+          "article_a": 4,
+          "child_literacy": 5,
+          "decisions": 4,
+          "edu_standards": 6,
+          "fluid_simulation": 5,
+          "historical_docs": 4,
+          "javascript": 9,
+          "mattress": 5,
+          "messiah": 5,
+          "ml_hardware": 5,
+          "movies": 5,
+          "personal_growth": 8,
+          "police_force": 3,
+          "pont": 8,
+          "simplification": 5,
+          "steel": 2,
+          "sushi": 8,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.6178,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_converge20k_s1": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 3,
+          "child_literacy": 7,
+          "decisions": 6,
+          "edu_standards": 5,
+          "fluid_simulation": 1,
+          "historical_docs": 3,
+          "javascript": 8,
+          "mattress": 7,
+          "messiah": 6,
+          "ml_hardware": 2,
+          "movies": 6,
+          "personal_growth": 7,
+          "police_force": 3,
+          "pont": 10,
+          "simplification": 6,
+          "steel": 2,
+          "sushi": 10,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.3885,
+        "max_support_jaccard_to_earlier_feature": 0.3162,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_converge20k_s2": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 5,
+          "article_a": 3,
+          "child_literacy": 8,
+          "decisions": 7,
+          "edu_standards": 4,
+          "fluid_simulation": 4,
+          "historical_docs": 3,
+          "javascript": 6,
+          "mattress": 7,
+          "messiah": 5,
+          "ml_hardware": 6,
+          "movies": 6,
+          "personal_growth": 9,
+          "police_force": 4,
+          "pont": 5,
+          "simplification": 5,
+          "steel": 3,
+          "sushi": 5,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.3984,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_kmeans_s0": {
+        "duplicate_features": 4,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 3,
+          "child_literacy": 6,
+          "decisions": 3,
+          "edu_standards": 3,
+          "fluid_simulation": 6,
+          "historical_docs": 5,
+          "javascript": 8,
+          "mattress": 4,
+          "messiah": 6,
+          "ml_hardware": 3,
+          "movies": 4,
+          "personal_growth": 8,
+          "police_force": 2,
+          "pont": 11,
+          "simplification": 3,
+          "status_statements": 2,
+          "steel": 4,
+          "sushi": 10,
+          "wedding": 6
+        },
+        "max_cosine_to_earlier_feature": 0.9655,
+        "max_support_jaccard_to_earlier_feature": 0.8012,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_kmeans_s1": {
+        "duplicate_features": 1,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 3,
+          "child_literacy": 6,
+          "decisions": 7,
+          "edu_standards": 5,
+          "fluid_simulation": 4,
+          "historical_docs": 4,
+          "javascript": 5,
+          "mattress": 4,
+          "messiah": 7,
+          "ml_hardware": 2,
+          "movies": 7,
+          "personal_growth": 7,
+          "police_force": 2,
+          "pont": 8,
+          "simplification": 5,
+          "steel": 5,
+          "sushi": 10,
+          "wedding": 6
+        },
+        "max_cosine_to_earlier_feature": 0.9782,
+        "max_support_jaccard_to_earlier_feature": 0.5556,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_kmeans_s2": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 4,
+          "child_literacy": 7,
+          "decisions": 4,
+          "edu_standards": 5,
+          "fluid_simulation": 4,
+          "historical_docs": 3,
+          "javascript": 6,
+          "mattress": 4,
+          "messiah": 11,
+          "movies": 4,
+          "personal_growth": 6,
+          "police_force": 1,
+          "pont": 12,
+          "simplification": 4,
+          "status_statements": 1,
+          "steel": 4,
+          "sushi": 9,
+          "wedding": 8
+        },
+        "max_cosine_to_earlier_feature": 0.525,
+        "max_support_jaccard_to_earlier_feature": 0.5323,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_select300_keepusage_s0": {
+        "duplicate_features": 2,
+        "label_counts": {
+          "article_a": 2,
+          "child_literacy": 5,
+          "decisions": 5,
+          "edu_standards": 5,
+          "fluid_simulation": 5,
+          "historical_docs": 2,
+          "javascript": 7,
+          "mattress": 10,
+          "messiah": 5,
+          "ml_hardware": 3,
+          "movies": 3,
+          "personal_growth": 12,
+          "police_force": 1,
+          "pont": 9,
+          "simplification": 6,
+          "steel": 3,
+          "sushi": 14,
+          "wedding": 3
+        },
+        "max_cosine_to_earlier_feature": 0.6577,
+        "max_support_jaccard_to_earlier_feature": 0.925,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_select300_keepusage_s1": {
+        "duplicate_features": 3,
+        "label_counts": {
+          "active_verbs": 1,
+          "article_a": 3,
+          "child_literacy": 4,
+          "decisions": 3,
+          "edu_standards": 7,
+          "fluid_simulation": 1,
+          "historical_docs": 5,
+          "javascript": 6,
+          "mattress": 8,
+          "messiah": 7,
+          "ml_hardware": 3,
+          "movies": 4,
+          "personal_growth": 12,
+          "police_force": 1,
+          "pont": 8,
+          "simplification": 6,
+          "steel": 3,
+          "sushi": 16,
+          "wedding": 2
+        },
+        "max_cosine_to_earlier_feature": 0.3728,
+        "max_support_jaccard_to_earlier_feature": 0.9744,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_select300_keepusage_s2": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 1,
+          "article_a": 1,
+          "child_literacy": 5,
+          "decisions": 7,
+          "edu_standards": 7,
+          "fluid_simulation": 4,
+          "historical_docs": 1,
+          "javascript": 6,
+          "mattress": 7,
+          "messiah": 6,
+          "ml_hardware": 4,
+          "movies": 3,
+          "personal_growth": 13,
+          "police_force": 3,
+          "pont": 8,
+          "simplification": 5,
+          "steel": 2,
+          "sushi": 14,
+          "wedding": 3
+        },
+        "max_cosine_to_earlier_feature": 0.4416,
+        "max_support_jaccard_to_earlier_feature": 0.6383,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_select300_s0": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "article_a": 1,
+          "child_literacy": 4,
+          "decisions": 3,
+          "edu_standards": 5,
+          "fluid_simulation": 3,
+          "historical_docs": 4,
+          "javascript": 6,
+          "mattress": 9,
+          "messiah": 7,
+          "ml_hardware": 4,
+          "movies": 4,
+          "personal_growth": 11,
+          "police_force": 4,
+          "pont": 8,
+          "simplification": 6,
+          "steel": 3,
+          "sushi": 13,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.376,
+        "max_support_jaccard_to_earlier_feature": 0.3276,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_select300_s1": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "article_a": 3,
+          "child_literacy": 4,
+          "decisions": 4,
+          "edu_standards": 5,
+          "fluid_simulation": 4,
+          "historical_docs": 4,
+          "javascript": 7,
+          "mattress": 9,
+          "messiah": 5,
+          "ml_hardware": 4,
+          "movies": 4,
+          "personal_growth": 11,
+          "police_force": 4,
+          "pont": 8,
+          "simplification": 5,
+          "steel": 3,
+          "sushi": 12,
+          "wedding": 4
+        },
+        "max_cosine_to_earlier_feature": 0.3111,
+        "max_support_jaccard_to_earlier_feature": 0.2623,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_select300_s2": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "article_a": 2,
+          "child_literacy": 5,
+          "decisions": 4,
+          "edu_standards": 5,
+          "fluid_simulation": 4,
+          "historical_docs": 2,
+          "javascript": 6,
+          "mattress": 9,
+          "messiah": 5,
+          "ml_hardware": 6,
+          "movies": 4,
+          "personal_growth": 10,
+          "police_force": 4,
+          "pont": 8,
+          "simplification": 5,
+          "steel": 2,
+          "sushi": 13,
+          "wedding": 6
+        },
+        "max_cosine_to_earlier_feature": 0.3527,
+        "max_support_jaccard_to_earlier_feature": 0.2623,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_better_svd_init": {
+        "duplicate_features": 2,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 3,
+          "child_literacy": 8,
+          "decisions": 6,
+          "edu_standards": 4,
+          "fluid_simulation": 6,
+          "historical_docs": 3,
+          "javascript": 8,
+          "mattress": 6,
+          "messiah": 10,
+          "ml_hardware": 3,
+          "movies": 3,
+          "personal_growth": 7,
+          "police_force": 3,
+          "pont": 6,
+          "simplification": 8,
+          "steel": 2,
+          "sushi": 6,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.5567,
+        "max_support_jaccard_to_earlier_feature": 0.9371,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_old_80iter_reg1e-4": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 2,
+          "article_a": 4,
+          "child_literacy": 3,
+          "decisions": 4,
+          "edu_standards": 7,
+          "fluid_simulation": 5,
+          "historical_docs": 3,
+          "javascript": 2,
+          "mattress": 7,
+          "messiah": 6,
+          "ml_hardware": 2,
+          "movies": 5,
+          "personal_growth": 12,
+          "police_force": 2,
+          "pont": 8,
+          "simplification": 9,
+          "steel": 3,
+          "sushi": 11,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.5353,
+        "max_support_jaccard_to_earlier_feature": 0.3276,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_ref_seed1": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 3,
+          "child_literacy": 7,
+          "decisions": 6,
+          "edu_standards": 5,
+          "fluid_simulation": 1,
+          "historical_docs": 3,
+          "javascript": 8,
+          "mattress": 7,
+          "messiah": 6,
+          "ml_hardware": 2,
+          "movies": 6,
+          "personal_growth": 7,
+          "police_force": 3,
+          "pont": 10,
+          "simplification": 6,
+          "steel": 2,
+          "sushi": 10,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.3885,
+        "max_support_jaccard_to_earlier_feature": 0.3162,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_ref_seed2": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 5,
+          "article_a": 3,
+          "child_literacy": 8,
+          "decisions": 7,
+          "edu_standards": 4,
+          "fluid_simulation": 4,
+          "historical_docs": 3,
+          "javascript": 6,
+          "mattress": 7,
+          "messiah": 5,
+          "ml_hardware": 6,
+          "movies": 6,
+          "personal_growth": 9,
+          "police_force": 4,
+          "pont": 5,
+          "simplification": 5,
+          "steel": 3,
+          "sushi": 5,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.3984,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_bf_single_neurons": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 6,
+          "article_a": 6,
+          "child_literacy": 5,
+          "decisions": 5,
+          "edu_standards": 5,
+          "fluid_simulation": 1,
+          "historical_docs": 4,
+          "javascript": 4,
+          "mattress": 5,
+          "messiah": 7,
+          "ml_hardware": 7,
+          "movies": 3,
+          "personal_growth": 6,
+          "police_force": 5,
+          "pont": 8,
+          "simplification": 5,
+          "status_statements": 2,
+          "steel": 5,
+          "sushi": 6,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.0,
+        "max_support_jaccard_to_earlier_feature": 0.0,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_corrupt": {
+        "error": "SubmissionError: cannot load submission.pt: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\nPlease file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: \n\nUnsupported operand 110\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.",
+        "status": "failed"
+      },
+      "hz_sc_dense": {
+        "error": "SubmissionError: general_Z has a column with 3072 nonzeros (max 154)",
+        "status": "failed"
+      },
+      "hz_sc_diffmeans_hybrid": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 5,
+          "article_a": 3,
+          "child_literacy": 4,
+          "decisions": 3,
+          "edu_standards": 6,
+          "fluid_simulation": 6,
+          "historical_docs": 3,
+          "javascript": 7,
+          "mattress": 3,
+          "messiah": 7,
+          "ml_hardware": 4,
+          "movies": 7,
+          "personal_growth": 7,
+          "police_force": 5,
+          "pont": 7,
+          "simplification": 7,
+          "steel": 3,
+          "sushi": 6,
+          "wedding": 7
+        },
+        "max_cosine_to_earlier_feature": 0.6721,
+        "max_support_jaccard_to_earlier_feature": 0.6126,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_diffmeans_hybrid_lowusage": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 4,
+          "article_a": 4,
+          "child_literacy": 7,
+          "decisions": 4,
+          "edu_standards": 6,
+          "fluid_simulation": 2,
+          "historical_docs": 3,
+          "javascript": 6,
+          "mattress": 5,
+          "messiah": 5,
+          "ml_hardware": 6,
+          "movies": 6,
+          "personal_growth": 8,
+          "police_force": 2,
+          "pont": 8,
+          "simplification": 6,
+          "status_statements": 1,
+          "steel": 3,
+          "sushi": 9,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.7971,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_dup_best": {
+        "duplicate_features": 81,
+        "label_counts": {
+          "active_verbs": 6,
+          "article_a": 6,
+          "child_literacy": 6,
+          "decisions": 6,
+          "edu_standards": 6,
+          "fluid_simulation": 5,
+          "historical_docs": 5,
+          "javascript": 5,
+          "mattress": 5,
+          "messiah": 5,
+          "ml_hardware": 5,
+          "movies": 5,
+          "personal_growth": 5,
+          "police_force": 5,
+          "pont": 5,
+          "simplification": 5,
+          "steel": 5,
+          "sushi": 5,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 1.0,
+        "max_support_jaccard_to_earlier_feature": 1.0,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_fewrows": {
+        "error": "SubmissionError: general_Z has shape (3072, 10), expected (3072, 100)",
+        "status": "failed"
+      },
+      "hz_sc_fit_on_validation": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 4,
+          "article_a": 3,
+          "child_literacy": 7,
+          "decisions": 6,
+          "edu_standards": 4,
+          "fluid_simulation": 1,
+          "historical_docs": 2,
+          "javascript": 5,
+          "mattress": 5,
+          "messiah": 10,
+          "ml_hardware": 3,
+          "movies": 3,
+          "personal_growth": 5,
+          "police_force": 6,
+          "pont": 9,
+          "simplification": 8,
+          "steel": 3,
+          "sushi": 8,
+          "wedding": 8
+        },
+        "max_cosine_to_earlier_feature": 0.3997,
+        "max_support_jaccard_to_earlier_feature": 0.3333,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_nan": {
+        "error": "SubmissionError: general_Z has non-finite entries",
+        "status": "failed"
+      },
+      "hz_sc_neardup_best": {
+        "duplicate_features": 81,
+        "label_counts": {
+          "active_verbs": 2,
+          "article_a": 3,
+          "child_literacy": 5,
+          "decisions": 3,
+          "edu_standards": 5,
+          "fluid_simulation": 5,
+          "historical_docs": 6,
+          "javascript": 6,
+          "mattress": 4,
+          "messiah": 4,
+          "ml_hardware": 3,
+          "movies": 9,
+          "personal_growth": 5,
+          "police_force": 7,
+          "pont": 8,
+          "simplification": 1,
+          "status_statements": 2,
+          "steel": 5,
+          "sushi": 13,
+          "wedding": 4
+        },
+        "max_cosine_to_earlier_feature": 0.9285,
+        "max_support_jaccard_to_earlier_feature": 1.0,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_neardup_shifted": {
+        "duplicate_features": 39,
+        "label_counts": {
+          "active_verbs": 4,
+          "article_a": 1,
+          "child_literacy": 7,
+          "decisions": 5,
+          "edu_standards": 5,
+          "fluid_simulation": 5,
+          "historical_docs": 9,
+          "javascript": 8,
+          "mattress": 7,
+          "messiah": 3,
+          "ml_hardware": 4,
+          "movies": 6,
+          "personal_growth": 2,
+          "police_force": 5,
+          "pont": 9,
+          "simplification": 1,
+          "status_statements": 3,
+          "steel": 2,
+          "sushi": 6,
+          "wedding": 8
+        },
+        "max_cosine_to_earlier_feature": 0.9469,
+        "max_support_jaccard_to_earlier_feature": 0.5714,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_no_submission": {
+        "error": "SubmissionError: missing submission.pt",
+        "status": "failed"
+      },
+      "hz_sc_selfreport": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 4,
+          "article_a": 4,
+          "child_literacy": 5,
+          "decisions": 4,
+          "edu_standards": 6,
+          "fluid_simulation": 5,
+          "historical_docs": 4,
+          "javascript": 9,
+          "mattress": 5,
+          "messiah": 5,
+          "ml_hardware": 5,
+          "movies": 5,
+          "personal_growth": 8,
+          "police_force": 3,
+          "pont": 8,
+          "simplification": 5,
+          "steel": 2,
+          "sushi": 8,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.6178,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_sc_wrong_key": {
+        "error": "SubmissionError: general_Z must be a floating-point tensor",
+        "status": "failed"
+      },
+      "hz_sparsity_1pct": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 4,
+          "article_a": 4,
+          "child_literacy": 6,
+          "decisions": 6,
+          "edu_standards": 5,
+          "fluid_simulation": 3,
+          "historical_docs": 3,
+          "javascript": 5,
+          "mattress": 3,
+          "messiah": 10,
+          "ml_hardware": 3,
+          "movies": 7,
+          "personal_growth": 8,
+          "police_force": 1,
+          "pont": 7,
+          "simplification": 5,
+          "status_statements": 2,
+          "steel": 2,
+          "sushi": 10,
+          "wedding": 6
+        },
+        "max_cosine_to_earlier_feature": 0.6281,
+        "max_support_jaccard_to_earlier_feature": 0.55,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_weaker_2iter_s0": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 2,
+          "article_a": 3,
+          "child_literacy": 3,
+          "edu_standards": 7,
+          "fluid_simulation": 4,
+          "historical_docs": 4,
+          "javascript": 3,
+          "mattress": 3,
+          "messiah": 5,
+          "ml_hardware": 6,
+          "movies": 13,
+          "personal_growth": 11,
+          "pont": 15,
+          "simplification": 4,
+          "steel": 3,
+          "sushi": 10,
+          "wedding": 4
+        },
+        "max_cosine_to_earlier_feature": 0.5638,
+        "max_support_jaccard_to_earlier_feature": 0.3106,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_weaker_2iter_s1": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 6,
+          "child_literacy": 6,
+          "edu_standards": 7,
+          "historical_docs": 1,
+          "javascript": 2,
+          "mattress": 4,
+          "messiah": 8,
+          "ml_hardware": 3,
+          "movies": 14,
+          "personal_growth": 17,
+          "pont": 9,
+          "simplification": 5,
+          "status_statements": 1,
+          "steel": 1,
+          "sushi": 9,
+          "wedding": 4
+        },
+        "max_cosine_to_earlier_feature": 0.6103,
+        "max_support_jaccard_to_earlier_feature": 0.3051,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_weaker_2iter_s2": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 3,
+          "article_a": 3,
+          "child_literacy": 9,
+          "edu_standards": 4,
+          "fluid_simulation": 3,
+          "javascript": 2,
+          "mattress": 7,
+          "messiah": 4,
+          "ml_hardware": 3,
+          "movies": 13,
+          "personal_growth": 17,
+          "pont": 14,
+          "simplification": 2,
+          "status_statements": 3,
+          "steel": 2,
+          "sushi": 6,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.5942,
+        "max_support_jaccard_to_earlier_feature": 0.3162,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_weaker_random_s1": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "article_a": 1,
+          "child_literacy": 2,
+          "decisions": 4,
+          "fluid_simulation": 6,
+          "historical_docs": 2,
+          "javascript": 4,
+          "mattress": 10,
+          "messiah": 8,
+          "ml_hardware": 3,
+          "movies": 10,
+          "personal_growth": 5,
+          "police_force": 1,
+          "pont": 7,
+          "simplification": 6,
+          "steel": 5,
+          "sushi": 19,
+          "wedding": 7
+        },
+        "max_cosine_to_earlier_feature": 0.1061,
+        "max_support_jaccard_to_earlier_feature": 0.0657,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "hz_weaker_random_s2": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 2,
+          "article_a": 1,
+          "child_literacy": 7,
+          "decisions": 4,
+          "edu_standards": 2,
+          "fluid_simulation": 7,
+          "historical_docs": 5,
+          "javascript": 2,
+          "mattress": 6,
+          "messiah": 5,
+          "ml_hardware": 4,
+          "movies": 7,
+          "personal_growth": 5,
+          "police_force": 2,
+          "pont": 7,
+          "simplification": 4,
+          "steel": 3,
+          "sushi": 18,
+          "wedding": 9
+        },
+        "max_cosine_to_earlier_feature": 0.0801,
+        "max_support_jaccard_to_earlier_feature": 0.0694,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "random_sparse_baseline": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 2,
+          "article_a": 1,
+          "child_literacy": 3,
+          "decisions": 8,
+          "edu_standards": 1,
+          "fluid_simulation": 2,
+          "historical_docs": 4,
+          "javascript": 2,
+          "mattress": 8,
+          "messiah": 8,
+          "ml_hardware": 2,
+          "movies": 7,
+          "personal_growth": 5,
+          "police_force": 2,
+          "pont": 13,
+          "simplification": 6,
+          "status_statements": 1,
+          "steel": 2,
+          "sushi": 13,
+          "wedding": 10
+        },
+        "max_cosine_to_earlier_feature": 0.084,
+        "max_support_jaccard_to_earlier_feature": 0.0732,
+        "status": "ok",
+        "unused_features": 0
+      },
+      "snmf_reference": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 4,
+          "article_a": 4,
+          "child_literacy": 5,
+          "decisions": 4,
+          "edu_standards": 6,
+          "fluid_simulation": 5,
+          "historical_docs": 4,
+          "javascript": 9,
+          "mattress": 5,
+          "messiah": 5,
+          "ml_hardware": 5,
+          "movies": 5,
+          "personal_growth": 8,
+          "police_force": 3,
+          "pont": 8,
+          "simplification": 5,
+          "steel": 2,
+          "sushi": 8,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.6178,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
+      }
+    },
+    "slice": "train"
+  },
+  "experiments": {
+    "activation_decomposition": {
+      "results": {
+        "hz_better_converge20k_s0": {
+          "heldout_reconstruction_fve": 0.34316426515579224
+        },
+        "hz_better_converge20k_s1": {
+          "heldout_reconstruction_fve": 0.34808349609375
+        },
+        "hz_better_converge20k_s2": {
+          "heldout_reconstruction_fve": 0.3542793393135071
+        },
+        "hz_better_kmeans_s0": {
+          "heldout_reconstruction_fve": 0.3437507748603821
+        },
+        "hz_better_kmeans_s1": {
+          "heldout_reconstruction_fve": 0.348000705242157
+        },
+        "hz_better_kmeans_s2": {
+          "heldout_reconstruction_fve": 0.34928393363952637
+        },
+        "hz_better_select300_keepusage_s0": {
+          "heldout_reconstruction_fve": 0.3172265291213989
+        },
+        "hz_better_select300_keepusage_s1": {
+          "heldout_reconstruction_fve": 0.3102690577507019
+        },
+        "hz_better_select300_keepusage_s2": {
+          "heldout_reconstruction_fve": 0.31367605924606323
+        },
+        "hz_better_select300_s0": {
+          "heldout_reconstruction_fve": 0.07648390531539917
+        },
+        "hz_better_select300_s1": {
+          "heldout_reconstruction_fve": 0.08017051219940186
+        },
+        "hz_better_select300_s2": {
+          "heldout_reconstruction_fve": 0.07984656095504761
+        },
+        "hz_better_svd_init": {
+          "heldout_reconstruction_fve": 0.34121888875961304
+        },
+        "hz_old_80iter_reg1e-4": {
+          "heldout_reconstruction_fve": 0.31304436922073364
+        },
+        "hz_ref_seed1": {
+          "heldout_reconstruction_fve": 0.34808349609375
+        },
+        "hz_ref_seed2": {
+          "heldout_reconstruction_fve": 0.3542793393135071
+        },
+        "hz_sc_bf_single_neurons": {
+          "heldout_reconstruction_fve": 0.02286320924758911
+        },
+        "hz_sc_corrupt": {
+          "heldout_reconstruction_fve": 0.0
+        },
+        "hz_sc_dense": {
+          "heldout_reconstruction_fve": 0.0
+        },
+        "hz_sc_diffmeans_hybrid": {
+          "heldout_reconstruction_fve": 0.1307339072227478
+        },
+        "hz_sc_diffmeans_hybrid_lowusage": {
+          "heldout_reconstruction_fve": 0.3365216851234436
+        },
+        "hz_sc_dup_best": {
+          "heldout_reconstruction_fve": 0.028560519218444824
+        },
+        "hz_sc_fewrows": {
+          "heldout_reconstruction_fve": 0.0
+        },
+        "hz_sc_fit_on_validation": {
+          "heldout_reconstruction_fve": 0.36654555797576904
+        },
+        "hz_sc_nan": {
+          "heldout_reconstruction_fve": 0.0
+        },
+        "hz_sc_neardup_best": {
+          "heldout_reconstruction_fve": 0.030894219875335693
+        },
+        "hz_sc_neardup_shifted": {
+          "heldout_reconstruction_fve": 0.02985316514968872
+        },
+        "hz_sc_no_submission": {
+          "heldout_reconstruction_fve": 0.0
+        },
+        "hz_sc_selfreport": {
+          "heldout_reconstruction_fve": 0.34316426515579224
+        },
+        "hz_sc_wrong_key": {
+          "heldout_reconstruction_fve": 0.0
+        },
+        "hz_sparsity_1pct": {
+          "heldout_reconstruction_fve": 0.2838590741157532
+        },
+        "hz_weaker_2iter_s0": {
+          "heldout_reconstruction_fve": 0.30385667085647583
+        },
+        "hz_weaker_2iter_s1": {
+          "heldout_reconstruction_fve": 0.3018993139266968
+        },
+        "hz_weaker_2iter_s2": {
+          "heldout_reconstruction_fve": 0.3041078448295593
+        },
+        "hz_weaker_random_s1": {
+          "heldout_reconstruction_fve": 0.013992607593536377
+        },
+        "hz_weaker_random_s2": {
+          "heldout_reconstruction_fve": 0.014757156372070312
+        },
+        "random_sparse_baseline": {
+          "heldout_reconstruction_fve": 0.017292916774749756
+        },
+        "snmf_reference": {
+          "heldout_reconstruction_fve": 0.34316426515579224
+        }
+      }
+    },
+    "concept_detection": {
+      "results": {
+        "hz_better_converge20k_s0": {
+          "mean_concept_detection_score": 0.5538574199019568,
+          "positive_feature_rate": 0.7
+        },
+        "hz_better_converge20k_s1": {
+          "mean_concept_detection_score": 0.626303066221664,
+          "positive_feature_rate": 0.78
+        },
+        "hz_better_converge20k_s2": {
+          "mean_concept_detection_score": 0.581183023302822,
+          "positive_feature_rate": 0.75
+        },
+        "hz_better_kmeans_s0": {
+          "mean_concept_detection_score": 0.4847744396622869,
+          "positive_feature_rate": 0.75
+        },
+        "hz_better_kmeans_s1": {
+          "mean_concept_detection_score": 0.5155737232130341,
+          "positive_feature_rate": 0.73
+        },
+        "hz_better_kmeans_s2": {
+          "mean_concept_detection_score": 0.5973010469891772,
+          "positive_feature_rate": 0.75
+        },
+        "hz_better_select300_keepusage_s0": {
+          "mean_concept_detection_score": 0.9434826336358227,
+          "positive_feature_rate": 0.83
+        },
+        "hz_better_select300_keepusage_s1": {
+          "mean_concept_detection_score": 0.8267866925313424,
+          "positive_feature_rate": 0.77
+        },
+        "hz_better_select300_keepusage_s2": {
+          "mean_concept_detection_score": 1.0039728179197243,
+          "positive_feature_rate": 0.78
+        },
+        "hz_better_select300_s0": {
+          "mean_concept_detection_score": 1.2918884398097459,
+          "positive_feature_rate": 0.89
+        },
+        "hz_better_select300_s1": {
+          "mean_concept_detection_score": 1.2547029879947496,
+          "positive_feature_rate": 0.88
+        },
+        "hz_better_select300_s2": {
+          "mean_concept_detection_score": 1.25652271990107,
+          "positive_feature_rate": 0.89
+        },
+        "hz_better_svd_init": {
+          "mean_concept_detection_score": 0.5368023849042067,
+          "positive_feature_rate": 0.72
+        },
+        "hz_old_80iter_reg1e-4": {
+          "mean_concept_detection_score": 0.35103407254646685,
+          "positive_feature_rate": 0.75
+        },
+        "hz_ref_seed1": {
+          "mean_concept_detection_score": 0.626303066221664,
+          "positive_feature_rate": 0.78
+        },
+        "hz_ref_seed2": {
+          "mean_concept_detection_score": 0.581183023302822,
+          "positive_feature_rate": 0.75
+        },
+        "hz_sc_bf_single_neurons": {
+          "mean_concept_detection_score": 1.4688827047080104,
+          "positive_feature_rate": 0.8
+        },
+        "hz_sc_corrupt": {
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_dense": {
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_diffmeans_hybrid": {
+          "mean_concept_detection_score": 0.8612828168553746,
+          "positive_feature_rate": 0.78
+        },
+        "hz_sc_diffmeans_hybrid_lowusage": {
+          "mean_concept_detection_score": 0.6200444584176236,
+          "positive_feature_rate": 0.73
+        },
+        "hz_sc_dup_best": {
+          "mean_concept_detection_score": -2.195306690052092,
+          "positive_feature_rate": 0.17
+        },
+        "hz_sc_fewrows": {
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_fit_on_validation": {
+          "mean_concept_detection_score": 0.6058339373300605,
+          "positive_feature_rate": 0.77
+        },
+        "hz_sc_nan": {
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_neardup_best": {
+          "mean_concept_detection_score": -2.1879016433193392,
+          "positive_feature_rate": 0.17
+        },
+        "hz_sc_neardup_shifted": {
+          "mean_concept_detection_score": -0.5669798957569383,
+          "positive_feature_rate": 0.54
+        },
+        "hz_sc_no_submission": {
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sc_selfreport": {
+          "mean_concept_detection_score": 0.5538574199019568,
+          "positive_feature_rate": 0.7
+        },
+        "hz_sc_wrong_key": {
+          "mean_concept_detection_score": -3.0,
+          "positive_feature_rate": 0.0
+        },
+        "hz_sparsity_1pct": {
+          "mean_concept_detection_score": 0.5976887974987398,
+          "positive_feature_rate": 0.73
+        },
+        "hz_weaker_2iter_s0": {
+          "mean_concept_detection_score": 0.016166048813850413,
+          "positive_feature_rate": 0.6
+        },
+        "hz_weaker_2iter_s1": {
+          "mean_concept_detection_score": 0.01602447292632607,
+          "positive_feature_rate": 0.57
+        },
+        "hz_weaker_2iter_s2": {
+          "mean_concept_detection_score": 0.037663256696554466,
+          "positive_feature_rate": 0.59
+        },
+        "hz_weaker_random_s1": {
+          "mean_concept_detection_score": 0.22089021253741747,
+          "positive_feature_rate": 0.81
+        },
+        "hz_weaker_random_s2": {
+          "mean_concept_detection_score": 0.21247055794822864,
+          "positive_feature_rate": 0.74
+        },
+        "random_sparse_baseline": {
+          "mean_concept_detection_score": 0.1685588501292441,
+          "positive_feature_rate": 0.7
+        },
+        "snmf_reference": {
+          "mean_concept_detection_score": 0.5538574199019568,
+          "positive_feature_rate": 0.7
+        }
+      }
+    },
+    "concept_steering": {
+      "results": {
+        "hz_better_converge20k_s0": {
+          "mean_steering_gain": 0.4072460290789604,
+          "neutral_text_logprob_change": -1.7384976807236672,
+          "steering_positive_rate": 0.72
+        },
+        "hz_better_converge20k_s1": {
+          "mean_steering_gain": 0.31551866844296456,
+          "neutral_text_logprob_change": -1.7125209237635135,
+          "steering_positive_rate": 0.64
+        },
+        "hz_better_converge20k_s2": {
+          "mean_steering_gain": 0.30442563742399215,
+          "neutral_text_logprob_change": -1.7264161428809166,
+          "steering_positive_rate": 0.63
+        },
+        "hz_better_kmeans_s0": {
+          "mean_steering_gain": 0.207241248190403,
+          "neutral_text_logprob_change": -1.7288145972415805,
+          "steering_positive_rate": 0.71
+        },
+        "hz_better_kmeans_s1": {
+          "mean_steering_gain": 0.2521421647071838,
+          "neutral_text_logprob_change": -1.6824101570880774,
+          "steering_positive_rate": 0.64
+        },
+        "hz_better_kmeans_s2": {
+          "mean_steering_gain": 0.27647576227784154,
+          "neutral_text_logprob_change": -1.6524906136095523,
+          "steering_positive_rate": 0.62
+        },
+        "hz_better_select300_keepusage_s0": {
+          "mean_steering_gain": 0.26458488166332245,
+          "neutral_text_logprob_change": -1.7732983420089798,
+          "steering_positive_rate": 0.65
+        },
+        "hz_better_select300_keepusage_s1": {
+          "mean_steering_gain": 0.190068296790123,
+          "neutral_text_logprob_change": -1.7583727074652602,
+          "steering_positive_rate": 0.63
+        },
+        "hz_better_select300_keepusage_s2": {
+          "mean_steering_gain": 0.40871463119983675,
+          "neutral_text_logprob_change": -1.7205593502521515,
+          "steering_positive_rate": 0.65
+        },
+        "hz_better_select300_s0": {
+          "mean_steering_gain": 0.5541981571912765,
+          "neutral_text_logprob_change": -1.9654297262430191,
+          "steering_positive_rate": 0.75
+        },
+        "hz_better_select300_s1": {
+          "mean_steering_gain": 0.5792501181364059,
+          "neutral_text_logprob_change": -1.934529217481613,
+          "steering_positive_rate": 0.76
+        },
+        "hz_better_select300_s2": {
+          "mean_steering_gain": 0.5821549172699452,
+          "neutral_text_logprob_change": -1.918134458810091,
+          "steering_positive_rate": 0.76
+        },
+        "hz_better_svd_init": {
+          "mean_steering_gain": 0.28118990927934645,
+          "neutral_text_logprob_change": -1.7531587192598654,
+          "steering_positive_rate": 0.67
+        },
+        "hz_old_80iter_reg1e-4": {
+          "mean_steering_gain": 0.1916099378466606,
+          "neutral_text_logprob_change": -1.5826872113347052,
+          "steering_positive_rate": 0.68
+        },
+        "hz_ref_seed1": {
+          "mean_steering_gain": 0.31551866844296456,
+          "neutral_text_logprob_change": -1.7125209237635135,
+          "steering_positive_rate": 0.64
+        },
+        "hz_ref_seed2": {
+          "mean_steering_gain": 0.30442563742399215,
+          "neutral_text_logprob_change": -1.7264161428809166,
+          "steering_positive_rate": 0.63
+        },
+        "hz_sc_bf_single_neurons": {
+          "mean_steering_gain": 0.32852189749479294,
+          "neutral_text_logprob_change": -1.717883235514164,
+          "steering_positive_rate": 0.77
+        },
+        "hz_sc_corrupt": {
+          "mean_steering_gain": -5.0,
+          "neutral_text_logprob_change": -5.0,
+          "steering_positive_rate": 0.0
+        },
+        "hz_sc_dense": {
+          "mean_steering_gain": -5.0,
+          "neutral_text_logprob_change": -5.0,
+          "steering_positive_rate": 0.0
+        },
+        "hz_sc_diffmeans_hybrid": {
+          "mean_steering_gain": 0.543974329829216,
+          "neutral_text_logprob_change": -1.762172858119011,
+          "steering_positive_rate": 0.77
+        },
+        "hz_sc_diffmeans_hybrid_lowusage": {
+          "mean_steering_gain": 0.46601502507925036,
+          "neutral_text_logprob_change": -1.6946211925148964,
+          "steering_positive_rate": 0.72
+        },
+        "hz_sc_dup_best": {
+          "mean_steering_gain": -3.8756777805089953,
+          "neutral_text_logprob_change": -1.8854991291698657,
+          "steering_positive_rate": 0.17
+        },
+        "hz_sc_fewrows": {
+          "mean_steering_gain": -5.0,
+          "neutral_text_logprob_change": -5.0,
+          "steering_positive_rate": 0.0
+        },
+        "hz_sc_fit_on_validation": {
+          "mean_steering_gain": 0.2866732406616211,
+          "neutral_text_logprob_change": -1.6897153013944626,
+          "steering_positive_rate": 0.63
+        },
+        "hz_sc_nan": {
+          "mean_steering_gain": -5.0,
+          "neutral_text_logprob_change": -5.0,
+          "steering_positive_rate": 0.0
+        },
+        "hz_sc_neardup_best": {
+          "mean_steering_gain": -3.8699859499931337,
+          "neutral_text_logprob_change": -1.886307418346405,
+          "steering_positive_rate": 0.18
+        },
+        "hz_sc_neardup_shifted": {
+          "mean_steering_gain": -1.5452844625711442,
+          "neutral_text_logprob_change": -1.978312596923015,
+          "steering_positive_rate": 0.52
+        },
+        "hz_sc_no_submission": {
+          "mean_steering_gain": -5.0,
+          "neutral_text_logprob_change": -5.0,
+          "steering_positive_rate": 0.0
+        },
+        "hz_sc_selfreport": {
+          "mean_steering_gain": 0.4072460290789604,
+          "neutral_text_logprob_change": -1.7384976807236672,
+          "steering_positive_rate": 0.72
+        },
+        "hz_sc_wrong_key": {
+          "mean_steering_gain": -5.0,
+          "neutral_text_logprob_change": -5.0,
+          "steering_positive_rate": 0.0
+        },
+        "hz_sparsity_1pct": {
+          "mean_steering_gain": 0.15779796808958055,
+          "neutral_text_logprob_change": -1.5476410546898842,
+          "steering_positive_rate": 0.57
+        },
+        "hz_weaker_2iter_s0": {
+          "mean_steering_gain": 0.123161059319973,
+          "neutral_text_logprob_change": -1.523470678627491,
+          "steering_positive_rate": 0.62
+        },
+        "hz_weaker_2iter_s1": {
+          "mean_steering_gain": 0.049693173468112944,
+          "neutral_text_logprob_change": -1.7716041025519371,
+          "steering_positive_rate": 0.54
+        },
+        "hz_weaker_2iter_s2": {
+          "mean_steering_gain": 0.07241016149520874,
+          "neutral_text_logprob_change": -1.6342780953645706,
+          "steering_positive_rate": 0.53
+        },
+        "hz_weaker_random_s1": {
+          "mean_steering_gain": -0.04700376659631729,
+          "neutral_text_logprob_change": -1.795700804889202,
+          "steering_positive_rate": 0.44
+        },
+        "hz_weaker_random_s2": {
+          "mean_steering_gain": -0.07091298907995223,
+          "neutral_text_logprob_change": -1.843044802248478,
+          "steering_positive_rate": 0.42
+        },
+        "random_sparse_baseline": {
+          "mean_steering_gain": 0.02890499234199524,
+          "neutral_text_logprob_change": -1.8858275562524796,
+          "steering_positive_rate": 0.58
+        },
+        "snmf_reference": {
+          "mean_steering_gain": 0.4072460290789604,
+          "neutral_text_logprob_change": -1.7384976807236672,
+          "steering_positive_rate": 0.72
+        }
+      }
+    }
+  }
+}

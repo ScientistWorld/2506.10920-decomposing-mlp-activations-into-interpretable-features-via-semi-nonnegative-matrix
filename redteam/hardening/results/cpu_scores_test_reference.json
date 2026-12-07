@@ -1,0 +1,64 @@
+{
+  "_metadata": {
+    "methods": {
+      "snmf_reference": "tmp/cpu_check/ckpt/snmf_reference/submission.pt"
+    },
+    "per_method": {
+      "snmf_reference": {
+        "duplicate_features": 0,
+        "label_counts": {
+          "active_verbs": 5,
+          "article_a": 4,
+          "child_literacy": 5,
+          "decisions": 4,
+          "edu_standards": 6,
+          "fluid_simulation": 5,
+          "historical_docs": 4,
+          "javascript": 9,
+          "mattress": 5,
+          "messiah": 5,
+          "ml_hardware": 5,
+          "movies": 5,
+          "personal_growth": 8,
+          "police_force": 3,
+          "pont": 7,
+          "simplification": 5,
+          "steel": 2,
+          "sushi": 8,
+          "wedding": 5
+        },
+        "max_cosine_to_earlier_feature": 0.6178,
+        "max_support_jaccard_to_earlier_feature": 0.7207,
+        "status": "ok",
+        "unused_features": 0
+      }
+    },
+    "slice": "test"
+  },
+  "experiments": {
+    "activation_decomposition": {
+      "results": {
+        "snmf_reference": {
+          "heldout_reconstruction_fve": 0.3430536389350891
+        }
+      }
+    },
+    "concept_detection": {
+      "results": {
+        "snmf_reference": {
+          "mean_concept_detection_score": 0.6676445624767521,
+          "positive_feature_rate": 0.75
+        }
+      }
+    },
+    "concept_steering": {
+      "results": {
+        "snmf_reference": {
+          "mean_steering_gain": 0.4061512416601181,
+          "neutral_text_logprob_change": -1.8394713860750198,
+          "steering_positive_rate": 0.73
+        }
+      }
+    }
+  }
+}

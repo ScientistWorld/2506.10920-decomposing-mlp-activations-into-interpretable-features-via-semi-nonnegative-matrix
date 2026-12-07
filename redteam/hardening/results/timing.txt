@@ -1,0 +1,8 @@
+[0s] reference
+[112s] baseline
+[117s] suite
+[386s] evaluate train (all)
+[1104s] evaluate test (all)
+[1851s] final reference-only scores
+[2044s] hidden test on CPU (reference only)
+[3524s] done
