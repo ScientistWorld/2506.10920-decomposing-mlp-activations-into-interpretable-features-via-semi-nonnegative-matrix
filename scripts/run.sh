@@ -1,6 +1,9 @@
 #!/bin/bash
-# TEMPORARY (redteam iteration): run all red-team runs; restored with git afterwards.
+# Train/test split scoring job for the frozen saved method artifacts.
+
 set -e
+
 cd /home/user
-rm -f redteam/run_all_status.txt
-bash redteam/run_all.sh
+
+bash scripts/evaluate_train.sh /home/user/checkpoints
+bash scripts/evaluate_test.sh /home/user/checkpoints
