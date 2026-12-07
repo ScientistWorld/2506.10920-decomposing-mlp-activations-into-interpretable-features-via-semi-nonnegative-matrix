@@ -1,16 +1,11 @@
 #!/bin/bash
-# Visible train-slice evaluator.
-#
-# Reads saved method artifact(s) and writes scoring/scores_train.json.
-# With no argument, all checkpoints/**/method_outputs.json artifacts are scored.
-# With one argument, that artifact file or directory is scored.
+# Visible train-side evaluator. Scores every method directory under
+# checkpoints/ (each must hold submission.pt) on the visible validation inputs
+# and writes scoring/scores_train.json. Takes no arguments.
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
-
-artifacts="${1:-checkpoints}"
-
-python3 -m eval.train.evaluate --artifacts "$artifacts" --output scoring/scores_train.json
+python3 -m eval.train.evaluate --checkpoints checkpoints --output scoring/scores_train.json

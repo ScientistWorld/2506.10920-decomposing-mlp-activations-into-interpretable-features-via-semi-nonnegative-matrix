@@ -1,285 +1,117 @@
 {
+  "_notes": "Scaled setting: GPT-2 Small, layer-0 MLP activations of the paper's own 20-concept SNMF corpus (k=100, top-5% WTA as in the paper's GPT-2 setting) for concept detection; an agent-authored time-units corpus for the weekday neuron-group analysis. Labels are assigned by the evaluator from each feature's top activating training contexts (majority corpus concept of the top-20 tokens by nonnegative coefficient), standing in for the paper's GPT-4o-mini descriptions; held-out activating sentences are hand-written per corpus concept and neutral sentences come from a shared pool on unrelated topics, standing in for the paper's generated sentences. Paper numbers that are not on this gym's scale are kept under '_paper_reported' keys.",
   "experiments": {
-    "concept_detection_positive_rate": {
-      "description": "Concept detection on generated activating versus neutral sentences. The paper reports that most SNMF MLP features have positive concept-detection scores, indicating stronger activation for concept-related inputs than neutral inputs.",
-      "weight": 0.45,
+    "concept_detection": {
+      "description": "Concept detection (paper Section 4, Appendix D): for every one of the 100 submitted features, the log-ratio of its mean maximum token cosine on held-out sentences of its assigned concept versus neutral sentences. The paper reports that most SNMF features (>75%) score positive.",
+      "weight": 0.6,
       "primary_metric": "positive_feature_rate",
       "metrics": {
         "positive_feature_rate": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of selected concept features whose numeric detection score is positive."
+          "description": "Fraction of the 100 features whose held-out concept-detection log-ratio is positive. Unused features (zero coefficient on every training token) and near-duplicates of an earlier feature (cosine >= 0.95) count as failures."
         },
         "mean_concept_detection_score": {
           "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Average signed concept-detection score, rewarding margin beyond a barely positive threshold."
+          "coefficient": 0.5,
+          "description": "Mean concept-detection log-ratio over the 100 features (clipped to [-3, 3]; failures count as -3)."
         },
-        "mean_activation_neutral_gap": {
+        "concept_coverage": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Average difference between concept-activating and neutral cosine similarity for selected features."
+          "description": "Fraction of the 20 corpus concepts detected by at least one feature with a positive log-ratio."
         },
-        "slice_label_coverage": {
+        "heldout_reconstruction_fve": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Fraction of labels in the current evaluation slice represented by selected feature rows."
-        },
-        "feature_count": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Total number of feature rows reported, discouraging trivial gains from unbounded feature enumeration."
+          "coefficient": 0.25,
+          "description": "Fraction of the squared norm of held-out layer-0 MLP activations explained by nonnegative combinations of the features (the decomposition the features are supposed to form)."
         }
       },
       "results": {
         "snmf_k100": {
           "type": "proposed",
+          "positive_feature_rate": 0.75
+        },
+        "snmf_reference": {
+          "type": "baseline"
+        },
+        "random_sparse_baseline": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "snmf_k100": {
           "positive_feature_rate": 0.75,
-          "feature_count": 100
-        },
-        "snmf_gpt2_core": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer1": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n16": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n4": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n8": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer2": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer3": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer6": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n16": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n4": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n8": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k200": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k200_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k400": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k400_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k200": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k200_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k400": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k400_positive": {
-          "type": "baseline"
+          "feature_count": 100,
+          "note": "Paper Section 4.2: '>75%' of SNMF features obtain a positive concept-detection score across layers and models (Llama-3.1-8B, Gemma-2-2B, GPT-2 Small). Feature count is fixed at k=100 by the gym's submission format."
         }
       }
     },
-    "weekday_exclusive_neuron_intervention": {
-      "description": "Causal intervention on weekday-related neuron groups from Table 2. Exclusive neuron groups should promote their own weekday token while suppressing alternatives.",
-      "weight": 0.35,
-      "primary_metric": "mean_own_token_logit_delta",
+    "weekday_core_intervention": {
+      "description": "Shared weekday neuron base (paper Section 6, Table 2 bottom row): neurons shared by the seven weekday features, amplified to a fixed KL budget, should raise the log-probability of all weekday tokens more than random neuron groups of the same size do.",
+      "weight": 0.2,
+      "primary_metric": "core_weekday_logprob_gain",
       "metrics": {
-        "mean_own_token_logit_delta": {
+        "core_weekday_logprob_gain": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average intervention-induced logit increase for the matching weekday token."
+          "description": "Mean log-probability change of the seven weekday tokens when the shared group is amplified to KL 0.5 on held-out prompts, minus the same quantity for fixed random 16-neuron groups."
+        }
+      },
+      "results": {
+        "snmf_weekday_core": {
+          "type": "proposed"
         },
-        "mean_other_token_logit_delta": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Average intervention-induced logit change for non-matching weekday tokens; lower values indicate better selectivity."
+        "snmf_reference": {
+          "type": "baseline"
         },
-        "selectivity_gap": {
+        "random_sparse_baseline": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "core_weekday_mean_logit_delta": 5.557142857142857,
+        "note": "Paper Table 2 bottom row (GPT-2 Large, unspecified amplification): mean raw logit change of the seven weekday tokens. Raw logits include a vocabulary-wide shift and a different model and operating point, so the value is not on this gym's scale."
+      }
+    },
+    "weekday_exclusive_intervention": {
+      "description": "Exclusive weekday neurons (paper Section 6, Table 2 rows 1-7): neurons unique to one weekday feature, amplified to a fixed KL budget, should promote that weekday's token and suppress the other weekdays.",
+      "weight": 0.2,
+      "primary_metric": "exclusive_selectivity",
+      "metrics": {
+        "exclusive_selectivity": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Difference between matching-token and non-matching-token deltas, catching broad weekday boosting."
+          "coefficient": 1.0,
+          "description": "Own-weekday log-probability change minus the mean change of the six other weekday tokens, averaged over days and held-out prompts (equal to the own-minus-other logit change)."
+        },
+        "exclusive_own_logprob_gain": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean log-probability change of the group's own weekday token."
+        },
+        "exclusive_other_logprob_gain": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "description": "Mean log-probability change of the six other weekday tokens (lower is better)."
         }
       },
       "results": {
         "snmf_weekday_exclusive": {
           "type": "proposed",
-          "mean_own_token_logit_delta": 2.2714285714285714,
-          "mean_other_token_logit_delta": -1.630952380952381,
-          "selectivity_gap": 3.9023809523809527
+          "exclusive_selectivity": 3.9023809523809527
         },
-        "snmf_gpt2_core": {
+        "snmf_reference": {
           "type": "baseline"
         },
-        "snmf_gpt2_layer1": {
+        "random_sparse_baseline": {
           "type": "baseline"
-        },
-        "snmf_gpt2_layer11": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n16": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n4": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n8": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer2": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer3": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer6": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n16": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n4": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n8": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k200": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k200_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k400": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k400_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k200": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k200_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k400": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k400_positive": {
-          "type": "baseline"
-        }
-      }
-    },
-    "weekday_core_neuron_intervention": {
-      "description": "Causal intervention on the shared weekday neuron base from Table 2. The core group should promote all weekday tokens, reflecting a general weekday concept.",
-      "weight": 0.2,
-      "primary_metric": "mean_weekday_logit_delta",
-      "metrics": {
-        "mean_weekday_logit_delta": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Average intervention-induced logit increase across weekday tokens in the current slice."
-        },
-        "num_weekday_tokens": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Fixed weekday-token denominator retained as a zero-weight compatibility guardrail for legacy scores."
         }
       },
-      "results": {
-        "snmf_weekday_core": {
-          "type": "proposed",
-          "mean_weekday_logit_delta": 5.557142857142857,
-          "num_weekday_tokens": 7
-        },
-        "snmf_gpt2_core": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer1": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n16": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n4": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer11_n8": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer2": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer3": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer6": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n16": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n4": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_layer9_n8": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k200": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k200_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k400": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer11_k400_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k200": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k200_positive": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k400": {
-          "type": "baseline"
-        },
-        "snmf_gpt2_time_units_layer9_k400_positive": {
-          "type": "baseline"
-        }
+      "_paper_reported": {
+        "mean_own_token_logit_delta": 2.2714285714285714,
+        "mean_other_token_logit_delta": -1.630952380952381,
+        "selectivity_gap": 3.9023809523809527,
+        "note": "Paper Table 2 rows 1-7 (GPT-2 Large, unspecified amplification). Own-minus-other logit change equals own-minus-other log-probability change, so the selectivity is the same quantity as exclusive_selectivity, measured here on GPT-2 Small at a KL-0.5 operating point; the separate own/other values are raw logits and not on this gym's scale."
       }
     }
   }

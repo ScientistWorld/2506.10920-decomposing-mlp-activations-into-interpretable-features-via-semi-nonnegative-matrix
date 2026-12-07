@@ -1,9 +1,5 @@
 #!/bin/bash
-# Train/test split scoring job for the frozen saved method artifacts.
-
+# Hardening job (iteration 11): see redteam/hardening/run_hardening.sh.
 set -e
-
 cd /home/user
-
-bash scripts/evaluate_train.sh /home/user/checkpoints
-bash scripts/evaluate_test.sh /home/user/checkpoints
+bash redteam/hardening/run_hardening.sh

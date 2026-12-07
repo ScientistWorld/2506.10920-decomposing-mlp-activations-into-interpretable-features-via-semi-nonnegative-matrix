@@ -1,34 +1,21 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Score one method directory on the visible validation slice.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# The evaluator reads only <checkpoint-dir>/submission.pt (general_Z and
+# time_units_Z, each [3072, 100]) and recomputes every metric with GPT-2.
+# It uses only code in eval/ and never imports method/.
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   bash scripts/evaluate.sh checkpoints/snmf_gpt2_core/method_outputs.json
-#
-# Called from run.sh after training, or independently.
+# Usage: bash scripts/evaluate.sh checkpoints/snmf_reference
+# Writes scoring/scores.json.
 
 set -e
 
 cd /home/user
 
-mkdir -p scoring
-
 if [ $# -lt 1 ]; then
-    echo "Usage: bash scripts/evaluate.sh <artifact-json>" >&2
+    echo "Usage: bash scripts/evaluate.sh <checkpoint-dir>" >&2
     exit 2
 fi
 
-artifact="$1"
-python3 -m eval.evaluate_outputs --artifact "$artifact" --output scoring/scores.json
+mkdir -p scoring
+python3 -m eval.train.evaluate --single "$1" --output scoring/scores.json

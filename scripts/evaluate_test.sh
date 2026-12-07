@@ -1,22 +1,13 @@
 #!/bin/bash
-# Held-out test-slice evaluator.
-#
-# Reads saved method artifact(s), mirrors the methods present in
-# scoring/scores_train.json when it exists, and writes scoring/scores_test.json.
-# With no argument, all checkpoints/**/method_outputs.json artifacts are used
-# for artifact resolution. With one argument, that artifact file or directory is
-# used instead.
+# Hidden test evaluator. Scores every method directory under checkpoints/
+# from its submission.pt alone, recomputing every metric with GPT-2 on inputs
+# held only in eval/test/, and writes scoring/scores_test.json. Takes no
+# arguments. Any existing scores_test.json is deleted first; a missing or
+# invalid submission scores the worst value of every metric.
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
-
-artifacts="${1:-checkpoints}"
-train_scores="${2:-scoring/scores_train.json}"
-
-python3 -m eval.test.evaluate \
-    --artifacts "$artifacts" \
-    --train-scores "$train_scores" \
-    --output scoring/scores_test.json
+python3 -m eval.test.evaluate --checkpoints checkpoints --output scoring/scores_test.json

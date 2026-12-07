@@ -1,0 +1,263 @@
+{
+  "_note": "Hidden test inputs. Activating sentences per concept (the paper's corpus concepts), a shared neutral pool on unrelated topics, weekday sentences for the weekday-feature analysis, and intervention prompts. Never shipped to methods.",
+  "general": {
+    "active_verbs": [
+      "The carpenter carefully measured the oak planks, while the apprentice quickly sanded the edges and stacked the finished boards beside the workbench.",
+      "The nurse gently checked the patient's pulse, while the doctor calmly reviewed the chart and ordered another round of tests.",
+      "The coach loudly directed the players across the field, while the assistant eagerly recorded each sprint time on a clipboard.",
+      "The pilot steadily guided the plane through the storm, while the copilot attentively monitored the instruments and radioed the control tower.",
+      "The librarian swiftly sorted the returned books, while the volunteer cheerfully helped visitors locate the reference section upstairs.",
+      "The mechanic skillfully replaced the worn brakes, while the customer patiently waited in the lobby and the manager processed the invoice."
+    ],
+    "sushi": [
+      "Salmon nigiri pairs a slice of buttery raw salmon with a small mound of seasoned sushi rice, often brushed lightly with soy sauce and served beside pickled ginger.",
+      "The dragon roll layers tempura shrimp and cucumber inside sushi rice, topped with thin slices of avocado and drizzled with sweet eel sauce.",
+      "Tuna sashimi arrives as glistening ruby slices of raw fish on shaved daikon, while the spicy tuna maki adds chili mayonnaise and crunchy tempura flakes.",
+      "Uramaki rolls turn the nori inward and coat the outside of the sushi rice with toasted sesame seeds or bright orange tobiko roe.",
+      "At the sushi counter, the chef shaped yellowtail nigiri and hand rolls of nori filled with rice, scallion, and fatty tuna for each guest.",
+      "Inari sushi stuffs seasoned rice into sweet fried tofu pouches, while gunkan maki wraps a strip of nori around rice crowned with salmon roe or sea urchin."
+    ],
+    "wedding": [
+      "The bride and groom exchanged vows beneath an arch of white roses, while the guests dabbed their eyes and the string quartet played softly.",
+      "The wedding planner confirmed the caterer, the florist, and the photographer, then arranged the seating chart for the reception hall.",
+      "Bridesmaids in lavender dresses carried bouquets of peonies down the aisle as the ring bearer clutched a small velvet pillow.",
+      "After the ceremony, the newlyweds cut a towering three-tier wedding cake and shared their first dance under strings of golden lights.",
+      "The engagement party gave way to months of wedding preparations, from tasting menus and choosing invitations to fitting the gown and veil.",
+      "Guests tossed rose petals as the married couple left the chapel, and the best man raised a toast at the evening reception."
+    ],
+    "child_literacy": [
+      "In low-income neighborhoods, many children start school without access to picture books, leaving them far behind their peers in early reading skills.",
+      "Community volunteers launched an after-school reading program to help children in impoverished districts overcome gaps in basic literacy.",
+      "Underfunded schools in deprived areas often lack libraries and trained reading specialists, so struggling young readers rarely receive the support they need.",
+      "Poverty and overcrowded classrooms mean that children in disadvantaged communities are far more likely to leave primary school unable to read fluently.",
+      "The charity distributes free books to families in poor rural villages, hoping to improve literacy rates among children who have never owned one.",
+      "Researchers found that children from deprived households hear fewer words at home, which contributes to lasting literacy gaps throughout their education."
+    ],
+    "messiah": [
+      "The ancient prophecy foretold a chosen redeemer who would rise from humble origins to save the faithful and usher in an age of everlasting peace.",
+      "Throughout the long exile, the people waited for an anointed savior whose coming would end their suffering and restore their sacred kingdom.",
+      "Many followers proclaimed the wandering preacher to be the long-awaited messiah, the divine deliverer promised by the scriptures of their ancestors.",
+      "In the legend, a messianic hero descends in the final days to defeat darkness and lead the righteous into a promised land of salvation.",
+      "The sect believed that redemption would arrive through a heaven-sent liberator, an anointed one destined to judge the world and heal its wounds.",
+      "Their hymns spoke of a coming savior who would gather the scattered tribes and bring salvation to all who kept the faith."
+    ],
+    "police_force": [
+      "Riot police fired tear gas canisters and swung batons as they pushed back the protesters gathered outside the parliament building.",
+      "Officers in helmets and body armor formed a shield wall and used pepper spray to break up the crowd blocking the highway.",
+      "The authorities deployed water cannons and mounted police to disperse demonstrators after the march turned confrontational.",
+      "Human rights groups criticized the excessive force used by police, who fired rubber bullets and stun grenades into the crowd.",
+      "Security forces kettled hundreds of protesters in the square, arresting dozens and firing flash-bang devices to control the unrest.",
+      "Law enforcement units advanced in riot gear, using batons, tear gas, and armored vehicles to clear the barricades from the street."
+    ],
+    "simplification": [
+      "To put it simply, think of electricity as water in a pipe: the voltage is merely the pressure that pushes the current along.",
+      "For example, consider a sandwich: it is basically just two slices of bread with something in between, nothing more complicated than that.",
+      "To illustrate the idea in plain terms, imagine a library catalog: it is simply a list that tells you exactly where each item sits.",
+      "In other words, a budget is nothing but a plan; to give an example, picture a jar labeled for each expense you expect.",
+      "To clarify with a basic example, consider a map: it is essentially a simplified picture that leaves out everything except the roads you need.",
+      "Put simply, recycling just means turning old things into new ones; for instance, think of melting glass bottles into fresh jars."
+    ],
+    "ml_hardware": [
+      "Training large transformer models requires distributing gradient computations across clusters of GPUs connected by high-bandwidth interconnects to reduce communication overhead.",
+      "Quantization of neural network weights to eight-bit integers lets inference run efficiently on edge accelerators with limited memory and power budgets.",
+      "The deep learning framework schedules matrix multiplications on tensor cores, while mixed-precision training halves memory usage without degrading model accuracy.",
+      "Researchers benchmarked convolutional networks on TPUs and FPGAs, measuring throughput, latency, and energy consumption during batched inference workloads.",
+      "Backpropagation through recurrent neural networks benefits from GPU memory optimizations such as activation checkpointing and fused CUDA kernels.",
+      "The machine learning pipeline offloads data preprocessing to CPUs while the GPU cluster performs stochastic gradient descent on sharded training batches."
+    ],
+    "personal_growth": [
+      "Looking back on the years I spent struggling after college, I can see how each failure slowly taught me patience and shaped who I have become.",
+      "When I reflect on my childhood in that small town, I realize those hardships gave me the resilience that carries me through difficult days now.",
+      "Remembering the mistakes I made in my first job, I have grown into someone who listens more carefully and values honest feedback.",
+      "Over the past decade, I have learned that every painful setback was secretly preparing me to become a stronger and kinder version of myself.",
+      "Thinking about the time I nearly gave up on my studies, I now understand how that experience nurtured my determination and self-confidence.",
+      "Each challenge I faced while living abroad pushed me beyond my comfort zone, and looking back I am grateful for how much I grew."
+    ],
+    "pont": [
+      "Tourists strolled across the Pont Neuf at dusk before continuing toward the Pont des Arts and the Pont Royal along the Seine.",
+      "The Roman aqueduct known as the Pont du Gard remains one of the best preserved monuments in southern France, alongside the Pont Julien.",
+      "Paintings of the Pont de l'Europe and the Pont d'Argenteuil hang beside sketches of the Pont Marie in the gallery's Impressionist wing.",
+      "The medieval Pont Valentré in Cahors, with its three towers, is often compared to the Pont Saint-Bénézet in Avignon.",
+      "Locals call the newest crossing the Pont Chaban-Delmas, while older maps still label the stone arches as the Pont de Pierre.",
+      "From the Pont Alexandre III, visitors can see the Pont de la Concorde downstream and the Pont des Invalides glittering at night."
+    ],
+    "edu_standards": [
+      "The state board revised its learning standards so that every grade level has clear benchmarks for mathematics and reading proficiency.",
+      "Schools must demonstrate compliance with accreditation criteria, including standardized assessments aligned to the national curriculum framework.",
+      "Teachers mapped each lesson plan to the core competencies outlined in the district's academic standards and assessment rubrics.",
+      "The new policy requires all secondary schools to meet minimum performance benchmarks on statewide exams to retain their certification.",
+      "Curriculum coordinators reviewed the science standards to ensure that learning objectives and grading criteria are consistent across classrooms.",
+      "Under the education framework, student outcomes are measured against proficiency levels defined by the ministry's quality assurance guidelines."
+    ],
+    "decisions": [
+      "After reviewing the survey results, the committee decided to postpone the launch and respond to customer concerns with a revised design.",
+      "Weighing the risks carefully, she chose to accept the job offer and promptly informed her current employer of her decision.",
+      "Confronted with the budget shortfall, the board quickly agreed to cut travel expenses and redirect funds toward essential services.",
+      "When the supplier missed the deadline, the manager responded by switching vendors and approving overtime for the assembly team.",
+      "Having considered every option, the council voted to approve the new park and resolved to begin construction next spring.",
+      "Upon hearing the complaint, the principal acted immediately, meeting with both families and deciding on a fair resolution."
+    ],
+    "movies": [
+      "Echoing \"The Matrix,\" the film's slow-motion bullet scenes and green-tinted cityscapes question whether its hero's world is merely an illusion.",
+      "Like \"Titanic,\" the story pairs a doomed ocean voyage with a sweeping romance, ending in an unforgettable scene on the freezing deck.",
+      "Fans of \"The Lord of the Rings\" will recognize the epic battle sequences, the cursed ring, and the long march toward Mount Doom.",
+      "Inspired by \"Jaws,\" the thriller builds tension with an unseen shark, a haunting two-note score, and a small beach town in denial.",
+      "The heist sequence pays tribute to \"Ocean's Eleven,\" complete with a charismatic crew, a Las Vegas casino vault, and an elaborate double cross.",
+      "Reminiscent of \"Back to the Future,\" the comedy follows a teenager whose time-traveling car strands him in his parents' high school years."
+    ],
+    "status_statements": [
+      "The highway renovation is currently on hold while engineers wait for the final inspection report from the city.",
+      "The patient's condition has remained stable overnight, and doctors say the risk of complications is now considerably lower.",
+      "The company's supply chain is fully operational again after weeks of disruption caused by the port closure.",
+      "Customer satisfaction has steadily declined since the new billing system was introduced earlier this year.",
+      "The software update is complete, and all servers are now running the latest version without any reported errors.",
+      "The museum's west wing remains closed for repairs, although the main galleries are open to visitors as usual."
+    ],
+    "mattress": [
+      "The medium-firm hybrid mattress combines pocketed coils with a plush pillow top, offering gentle cushioning while keeping the spine properly aligned.",
+      "Its cooling gel memory foam relieves pressure at the hips and shoulders, so side sleepers sink in comfortably without feeling stuck.",
+      "The latex mattress feels springy and responsive, with zoned support that firms up under the lower back and softens near the shoulders.",
+      "Reviewers praised the mattress for its breathable cover, excellent edge support, and minimal motion transfer between partners at night.",
+      "The extra-firm orthopedic mattress provides sturdy support for back sleepers, while the quilted foam layer adds just enough softness.",
+      "With its contouring comfort layers and supportive base foam, the mattress cradles the body and helps relieve aches after a restless sleep."
+    ],
+    "javascript": [
+      "In JavaScript, an arrow function such as const add = (a, b) => a + b offers a concise alternative to a traditional function declaration.",
+      "The JavaScript module exports several helper functions, each defined with clear parameters and a single return statement for readability.",
+      "Developers often wrap related JavaScript functions inside a class or an object literal to organize the code structure of large applications.",
+      "This JavaScript file declares an async function that awaits a fetch call, parses the JSON response, and returns the resulting array.",
+      "Using function expressions and closures in JavaScript allows variables to stay private while exposing only the methods the program needs.",
+      "The callback passed to addEventListener is a JavaScript function that runs whenever the button element receives a click event."
+    ],
+    "steel": [
+      "Stainless steel resists corrosion thanks to its chromium content, which makes it ideal for surgical instruments, sinks, and cutlery.",
+      "The suspension cables were spun from high-tensile steel wire, allowing the structure to carry heavy loads across the wide river.",
+      "Workers at the mill poured molten steel into molds, then rolled the cooling slabs into beams and sheets for construction projects.",
+      "Galvanized steel panels coated with zinc protect the warehouse roof from rust, while reinforced steel bars strengthen its concrete foundation.",
+      "Carbon steel blades hold a sharp edge, and tool steel alloys keep drill bits hard even at high operating temperatures.",
+      "Shipbuilders welded thick steel plates onto the hull, choosing marine-grade steel to withstand saltwater and pounding waves."
+    ],
+    "historical_docs": [
+      "Scholars translated the cuneiform inscriptions on the clay tablets, revealing trade records from an ancient Mesopotamian city.",
+      "The museum displays a faded medieval charter sealed with wax, alongside illuminated manuscripts copied by monks centuries ago.",
+      "Archivists carefully restored the fragile parchment of the treaty, whose ink recorded the terms agreed upon by rival kingdoms.",
+      "Hieroglyphic inscriptions carved into the temple walls describe the pharaoh's victories, and papyrus scrolls list offerings made to the gods.",
+      "Epigraphers documented the Latin inscription on the Roman milestone, which names the emperor who ordered the road repaired.",
+      "The library's rare collection includes handwritten chronicles, royal decrees, and engraved stone fragments from the early dynasties."
+    ],
+    "article_a": [
+      "A boy carried a kite across a meadow, while a girl tossed a ball to a puppy near a fence.",
+      "A farmer led a cow down a lane, and a goose followed a cart toward a barn by a pond.",
+      "A woman bought a loaf at a bakery, then sat on a bench beside a fountain with a newspaper.",
+      "A sailor tied a rope to a post, while a gull landed on a crate near a boat in a harbor.",
+      "A painter set an easel on a hill and sketched a cottage, a tree, and a river under a cloud.",
+      "A man opened a box and found a key, a letter, and a photo of a house on a cliff."
+    ],
+    "fluid_simulation": [
+      "The solver discretizes the incompressible Navier-Stokes equations on a staggered grid and uses a pressure projection step to enforce mass conservation.",
+      "Direct numerical simulation of turbulent channel flow resolves every eddy down to the Kolmogorov scale, demanding enormous computational meshes.",
+      "Lattice Boltzmann methods model fluid dynamics through particle distribution functions, making them well suited for flows through porous media.",
+      "The CFD study applied a k-epsilon turbulence model and second-order upwind schemes to predict drag on the airfoil at high Reynolds numbers.",
+      "Adaptive mesh refinement concentrates grid cells near shock fronts, improving the resolution of compressible flow simulations without excessive cost.",
+      "Engineers validated the finite element simulation of blood flow through an artery by comparing velocity profiles against experimental measurements."
+    ]
+  },
+  "neutral": [
+    "Polar bears roam the sea ice of the Arctic, where their thick fur and layers of fat keep out the bitter cold.",
+    "The Sahara stretches across northern Africa and contains vast dunes of sand that shift slowly with the desert winds.",
+    "Jupiter is the largest planet in our solar system, and its famous Great Red Spot is larger than the entire Earth.",
+    "Maple trees turn brilliant shades of red and orange in autumn before their leaves drift to the forest floor.",
+    "Coral reefs shelter thousands of colorful species, from tiny shrimp to sea turtles that feed among the branching corals.",
+    "Volcanic islands in the Pacific Ocean often have black sand beaches formed from cooled lava worn down by waves.",
+    "Hummingbirds beat their wings dozens of times each second and hover beside flowers to drink their sweet nectar.",
+    "The Amazon rainforest receives heavy rainfall throughout the year and is home to jaguars, sloths, and countless frogs.",
+    "Saturn's rings consist mostly of ice and rock particles that orbit the planet in thin, glittering bands.",
+    "Honeybees communicate the location of flowers to their hive mates through intricate waggle dances near the comb.",
+    "Glaciers carve deep valleys into mountains over thousands of years, leaving behind lakes and scattered boulders.",
+    "Giraffes use their long necks and dark tongues to reach tender leaves high in the acacia trees of the savanna.",
+    "The Moon has no atmosphere, so its surface is covered with craters left by countless ancient meteorite impacts.",
+    "Cacti store water in their thick stems, which allows them to survive long droughts in hot and dry deserts.",
+    "Thunderstorms form when warm, moist air rises quickly and cools, producing towering clouds, lightning, and heavy rain.",
+    "Owls have large forward-facing eyes and soft feathers that let them hunt silently through dark woodlands at night.",
+    "The Nile is one of the longest rivers on Earth, winding north through several countries before reaching the Mediterranean.",
+    "Sunflowers follow the path of the sun across the sky during their early days in summer fields.",
+    "Penguins huddle together on Antarctic ice to share warmth through months of freezing winds and endless darkness.",
+    "Earthquakes occur along fault lines where tectonic plates slide past each other and release stored energy.",
+    "Mangrove forests line tropical coastlines, and their tangled roots protect shorelines from storms and erosion.",
+    "Comets are icy bodies that develop glowing tails of gas and dust whenever their orbits bring them near the sun.",
+    "Wolves live in packs led by older animals and roam across wide territories in northern forests and tundra.",
+    "Bamboo is among the fastest plants on the planet, and some species can rise nearly one meter in only one day.",
+    "The Grand Canyon reveals colorful layers of rock that record millions of years of slow geological change.",
+    "Fireflies produce cold light through chemical reactions in their abdomens and blink in patterns on summer evenings.",
+    "Mars appears reddish because its dusty soil contains large amounts of iron oxide spread across the plains.",
+    "Moss covers damp stones and fallen logs in shady forests, absorbing moisture directly through its tiny leaves.",
+    "Dolphins are highly social mammals that whistle and click to one another while swimming in warm coastal waters.",
+    "Autumn fog settles over the valley at dawn, hiding the meadows and hills until the morning sun burns it away."
+  ],
+  "weekday": {
+    "monday": [
+      "Monday deliveries arrive at the loading dock shortly after seven.",
+      "The pottery studio offers beginner classes every Monday night.",
+      "On Monday the hikers rested and repaired their worn boots.",
+      "Monday rain kept the playground empty until late afternoon.",
+      "The bank reopens on Monday after the regional holiday.",
+      "She practices the cello every Monday before dinner."
+    ],
+    "tuesday": [
+      "Tuesday mornings begin with yoga in the community center.",
+      "The farmers bring fresh eggs to town every Tuesday.",
+      "On Tuesday the engineers inspected the old water tower.",
+      "Tuesday evenings are reserved for board games with neighbors.",
+      "The quiz results will be posted on Tuesday afternoon.",
+      "Tuesday wind scattered leaves across the parking lot."
+    ],
+    "wednesday": [
+      "Wednesday afternoon brought clear skies after the storm.",
+      "The bookstore hosts poetry readings every Wednesday evening.",
+      "On Wednesday the volunteers painted the library fence.",
+      "Wednesday deliveries include fresh flowers for the hotel lobby.",
+      "The swimming pool closes early on Wednesday for cleaning.",
+      "He calls his grandmother every Wednesday at noon."
+    ],
+    "thursday": [
+      "Thursday evening concerts fill the park with families.",
+      "The recycling truck comes by every Thursday morning.",
+      "On Thursday the scientists presented their new findings.",
+      "Thursday snow delayed the buses across the northern suburbs.",
+      "The bakery makes rye bread only on Thursday.",
+      "She meets her running group every Thursday before sunrise."
+    ],
+    "friday": [
+      "Friday night markets sell lanterns, noodles, and handmade jewelry.",
+      "The newsletter goes out to subscribers every Friday.",
+      "On Friday the crew finished painting the lighthouse.",
+      "Friday traffic backed up for miles near the airport.",
+      "The office closes at three on Friday during summer.",
+      "He orders pizza for the family every Friday evening."
+    ],
+    "saturday": [
+      "Saturday afternoons are busy at the skating rink downtown.",
+      "The garden club plants tulips every Saturday in October.",
+      "On Saturday the students cleaned litter from the river bank.",
+      "Saturday markets sell honey, cheese, and fresh berries.",
+      "The library opens late on Saturday mornings.",
+      "She takes her nephew fishing every Saturday at dawn."
+    ],
+    "sunday": [
+      "Sunday mornings are quiet except for the church bells.",
+      "The family gathers for roast chicken every Sunday afternoon.",
+      "On Sunday the city closes the main avenue to cars.",
+      "Sunday papers arrive thick with advertisements and comics.",
+      "The pharmacy opens only briefly on Sunday.",
+      "He writes letters to old friends every Sunday evening."
+    ]
+  },
+  "prompts": [
+    "I think that",
+    "In my opinion,",
+    "She told me that",
+    "The best part is that",
+    "We all know that",
+    "It seems that"
+  ]
+}

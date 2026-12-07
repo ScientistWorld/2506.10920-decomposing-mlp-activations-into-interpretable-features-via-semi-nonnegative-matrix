@@ -1,0 +1,161 @@
+{
+  "description": "Agent-authored time-units corpus (weekdays, weekend, months, seasons, hours, minutes, calendars) used to fit the weekday-analysis features. Training split only; validation and test sentences live under eval/.",
+  "concepts": {
+    "monday": [
+      "Monday morning opened with a planning meeting and fresh weekly goals.",
+      "The bakery posts its new bread schedule every Monday before sunrise.",
+      "On Monday the students reviewed homework and prepared for lectures.",
+      "She always waters the office plants on Monday after lunch.",
+      "The train timetable changes every Monday during the winter season.",
+      "Monday brought a quiet inbox and a long list of tasks.",
+      "Our team reserves Monday afternoon for reports and budget updates.",
+      "The museum closes early on Monday for routine maintenance.",
+      "He starts each Monday by writing priorities in a blue notebook.",
+      "Monday practice focused on passing drills and defensive movement."
+    ],
+    "tuesday": [
+      "Tuesday afternoon included a science lab and a short quiz.",
+      "The cafe introduces a different soup every Tuesday at noon.",
+      "On Tuesday the committee reviews proposals from local artists.",
+      "Tuesday practice began with stretches and a review of formations.",
+      "The library hosts chess lessons for children on Tuesday evenings.",
+      "She files invoices every Tuesday before the accounting call.",
+      "Tuesday storms delayed the ferry but cleared before sunset.",
+      "The gardener trims the roses on Tuesday during spring.",
+      "A new puzzle appears in the newspaper each Tuesday.",
+      "Tuesday lectures covered migration, maps, and coastal climates."
+    ],
+    "wednesday": [
+      "Wednesday classes ended early because the auditorium needed cleaning.",
+      "The radio station broadcasts local interviews every Wednesday night.",
+      "On Wednesday the hikers crossed the ridge before the fog arrived.",
+      "Wednesday lunch was served in the courtyard under striped umbrellas.",
+      "The archive opens rare manuscript rooms on Wednesday mornings.",
+      "She schedules piano lessons for Wednesday after school.",
+      "Wednesday market stalls sold herbs, apples, and handmade baskets.",
+      "The design review happens every Wednesday in the west conference room.",
+      "Wednesday rain filled the barrels beside the greenhouse.",
+      "He sends progress notes each Wednesday to the entire project team."
+    ],
+    "thursday": [
+      "Thursday brought a guest lecture about fossils and ancient rivers.",
+      "The grocery delivery arrives every Thursday before the dinner rush.",
+      "On Thursday the editors choose photographs for the weekend issue.",
+      "Thursday rehearsals are reserved for costumes and stage lighting.",
+      "The workshop teaches basic carpentry on Thursday nights.",
+      "She checks the weather instruments every Thursday at noon.",
+      "Thursday volunteers packed blankets for the shelter downtown.",
+      "The debate club meets Thursday in the old history classroom.",
+      "Thursday fog softened the harbor lights and quiet streets.",
+      "He updates the inventory spreadsheet every Thursday morning."
+    ],
+    "friday": [
+      "Friday evening filled the plaza with music and crowded restaurants.",
+      "The office celebrates completed projects every Friday afternoon.",
+      "On Friday the students submitted essays before the final bell.",
+      "Friday practice ended early so families could travel.",
+      "The bakery sells cinnamon rolls every Friday before noon.",
+      "She writes thank-you notes each Friday after closing the shop.",
+      "Friday sunlight flashed across the windows of the train station.",
+      "The film club screens documentaries on Friday nights.",
+      "Friday reports summarize sales, repairs, and customer requests.",
+      "He cleans his desk every Friday before leaving work."
+    ],
+    "saturday": [
+      "Saturday morning started with pancakes and a walk through the park.",
+      "The farmers market fills the square every Saturday before noon.",
+      "On Saturday the family repaired the fence behind the garden.",
+      "Saturday games brought bright jerseys and loud cheering.",
+      "The community pool offers swimming lessons on Saturday afternoons.",
+      "She visits the bookshop every Saturday after breakfast.",
+      "Saturday concerts attract visitors from nearby towns.",
+      "The hiking club meets Saturday at the trailhead by the lake.",
+      "Saturday clouds cleared just before the outdoor wedding.",
+      "He bakes sourdough every Saturday in a cast iron pot."
+    ],
+    "sunday": [
+      "Sunday afternoon was quiet, with newspapers spread across the table.",
+      "The choir sings at the stone church every Sunday morning.",
+      "On Sunday the family cooked soup and called distant relatives.",
+      "Sunday walks often end at the pond near the library.",
+      "The train station feels unusually calm on Sunday evenings.",
+      "She reads long novels every Sunday beside the window.",
+      "Sunday dinner included pasta, salad, and baked apples.",
+      "The bakery closes on Sunday after selling the last baguettes.",
+      "Sunday sunlight warmed the porch and the empty street.",
+      "He prepares lesson plans every Sunday for the coming week."
+    ],
+    "weekend": [
+      "The weekend began with late breakfast and a walk through town.",
+      "Weekend plans included gardening, errands, and a movie night.",
+      "The park fills with families during the weekend.",
+      "She saves long bicycle rides for the weekend.",
+      "Weekend concerts brought food stalls and folding chairs.",
+      "The ferry runs a slower weekend schedule.",
+      "He finished chores early so the weekend felt open.",
+      "Weekend mornings are quieter than school mornings.",
+      "The shop hires extra staff for the weekend rush.",
+      "They packed a small bag for a weekend at the lake."
+    ],
+    "month": [
+      "January opened the year with snow and careful budgeting.",
+      "The garden blooms differently in each month of spring.",
+      "August heat kept the shutters closed after noon.",
+      "The rent is due at the beginning of every month.",
+      "October leaves covered the courthouse steps.",
+      "She reviews her savings at the end of each month.",
+      "The magazine publishes a new issue every month.",
+      "June weddings filled the hotel calendar.",
+      "December lights appeared in windows across the street.",
+      "Each month the team compares revenue and expenses."
+    ],
+    "season": [
+      "Winter mornings were dark, cold, and quiet.",
+      "Spring rain softened the soil around the seedlings.",
+      "Summer afternoons stretched long beside the river.",
+      "Autumn brought crisp air and orange leaves.",
+      "The tourist season starts when the beaches warm.",
+      "Farmers plan each season around planting and harvest.",
+      "The theater announces a new season of plays.",
+      "Flu season filled the clinic waiting room.",
+      "The dry season made every hillside dusty.",
+      "A rainy season can change the shape of the road."
+    ],
+    "hour": [
+      "The meeting lasted one hour before the room emptied.",
+      "She checks the oven every half hour.",
+      "The clock tower rings once each hour.",
+      "Rush hour filled the avenue with buses.",
+      "He reserved an hour for reading before dinner.",
+      "The train departs at the top of the hour.",
+      "A quiet hour passed while the baby slept.",
+      "The repair took less than an hour.",
+      "Office hour questions covered homework and grades.",
+      "The storm moved east within the hour."
+    ],
+    "minute": [
+      "The timer beeped after exactly five minutes.",
+      "A minute of silence followed the announcement.",
+      "She stirred the sauce for another minute.",
+      "The bus arrived three minutes behind schedule.",
+      "He wrote the answer in the final minute.",
+      "The kettle boiled after several minutes.",
+      "A minute hand moved slowly around the clock.",
+      "The coach called timeout with one minute left.",
+      "They waited ten minutes outside the locked door.",
+      "The song faded during its last minute."
+    ],
+    "calendar": [
+      "The calendar on the wall marked birthdays in red ink.",
+      "She added the conference deadline to her calendar.",
+      "The school calendar lists holidays and exam weeks.",
+      "A shared calendar helped the team avoid conflicts.",
+      "The calendar reminder appeared before the appointment.",
+      "He flipped the calendar to the next page.",
+      "The festival calendar was printed in the newspaper.",
+      "A calendar invite included the meeting link.",
+      "The family calendar hung beside the refrigerator.",
+      "They checked the calendar before choosing a date."
+    ]
+  }
+}
