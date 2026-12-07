@@ -1,0 +1,7 @@
+[0s] reference
+[153s] baseline
+[164s] suite
+[1437s] evaluate train (all)
+[2209s] evaluate test (all)
+[3109s] final reference-only scores
+[3294s] done
