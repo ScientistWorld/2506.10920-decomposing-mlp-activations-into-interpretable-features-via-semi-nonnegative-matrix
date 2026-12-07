@@ -27,9 +27,13 @@ How can we discover human-interpretable directions in a language model's hidden 
 
 Mechanistic interpretability needs units of analysis that are more reliable than individual neurons and more causally useful than arbitrary latent directions. A good discovery method should identify features that align with meaningful input patterns and can be used to influence model behavior in a concept-consistent way.
 
+## Setting
+
+The model is GPT-2 Small. Features live in the 3072-dimensional post-GELU MLP activation space of its first layer (layer 0), each a sparse combination of at most 154 neurons. Features are discovered from the token activations of a fixed, publicly released 200-sentence corpus covering 20 concepts. The corpus's concept labels are used only by the evaluator, to name each feature after its top-activating training tokens; discovering the features is unsupervised.
+
 ## Success Criteria
 
-A successful system discovers feature directions from unlabeled model activations, assigns each direction to a coherent concept from the examples that activate it, separates held-out concept examples from neutral examples, and supports causal interventions that change model outputs in the expected concept direction while preserving the same model and evaluation data.
+A successful system submits 100 feature directions that together decompose the layer's activations (they explain a substantial share of held-out activation energy with nonnegative coefficients). Each feature, named after the training tokens that most express it, should respond more strongly to new text about its concept than to unrelated text, clearly more than a random sparse direction would. Adding the feature to the activations should make text about its concept more likely than unrelated text, without degrading unrelated text more than necessary.
 
 ---
 
@@ -45,7 +49,9 @@ For a target MLP layer, collect the post-nonlinearity MLP activation vector for 
 
 The implementation uses the appendix update rules: a closed-form ridge update for `Z`, a multiplicative nonnegative update for `Y`, hard winner-take-all sparsity on each `Z` column, and feature-wise normalization of `Y` with matching rescaling of `Z`. For GPT-2, the reproduction keeps the top 5% of activation coordinates in each feature, matching the paper's GPT-2 setting.
 
-Feature concepts are inferred from top activating token contexts in `Y`. For causal analysis, MLP-space feature coordinates are used to identify neuron groups, and interventions add activation to those groups during a forward pass to measure changes in weekday next-token logits.
+Feature concepts are inferred from top activating token contexts in `Y`. For causal analysis, a feature direction is added to the MLP activations during the forward pass (the paper steers generations at several KL-divergence targets on the prompt "I think that").
+
+In this gym the reference runs SNMF with k=100 on GPT-2 Small's layer-0 MLP activations of the paper authors' 200-sentence, 20-concept corpus (2000 iterations, ridge 1e-6, random init with seed 0) and submits `Z` as `checkpoints/snmf_reference/submission.pt` (`scripts/method.sh`). The weekday neuron-group interventions of the paper's Section 6 are not part of the scored gym: they did not reproduce with SNMF features on GPT-2 Small at any layer (see `HARDENING.md`).
 
 ## Main Claims
 
@@ -59,21 +65,41 @@ Secondary claim: semantically related features share neuron subsets, exposing co
 
 # Evaluation
 
+## What is submitted
+
+A submission is one file, `checkpoints/<name>/submission.pt`, holding a dict with key `general_Z`: a float tensor of shape `[3072, 100]`. Each column is one feature: a direction in the post-GELU MLP activation space of GPT-2 Small's layer 0 (the 3072 MLP neurons), with at most 154 nonzero entries (5% of the neurons) and at least one. Nothing else the method writes is read; every number is recomputed by the evaluator with GPT-2.
+
+## How a feature is labelled
+
+The evaluator, not the method, assigns each feature a concept. It fits nonnegative coefficients of all 100 (unit-normalized) features to every token activation of the fixed 200-sentence, 20-concept training corpus, takes each feature's 20 tokens with the largest coefficient, and labels the feature with the corpus concept most of those tokens come from. A feature with no positive coefficient on any training token is "unused". A feature with cosine >= 0.9 or support Jaccard >= 0.8 to an earlier column is a "duplicate". Unused features and duplicates count as failures in every per-feature metric.
+
 ## Metrics
 
-Concept detection measures whether a discovered feature responds more strongly to held-out examples of its assigned concept than to neutral held-out examples. For each sentence, compute the maximum cosine similarity between the feature and any token activation in that sentence. The score is the log-ratio between the average activating-sentence similarity and the average neutral-sentence similarity. Higher is better, and a positive value means the feature separates the assigned concept from neutral text.
+**Concept detection** (weight 0.3). For each feature and held-out sentence, take the maximum cosine similarity between the feature and any token activation of the sentence. The feature's detection score is the log-ratio of its mean over held-out sentences of its own concept to its mean over held-out sentences of unrelated concepts (closely related concepts are excluded from each other's neutral set), clipped to [-3, 3].
+- `above_random_detection_rate` (coefficient 1.0, primary): fraction of the 100 features whose score exceeds the chance level, the 95th percentile of the same score over 300 fixed random sparse directions (154 random neurons, Gaussian weights) labelled and scored the same way. Random directions score about 0.05.
+- `mean_concept_detection_score` (0.5): mean score, failures counted as -3.
+- `positive_feature_rate` (not scored, coefficient 0): fraction with a positive score. Reported for comparison with the paper's ">75%"; random sparse directions also reach about 0.8 here.
 
-Causal intervention measures whether neuron groups associated with weekday concepts change the next-token logits for weekday tokens. For exclusive weekday groups, the primary benefit metric is the mean logit increase for the matching weekday token; the constraint metric is the mean logit change for other weekday tokens, where lower is better because the group should be specific. For a shared weekday group, the metric is the mean logit increase across all weekday tokens. Intervention deltas are reported after normalizing the run's recorded activation amplitude to the fixed 2.0 activation-unit scoring scale.
+**Concept steering** (weight 0.5). Each feature (unit-normalized) is added to the layer-0 MLP activations at every position. Its strength is set by bisection so that the next-token KL divergence after the prompt `<BOS> I think that` is 0.5. The steering gain is the change in the mean per-token log-probability of held-out sentences of the feature's concept, continuing that prompt, minus the same change averaged over unrelated concepts' sentences (nats per token, clipped to [-5, 5]).
+- `steering_positive_rate` (1.0): fraction of features with a positive gain.
+- `mean_steering_gain` (0.5): mean gain, failures counted as -5.
+- `neutral_text_logprob_change` (0.25): mean log-probability change of unrelated concepts' text under steering (a fluency proxy; higher, closer to zero, is better).
 
-## Baselines and Targets
+**Activation decomposition** (weight 0.2, constraint). `heldout_reconstruction_fve`: the fraction of the energy of all held-out token activations (concept sentences and an unrelated pool) explained by a nonnegative combination of the 100 unit-normalized features, fit by the evaluator. A submission explaining less than 0.25 fails as a whole.
 
-The paper reports that more than 75% of discovered features have positive concept-detection scores. It also reports weekday interventions where exclusive groups increase their own weekday token and suppress alternatives, while a shared core group increases all weekday tokens.
+## Failure
 
-This reproduction includes a random sparse feature baseline with the same feature count and sparsity pattern as the proposed features. It is used to check that positive concept detection is not an artifact of the sentence set or metric.
+A missing, unreadable, oversized (over 16 MB) or malformed submission, the wrong shape, non-finite values, a column with more than 154 nonzeros or none, or held-out explained energy below 0.25 scores the worst value of every metric of every experiment. The evaluators fail closed: every directory under `checkpoints/` is first written with its worst values, and the file is rewritten as each one is scored, so a crash leaves worst values rather than a missing entry. The GPT-2 files and the training corpus are pinned by SHA-256; if they do not match, every submission scores its worst values.
 
-## Evaluation Protocol
+## Slices
 
-Fit feature directions only on the training concept sentences. Assign feature concepts using the training tokens that most strongly activate each feature. Evaluate concept detection on held-out sentences. Evaluate causal weekday interventions on the fixed prompt `I think that` by comparing next-token logits before and after intervening on the selected MLP activation coordinates. The evaluator reads the intervention scale from the method artifact and reports logit deltas at the fixed scoring scale so runs with different probe amplitudes remain comparable. Evaluation code reads saved method artifacts and must not rerun the feature discovery algorithm.
+`bash scripts/evaluate_train.sh` scores every directory under `checkpoints/` on the visible validation sentences (`eval/train/validation_data.json`: 8 per concept, all used for steering) and writes `scoring/scores_train.json`. `bash scripts/evaluate.sh checkpoints/<name>` scores one directory on the same slice into `scoring/scores.json`. The hidden test applies the same procedure to held-out sentences that are never shipped (15 per concept, all used for detection and steering, plus 30 unrelated sentences for reconstruction) and writes `scoring/scores_test.json`, with aggregate numbers only (no per-feature values). Both slices use the same training corpus for labelling.
+
+## Baselines
+
+`bash scripts/baseline.sh` writes two baselines with the same shape and sparsity budget:
+- `checkpoints/random_sparse_baseline`: random sparse directions. They fail the decomposition floor (0.02 explained energy).
+- `checkpoints/kmeans_sparse_baseline`: k-means centroids of the training-token activations, each cut to its 154 largest neurons. They pass the floor (0.29). On the hidden test, 8% of features are above the detection chance level (reference 43%), and the mean steering gain is 0.05 nats per token (reference 0.37).
 
 ---
 
@@ -613,6 +639,132 @@ Fit feature directions only on the training concept sentences. Assign feature co
 - Final verification found a scoring-completeness gap in the default artifact evaluator: several nonzero-coefficient metrics were computable from saved outputs but omitted from `scores.json`.
 - Updated `eval/evaluate_outputs.py` and regenerated `scoring/scores.json` so concept margins, label coverage, and weekday selectivity gap are scored.
 - Re-ran `python3 validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: error
+- **Working time**: 23m | **GPU**: 1.3h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-07 14:26] - core_claim_plus
+- Existing artifacts reproduce the paper's actual SNMF procedure on GPT-2 Small MLP activations.
+- Layer 0 supports the core claim through positive concept detection above a matched random sparse diagnostic baseline and a strong shared weekday core causal intervention.
+- Layer 2 extends the core claim on an additional setting, with SNMF concept detection above the matched random sparse baseline and a positive shared weekday core intervention.
+- The secondary exclusive-neuron suppression claim remains unreproduced; the next submitted job sweeps later GPT-2 layers to probe that gap.
+
+### [2026-06-07 14:28] - core_claim_plus
+- Continuation audit found no artifacts for the previously requested layer sweep, so no higher milestone can be claimed from it yet.
+- Updated the next job to sweep GPT-2 Small layers 3, 6, 9, and 11, matching the paper's reported GPT-2 concept-detection layer set beyond the existing layer-0 core run.
+
+### [2026-06-07 14:33] - core_claim_plus
+- Job `fa1f21ef-61e` completed the paper-aligned GPT-2 layer sweep.
+- Layer 9 reached 0.86 positive concept-detection rate versus 0.52 for the matched random sparse diagnostic baseline; layer 11 reached 0.81 versus 0.38.
+- Layers 9 and 11 showed the desired sign pattern for exclusive weekday interventions (own-token increase, other-token decrease), but the normalized deltas were still small, so the secondary intervention claim remains a target for the next job.
+
+### [2026-06-07 14:40] - core_claim_plus
+- Job `ba9d2f10-2a6` completed the focused layer-9/layer-11 intervention-neuron sweep.
+- Tightening exclusive neuron groups did not improve the secondary claim: the best qualitative case was layer 11 with 8 neurons, but the normalized deltas were only 0.106 own-token and -0.051 other-token.
+- Added a tracked `time_units` data profile and submitted a paper-aligned larger-k sweep on layers 9 and 11, matching the paper's focused weekday/time-unit analysis more closely while preserving the SNMF algorithm.
+
+### [2026-06-07 14:46] - core_claim_plus
+- Job `737aa727-cc9` completed the time-units larger-k sweep.
+- The run improved concept detection over matched random sparse diagnostics in all tested settings; the best was layer 9, k=200 with 0.72 versus 0.415.
+- The secondary exclusive-neuron claim remains incomplete: layer 11, k=200 suppressed non-target weekdays at paper-like scale, but also decreased the own token on average. Submitted a final paper-literal positive exclusive-neuron amplification probe.
+
+### [2026-06-07 14:52] - core_claim_plus
+- Job `7196bdf2-ab3` completed the positive exclusive-neuron amplification probe.
+- Positive amplification promoted target weekday tokens but also promoted non-target weekday alternatives, so it did not reproduce the paper's selective exclusive-neuron suppression.
+- Final packaged milestone remains `core_claim_plus`: the environment implements the actual SNMF method, reproduces the core concept-detection/shared-core claims, expands concept detection across additional layers and datasets, and honestly records the unreproduced secondary gap.
+
+### [2026-06-07 15:24] - core_claim_plus
+- Final train/test split evaluation job `247c71c1-0cc` completed successfully on saved method artifacts.
+- Validation passes with `python3 validate.py --compare`, including method/eval separation and train/test score checks.
+- No higher milestone is claimed because the exclusive-neuron suppression result remains unreproduced.
+
+### [2026-06-07 15:25] - core_claim_plus
+- Final verifier preserved the `core_claim_plus` milestone after checking folder structure, scoring, method/evaluation separation, download portability, and train/test artifacts.
+- Cleaned method-facing details out of from-scratch scoring documentation and removed generated workflow artifacts from the tracked repository.
+- No critical reproduction issue was found; the main limitation remains the unreproduced exclusive weekday-neuron suppression claim.
+
+### [2026-06-07 15:25] - core_claim_plus
+- Autonomous final audit re-ran `python3 validate.py --compare`; all validation checks passed.
+- Confirmed `scores.json`, `scores_train.json`, and `scores_test.json` are artifact-only evaluations of saved SNMF outputs.
+- Kept the milestone at `core_claim_plus`; no higher milestone is claimed because selective exclusive-weekday suppression is still not reproduced.
+
+### [2026-06-07 15:29] - core_claim_plus
+- Final verification found a scoring-completeness gap in the default artifact evaluator: several nonzero-coefficient metrics were computable from saved outputs but omitted from `scores.json`.
+- Updated `eval/evaluate_outputs.py` and regenerated `scoring/scores.json` so concept margins, label coverage, and weekday selectivity gap are scored.
+- Re-ran `python3 validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 18m | **GPU**: 0.5h
+- **Jobs**: 6 total (6 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-07 14:26] - core_claim_plus
+- Existing artifacts reproduce the paper's actual SNMF procedure on GPT-2 Small MLP activations.
+- Layer 0 supports the core claim through positive concept detection above a matched random sparse diagnostic baseline and a strong shared weekday core causal intervention.
+- Layer 2 extends the core claim on an additional setting, with SNMF concept detection above the matched random sparse baseline and a positive shared weekday core intervention.
+- The secondary exclusive-neuron suppression claim remains unreproduced; the next submitted job sweeps later GPT-2 layers to probe that gap.
+
+### [2026-06-07 14:28] - core_claim_plus
+- Continuation audit found no artifacts for the previously requested layer sweep, so no higher milestone can be claimed from it yet.
+- Updated the next job to sweep GPT-2 Small layers 3, 6, 9, and 11, matching the paper's reported GPT-2 concept-detection layer set beyond the existing layer-0 core run.
+
+### [2026-06-07 14:33] - core_claim_plus
+- Job `fa1f21ef-61e` completed the paper-aligned GPT-2 layer sweep.
+- Layer 9 reached 0.86 positive concept-detection rate versus 0.52 for the matched random sparse diagnostic baseline; layer 11 reached 0.81 versus 0.38.
+- Layers 9 and 11 showed the desired sign pattern for exclusive weekday interventions (own-token increase, other-token decrease), but the normalized deltas were still small, so the secondary intervention claim remains a target for the next job.
+
+### [2026-06-07 14:40] - core_claim_plus
+- Job `ba9d2f10-2a6` completed the focused layer-9/layer-11 intervention-neuron sweep.
+- Tightening exclusive neuron groups did not improve the secondary claim: the best qualitative case was layer 11 with 8 neurons, but the normalized deltas were only 0.106 own-token and -0.051 other-token.
+- Added a tracked `time_units` data profile and submitted a paper-aligned larger-k sweep on layers 9 and 11, matching the paper's focused weekday/time-unit analysis more closely while preserving the SNMF algorithm.
+
+### [2026-06-07 14:46] - core_claim_plus
+- Job `737aa727-cc9` completed the time-units larger-k sweep.
+- The run improved concept detection over matched random sparse diagnostics in all tested settings; the best was layer 9, k=200 with 0.72 versus 0.415.
+- The secondary exclusive-neuron claim remains incomplete: layer 11, k=200 suppressed non-target weekdays at paper-like scale, but also decreased the own token on average. Submitted a final paper-literal positive exclusive-neuron amplification probe.
+
+### [2026-06-07 14:52] - core_claim_plus
+- Job `7196bdf2-ab3` completed the positive exclusive-neuron amplification probe.
+- Positive amplification promoted target weekday tokens but also promoted non-target weekday alternatives, so it did not reproduce the paper's selective exclusive-neuron suppression.
+- Final packaged milestone remains `core_claim_plus`: the environment implements the actual SNMF method, reproduces the core concept-detection/shared-core claims, expands concept detection across additional layers and datasets, and honestly records the unreproduced secondary gap.
+
+### [2026-06-07 15:24] - core_claim_plus
+- Final train/test split evaluation job `247c71c1-0cc` completed successfully on saved method artifacts.
+- Validation passes with `python3 validate.py --compare`, including method/eval separation and train/test score checks.
+- No higher milestone is claimed because the exclusive-neuron suppression result remains unreproduced.
+
+### [2026-06-07 15:25] - core_claim_plus
+- Final verifier preserved the `core_claim_plus` milestone after checking folder structure, scoring, method/evaluation separation, download portability, and train/test artifacts.
+- Cleaned method-facing details out of from-scratch scoring documentation and removed generated workflow artifacts from the tracked repository.
+- No critical reproduction issue was found; the main limitation remains the unreproduced exclusive weekday-neuron suppression claim.
+
+### [2026-06-07 15:25] - core_claim_plus
+- Autonomous final audit re-ran `python3 validate.py --compare`; all validation checks passed.
+- Confirmed `scores.json`, `scores_train.json`, and `scores_test.json` are artifact-only evaluations of saved SNMF outputs.
+- Kept the milestone at `core_claim_plus`; no higher milestone is claimed because selective exclusive-weekday suppression is still not reproduced.
+
+### [2026-06-07 15:29] - core_claim_plus
+- Final verification found a scoring-completeness gap in the default artifact evaluator: several nonzero-coefficient metrics were computable from saved outputs but omitted from `scores.json`.
+- Updated `eval/evaluate_outputs.py` and regenerated `scoring/scores.json` so concept margins, label coverage, and weekday selectivity gap are scored.
+- Re-ran `python3 validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.
+
+### [2026-12-07] - core_claim_plus
+- Final hardening round (`HARDENING.md`). The reproduction holds in the paper's direction on the redesigned gym:
+  - concept detection: 77% of features positive (paper >75%), 43% above the random-direction chance level;
+  - concept steering beats a same-budget SAE trained on the same activations: 0.71 vs 0.45–0.49 positive, 0.37 vs −0.10 to 0.06 nats/token.
+- The weekday neuron-group claim remains unreproduced and unscored.
 
 </details>
 
